@@ -60,10 +60,11 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 ## GitHub et mise en ligne
 
 - Dépôt : https://github.com/MalickMbodje/koolab (public), branche `main`.
-- En ligne via **GitHub Pages** : https://malickmbodje.github.io/koolab/ — chaque `git push` sur `main` met le site à jour (1–2 min).
+- En ligne via **GitHub Pages** sur **https://koolab.art** (HTTPS forcé, certificat auto ; www et malickmbodje.github.io/koolab redirigent).
+  Chaque `git push` sur `main` met le site à jour (1–2 min). Le fichier `CNAME` doit rester à la racine.
+- DNS chez Namecheap (BasicDNS) : 4 A Records `@` → 185.199.108–111.153, CNAME `www` → malickmbodje.github.io.
 - `reseau-creatifs-freelance (1).json` : export de données de l'appli envoyé à la main sur GitHub ; pas utilisé par le code.
-- Domaine acheté chez Namecheap (voir `prive/`) : reste à le relier à GitHub Pages (fichier `CNAME` + DNS chez Namecheap).
-- Supabase > Authentication > URL Configuration doit contenir l'adresse publique (GitHub Pages, puis le domaine).
+- Supabase > Authentication > URL Configuration doit contenir `https://koolab.art` (Site URL + Redirect URLs).
 
 ## Règles de travail
 

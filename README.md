@@ -19,9 +19,7 @@ Si ça ne charge pas : autoriser PowerShell dans le pare-feu Windows (réseau pr
 
 ## En ligne
 
-Le site est publié par GitHub Pages : https://malickmbodje.github.io/koolab/
+Le site est publié par GitHub Pages sur **https://koolab.art**.
 Chaque envoi (`git push`) sur `main` met le site à jour en 1 à 2 minutes.
-
-Reste à faire : relier le domaine Namecheap (DNS) et l'ajouter dans Supabase (étape 2 ci-dessus).
 
 Le contexte complet du projet est dans [CLAUDE.md](CLAUDE.md).
