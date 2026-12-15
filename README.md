@@ -17,12 +17,11 @@ Si ça ne charge pas : autoriser PowerShell dans le pare-feu Windows (réseau pr
 2. Supabase > Authentication > URL Configuration : ajouter chaque adresse où l'appli tourne
    (ex. `http://192.168.0.188:8080`, puis le domaine final) dans **Site URL** et **Redirect URLs**.
 
-## Mettre en ligne
+## En ligne
 
-Site statique, pas de build. Publier le dossier tel quel (`index.html` à la racine) sur GitHub Pages,
-Netlify, Vercel ou Cloudflare Pages, puis :
+Le site est publié par GitHub Pages : https://malickmbodje.github.io/koolab/
+Chaque envoi (`git push`) sur `main` met le site à jour en 1 à 2 minutes.
 
-1. relier le domaine Namecheap à l'hébergeur (DNS) ;
-2. ajouter le domaine dans Supabase (étape 2 ci-dessus).
+Reste à faire : relier le domaine Namecheap (DNS) et l'ajouter dans Supabase (étape 2 ci-dessus).
 
 Le contexte complet du projet est dans [CLAUDE.md](CLAUDE.md).

@@ -57,12 +57,13 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Images : stockées en data-URL dans le JSON (`data`). Limite pratique : les grosses images peuvent être refusées (toast « Image trop lourde »).
   Piste d'amélioration : Supabase Storage.
 
-## Mise en ligne (prévu)
+## GitHub et mise en ligne
 
-- Domaine acheté chez Namecheap (voir `prive/`).
-- Site statique : n'importe quel hébergeur statique convient (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
-  Pas de build : publier le dossier tel quel, `index.html` à la racine.
-- Après mise en ligne : ajouter le domaine dans Supabase (URL Configuration), puis faire pointer le DNS Namecheap vers l'hébergeur.
+- Dépôt : https://github.com/MalickMbodje/koolab (public), branche `main`.
+- En ligne via **GitHub Pages** : https://malickmbodje.github.io/koolab/ — chaque `git push` sur `main` met le site à jour (1–2 min).
+- `reseau-creatifs-freelance (1).json` : export de données de l'appli envoyé à la main sur GitHub ; pas utilisé par le code.
+- Domaine acheté chez Namecheap (voir `prive/`) : reste à le relier à GitHub Pages (fichier `CNAME` + DNS chez Namecheap).
+- Supabase > Authentication > URL Configuration doit contenir l'adresse publique (GitHub Pages, puis le domaine).
 
 ## Règles de travail
 
