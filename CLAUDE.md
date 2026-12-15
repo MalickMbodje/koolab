@@ -47,8 +47,11 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Démarrage instantané : `kb-me` (localStorage) garde `{u: uid, n: num}` ; si le jeton Supabase local correspond,
   l'appli s'affiche aussitôt avec les données en cache (`KB_CACHE`), puis `KB.enter(true)` rafraîchit en silence.
   `KB.ready` bloque l'envoi (`KB.sync`) tant que la première synchro n'est pas faite.
-- **Limite connue** : photos stockées en base64 dans `items.data` et vidéos seulement dans l'IndexedDB de l'appareil
-  qui les a ajoutées (les autres ne les voient pas). Chaque `KB.pull` retélécharge tout. Prochaine étape : Supabase Storage.
+- **Médias dans Supabase Storage** (bucket public `media`, `supabase/storage.sql`) :
+  photos `<uid>/i<id>.jpg` (1440 px, JPEG 0,8), vidéos `<uid>/v<id>_<l>x<h>` + affiche `….jpg` (50 Mo max).
+  Les objets de l'appli gardent l'URL publique (photos) ou `vid:<chemin>` (vidéos ; `vmeta()` déduit affiche et format du chemin).
+  `KB.migrate()` (après la 1re synchro) déplace les anciennes photos base64 et vidéos IndexedDB de l'utilisateur connecté.
+  Anciennes clés vidéo sans `/` = vidéos restées sur un seul appareil (lues depuis IndexedDB).
 
 ## Supabase
 
