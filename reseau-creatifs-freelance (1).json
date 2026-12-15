@@ -1,0 +1,2791 @@
+{
+  "export_metadata": {
+    "app_name": "Réseau créatifs freelance",
+    "owner": "Malick Mbodje",
+    "exported_at": "2026-12-14",
+    "purpose": "Fichier à donner à Claude ou Claude Code pour reconstruire, continuer ou transformer le prototype en vraie application.",
+    "note": "Les profils, projets et contenus marqués isDemo=true sont simulés. Le profil de Malick est réel. Ne pas publier les données simulées comme si elles étaient réelles."
+  },
+  "product_vision": {
+    "concept": "Réseau social pour créatifs freelance, d'abord à Montréal puis international, pour montrer son talent et trouver des projets cools sur lesquels collaborer selon les besoins de chaque projet.",
+    "disciplines": [
+      "graphisme",
+      "photographie",
+      "vidéo",
+      "réalisation",
+      "motion design",
+      "illustration",
+      "musique et son",
+      "IA créative"
+    ],
+    "principles": [
+      "Badges de compétences gagnés par les collaborations terminées et les notes des pairs, pas par les diplômes",
+      "Collaborations gratuites par défaut, dépenses possibles à préciser dans le projet",
+      "Bouton Je suis intéressé, puis le créateur regarde le profil et le portfolio avant d'accepter dans l'équipe",
+      "Équipes de plus qu'un duo selon les besoins, chaque rôle a un nombre de places",
+      "Blind project optionnel, match aléatoire dans les catégories choisies",
+      "Contact et messagerie dans l'application",
+      "Aucun like classique, alternative créative appelée étincelle, symbole ✳, qui veut dire ça m'inspire et donne des points de badge"
+    ]
+  },
+  "screens_and_features": {
+    "fil": "Accueil façon Instagram, projets des créatifs les mieux notés en premier, image forte en premier plan, slide dans le projet, étincelle par double tap, commentaires, reposts, stories de créatifs, option Récents",
+    "swipe": "Swipe sur les projets des autres, note de 1 à 5 étoiles, swipe à droite pour Je suis intéressé, blind project par catégories choisies",
+    "projets": "Appels à collaboration ouverts, rôles recherchés avec places restantes, projets réels sur internet avec bouton Le faire en équipe",
+    "news": "Section NEWS au centre de la navigation, nouvelles art, graphisme, création, vidéo, IA et cinéma, filtrées par centres d'intérêt choisis",
+    "creatifs": "Profils avec badge, note moyenne, catégories, slider portfolio de projets déjà réalisés",
+    "profil": "Bannière, avatar, bio, compétences, grille de projets réalisés façon Behance, clic sur un projet pour l'ouvrir plein écran et glisser de haut en bas à travers images, rôle, outils et description",
+    "collabs": "Candidatures et invitations par rôle, acceptation ou refus, messagerie intégrée, projet terminé et publié ensemble, montée de badge",
+    "studio": "Panneau de contrôle pour Malick : nom et textes, couleurs, typographie, navigation, catégories, compétences, sujets News, règles de badge, sections visibles, gestion du contenu, aperçu en direct, export et import des réglages"
+  },
+  "design_direction": {
+    "style": "Behance et Instagram, couleur, texture, fluide, pas flat, identité éditoriale, typographie forte, stickers, grain, formes organiques",
+    "mobile_first": true,
+    "dark_and_light_mode": true
+  },
+  "badge_rules_from_app": {
+    "collabPoints": 15,
+    "finishedPoints": 30,
+    "levels": [
+      {
+        "color": "#6e6e64",
+        "label": "Nouveau venu",
+        "min": 0
+      },
+      {
+        "color": "#0e7fb8",
+        "label": "En ascension",
+        "min": 20
+      },
+      {
+        "color": "#0b7a5c",
+        "label": "Confirmé",
+        "min": 60
+      },
+      {
+        "color": "#5b3df5",
+        "label": "Référence",
+        "min": 120
+      },
+      {
+        "color": "#e0245e",
+        "label": "Pilier du réseau",
+        "min": 220
+      }
+    ],
+    "sparkCap": 30,
+    "sparkPoints": 1,
+    "starPoints": 2
+  },
+  "app_settings": {
+    "badge": {
+      "collabPoints": 15,
+      "finishedPoints": 30,
+      "levels": [
+        {
+          "color": "#6e6e64",
+          "label": "Nouveau venu",
+          "min": 0
+        },
+        {
+          "color": "#0e7fb8",
+          "label": "En ascension",
+          "min": 20
+        },
+        {
+          "color": "#0b7a5c",
+          "label": "Confirmé",
+          "min": 60
+        },
+        {
+          "color": "#5b3df5",
+          "label": "Référence",
+          "min": 120
+        },
+        {
+          "color": "#e0245e",
+          "label": "Pilier du réseau",
+          "min": 220
+        }
+      ],
+      "sparkCap": 30,
+      "sparkPoints": 1,
+      "starPoints": 2
+    },
+    "categories": [
+      "Graphisme",
+      "Photographie",
+      "Vidéo",
+      "Réalisation",
+      "Montage",
+      "Motion design",
+      "IA créative",
+      "Cinéma",
+      "Illustration",
+      "Musique / Son",
+      "Animation",
+      "Autre"
+    ],
+    "feed": {
+      "defaultFilter": "top",
+      "showStats": true,
+      "showStories": true,
+      "sparkMeaning": "ça m'inspire",
+      "sparkName": "étincelle",
+      "sparkSymbol": "✳"
+    },
+    "identity": {
+      "appName": "Réseau créatifs freelance",
+      "ghostText": "514",
+      "headerTagline": "Montréal d'abord",
+      "headerTaglineAccent": "le monde ensuite",
+      "heroKicker": "Fil créatif — Montréal → monde",
+      "heroSubtitle": "Les projets des créatifs les mieux notés en premier, puis défile comme sur Instagram.",
+      "heroTitle": "Les mieux notés",
+      "heroTitleAccent": "d'abord"
+    },
+    "nav": {
+      "defaultTab": "fil",
+      "hidden": [],
+      "labels": {
+        "collabs": "Collabs",
+        "creatifs": "Créatifs",
+        "fil": "Fil",
+        "news": "News",
+        "profil": "Profil",
+        "projets": "Projets",
+        "swipe": "Swipe"
+      },
+      "order": [
+        "fil",
+        "swipe",
+        "projets",
+        "news",
+        "creatifs",
+        "collabs",
+        "profil"
+      ]
+    },
+    "newsTopics": [
+      "Art",
+      "Graphisme",
+      "Photographie",
+      "Vidéo",
+      "Réalisation",
+      "Cinéma",
+      "IA créative",
+      "Illustration",
+      "Animation",
+      "Motion design",
+      "Musique / Son",
+      "Montréal"
+    ],
+    "sections": {
+      "showBlindProject": true,
+      "showOpportunities": true,
+      "showSimulationBanner": true
+    },
+    "skills": [
+      "Branding",
+      "Typographie",
+      "Illustration",
+      "Photoshop",
+      "Illustrator",
+      "Figma",
+      "Cadrage",
+      "Direction photo",
+      "Réalisation",
+      "Montage vidéo",
+      "Étalonnage",
+      "After Effects",
+      "Motion design",
+      "Drone",
+      "Portrait",
+      "Photo produit",
+      "Retouche",
+      "Storyboard",
+      "Prompt IA",
+      "Prise de son",
+      "Mixage",
+      "Beatmaking",
+      "Direction artistique",
+      "Réseaux sociaux",
+      "Stylisme",
+      "Maquillage",
+      "Scénographie",
+      "Animation 3D"
+    ],
+    "theme": {
+      "accent": "#f2f2ec",
+      "amber": "#d8d8ce",
+      "bgDark": "#0c0c0b",
+      "bgLight": "#ececea",
+      "coral": "#161613",
+      "cyan": "#8a8a80",
+      "font": "mono",
+      "pink": "#6e6e64",
+      "preset": "Mono encre",
+      "stickers": false,
+      "surfaceDark": "#171716",
+      "surfaceLight": "#fafaf8",
+      "textDark": "#f2f2ec",
+      "textLight": "#111110",
+      "texture": false,
+      "violet": "#3a3a36"
+    }
+  },
+  "data_model": {
+    "profiles": "id, name, discipline, city, bio, skills, availability, portfolioUrl, isDemo, isMe",
+    "portfolioItems": "id, profileId, title, category, year, description, role, tools, imageUrl, images, linkUrl, isDemo",
+    "projects": "id, ownerId, title, category, description, location, budget, deadline, status, roles[{title, skills, spots}], isDemo",
+    "applications": "id, profileId, projectId, roleTitle, origin candidature ou invitation, status, message",
+    "ratings": "id, projectId, raterId, score de 1 à 5",
+    "sparks": "id, profileId, projectId",
+    "comments": "id, profileId, projectId, body, isDemo",
+    "reposts": "id, profileId, projectId, note, isDemo",
+    "posts": "id, authorId, category, body, isDemo",
+    "messages": "id, fromId, toId, body",
+    "follows": "liste des profileId suivis",
+    "interests": "centres d'intérêt choisis"
+  },
+  "current_exported_state": {
+    "applications": [
+      {
+        "createdAt": "2026-12-12T18:10:20.663Z",
+        "id": 21,
+        "message": "",
+        "origin": "candidature",
+        "profileId": 1,
+        "projectId": 10,
+        "roleTitle": "Réalisateur",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-12-12T13:01:04.228Z",
+        "id": 20,
+        "message": "Ton projet « Clip aro » m'intéresse beaucoup. Je filme et je monte, on peut en parler ici si tu veux former un duo.",
+        "origin": "candidature",
+        "profileId": 3,
+        "projectId": 1,
+        "roleTitle": "Videaste",
+        "status": "refusee"
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 19,
+        "message": "J'ai vu ton travail d'affiches, ton style irait parfaitement avec l'ambiance du film. Tu veux faire l'affiche du court ?",
+        "origin": "invitation",
+        "profileId": 1,
+        "projectId": 2,
+        "roleTitle": "Graphiste pour l'affiche",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 18,
+        "message": "J'aimerais beaucoup faire la mise en page du zine, j'adore le print et les belles grilles.",
+        "origin": "candidature",
+        "profileId": 1,
+        "projectId": 4,
+        "roleTitle": "Graphiste pour le zine",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "id": 17,
+        "message": "La typographie qui danse, c'est exactement mon style. Je te propose trois directions pour le titre.",
+        "origin": "candidature",
+        "profileId": 1,
+        "projectId": 7,
+        "roleTitle": "Graphiste pour le titre",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 16,
+        "message": "La photo produit alimentaire, c'est mon quotidien. Je peux passer au café cette semaine.",
+        "origin": "candidature",
+        "profileId": 12,
+        "projectId": 6,
+        "roleTitle": "Photographe produit",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 15,
+        "message": "Je peux dessiner les décors de départ à l'aquarelle avant la génération IA.",
+        "origin": "candidature",
+        "profileId": 10,
+        "projectId": 5,
+        "roleTitle": "Illustrateur décors",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 14,
+        "message": "Le son du métro la nuit, je peux en faire quelque chose de très cinématographique.",
+        "origin": "candidature",
+        "profileId": 5,
+        "projectId": 2,
+        "roleTitle": "Preneur de son",
+        "status": "attente"
+      },
+      {
+        "createdAt": "2026-11-05T14:01:04.228Z",
+        "id": 13,
+        "message": "6 minutes, un matin, une ruelle : le montage va être un beau défi de rythme.",
+        "origin": "candidature",
+        "profileId": 7,
+        "projectId": 12,
+        "roleTitle": "Monteur",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-11-04T14:01:04.228Z",
+        "id": 12,
+        "message": "Lever du soleil dans les ruelles de Villeray, je connais chaque coin. On tourne quand ?",
+        "origin": "candidature",
+        "profileId": 11,
+        "projectId": 12,
+        "roleTitle": "Directeur photo",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-05T14:01:04.228Z",
+        "id": 11,
+        "message": "Je peux décliner tes photos en contenu réseaux sociaux pour le lancement de la marque.",
+        "origin": "candidature",
+        "profileId": 8,
+        "projectId": 11,
+        "roleTitle": "Contenu réseaux sociaux",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 10,
+        "message": "Une fin de semaine, un appartement, une comédie : je suis partante. J'apporte le storyboard.",
+        "origin": "candidature",
+        "profileId": 2,
+        "projectId": 10,
+        "roleTitle": "Réalisateur",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-11-22T14:01:04.228Z",
+        "id": 9,
+        "message": "Le lettrage à la main, j'adore. Tes planches méritent une belle typographie.",
+        "origin": "candidature",
+        "profileId": 8,
+        "projectId": 9,
+        "roleTitle": "Graphiste et lettrage",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-11-19T14:01:04.228Z",
+        "id": 8,
+        "message": "Je peux prendre le son des entrevues et composer la musique du documentaire.",
+        "origin": "candidature",
+        "profileId": 5,
+        "projectId": 8,
+        "roleTitle": "Preneur de son",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-11-18T14:01:04.228Z",
+        "id": 7,
+        "message": "Le montage documentaire, c'est ce que je préfère. Je te propose un premier montage en deux semaines.",
+        "origin": "candidature",
+        "profileId": 7,
+        "projectId": 8,
+        "roleTitle": "Monteur",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-04T14:01:04.228Z",
+        "id": 6,
+        "message": "Je débute en 3D mais je suis motivé et rapide. Ton générique serait un super projet pour apprendre.",
+        "origin": "candidature",
+        "profileId": 13,
+        "projectId": 7,
+        "roleTitle": "Animateur 3D",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "id": 5,
+        "message": "Je peux animer le logo et créer des boucles pour Instagram, avec une touche IA pour les fonds.",
+        "origin": "candidature",
+        "profileId": 9,
+        "projectId": 6,
+        "roleTitle": "Motion designer réseaux sociaux",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 4,
+        "message": "Nadia, ton regard cinéma donnerait une vraie narration au court. Tu embarques ?",
+        "origin": "invitation",
+        "profileId": 2,
+        "projectId": 5,
+        "roleTitle": "Réalisatrice",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 3,
+        "message": "J'adore les ateliers et les matières. Je peux aussi aider pour les réseaux sociaux du zine.",
+        "origin": "candidature",
+        "profileId": 12,
+        "projectId": 4,
+        "roleTitle": "Styliste et assistante photo",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 2,
+        "message": "Je filme des clips depuis deux ans, ambiance nuit c'est ma spécialité. On se parle ?",
+        "origin": "candidature",
+        "profileId": 3,
+        "projectId": 3,
+        "roleTitle": "Vidéaste pour filmer",
+        "status": "acceptee"
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 1,
+        "message": "Tourner de nuit dans le métro, c'est exactement mon terrain. J'ai tout l'équipement lumière qu'il faut.",
+        "origin": "candidature",
+        "profileId": 11,
+        "projectId": 2,
+        "roleTitle": "Directeur photo",
+        "status": "acceptee"
+      }
+    ],
+    "comments": [
+      {
+        "body": "La lumière des stations la nuit, c'est déjà une affiche en soi. Hâte de voir les premiers plans.",
+        "createdAt": "2026-12-11T20:46:58.108Z",
+        "id": 1,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 2
+      },
+      {
+        "body": "Je peux aider pour un teaser en motion quand le tournage sera fait, si ça te dit.",
+        "createdAt": "2026-12-12T12:46:58.129Z",
+        "id": 2,
+        "isDemo": true,
+        "profileId": 9,
+        "projectId": 2
+      },
+      {
+        "body": "Le son du métro la nuit a quelque chose de très cinématographique, je te confirme.",
+        "createdAt": "2026-12-12T18:46:58.149Z",
+        "id": 3,
+        "isDemo": true,
+        "profileId": 5,
+        "projectId": 2
+      },
+      {
+        "body": "Ambiance nuit montréalaise, je vois déjà la pochette. Qui fait le graphisme ?",
+        "createdAt": "2026-12-12T06:46:58.170Z",
+        "id": 4,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 3
+      },
+      {
+        "body": "On a repéré deux lieux à Saint-Henri hier soir, ça va être fort.",
+        "createdAt": "2026-12-12T15:46:58.192Z",
+        "id": 5,
+        "isDemo": true,
+        "profileId": 3,
+        "projectId": 3
+      },
+      {
+        "body": "Un zine imprimé avec ces portraits, je veux mon exemplaire. Le luthier du Mile End, quel personnage.",
+        "createdAt": "2026-12-11T01:46:58.213Z",
+        "id": 6,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 4
+      },
+      {
+        "body": "La lumière de fin de journée dans les ateliers, tu as l'oeil pour ça.",
+        "createdAt": "2026-12-12T14:46:58.239Z",
+        "id": 7,
+        "isDemo": true,
+        "profileId": 11,
+        "projectId": 4
+      },
+      {
+        "body": "Montréal qui se transforme au fil des saisons, en animation, c'est une idée magnifique.",
+        "createdAt": "2026-12-10T13:46:58.260Z",
+        "id": 8,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 5
+      },
+      {
+        "body": "Je prépare les décors de départ à l'aquarelle, on verra ce que l'IA en fait.",
+        "createdAt": "2026-12-11T18:46:58.280Z",
+        "id": 9,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 5
+      },
+      {
+        "body": "Zéro beige, j'adore. Le quartier va changer de visage avec cette identité.",
+        "createdAt": "2026-12-10T19:46:58.300Z",
+        "id": 10,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 6
+      },
+      {
+        "body": "Un pilote tourné en une fin de semaine, respect. Je veux voir le résultat.",
+        "createdAt": "2026-12-12T10:46:58.320Z",
+        "id": 11,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 10
+      },
+      {
+        "body": "Si tu as besoin de photos de plateau pour la promo, je suis là.",
+        "createdAt": "2026-12-12T17:46:58.340Z",
+        "id": 12,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 10
+      }
+    ],
+    "follows": [
+      2,
+      4,
+      3,
+      8
+    ],
+    "interests": [
+      "Vidéo"
+    ],
+    "messages": [
+      {
+        "body": "Salut ! Je t'ai envoyé une invitation pour l'affiche de mon court « Dernier métro ». Ton style d'affiches irait parfaitement avec l'ambiance du film.",
+        "createdAt": "2026-12-12T10:01:04.228Z",
+        "fromId": 2,
+        "id": 1,
+        "toId": 1
+      },
+      {
+        "body": "Salut Nadia, merci ! Je regarde ton projet ce soir et je te reviens. L'idée du métro de nuit me parle beaucoup.",
+        "createdAt": "2026-12-12T11:01:04.228Z",
+        "fromId": 1,
+        "id": 2,
+        "toId": 2
+      },
+      {
+        "body": "Parfait. Si tu embarques, on peut se rencontrer au café près de la station Berri pour parler de l'affiche.",
+        "createdAt": "2026-12-12T12:01:04.228Z",
+        "fromId": 2,
+        "id": 3,
+        "toId": 1
+      },
+      {
+        "body": "Ton titre animé avance bien de mon côté. Tu peux m'envoyer la version vectorielle quand tu l'as ?",
+        "createdAt": "2026-12-11T11:01:04.228Z",
+        "fromId": 6,
+        "id": 4,
+        "toId": 1
+      },
+      {
+        "body": "Oui, je te l'envoie ce soir. J'ai aussi une variante avec les lettres qui dansent plus, tu me diras.",
+        "createdAt": "2026-12-11T13:01:04.228Z",
+        "fromId": 1,
+        "id": 5,
+        "toId": 6
+      }
+    ],
+    "portfolioItems": [
+      {
+        "category": "Cinéma",
+        "createdAt": "2026-12-13T00:11:22.860Z",
+        "description": "6 minutes tournées au lever du soleil dans Villeray. Sélectionné dans deux festivals de courts.",
+        "id": 1,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 2,
+        "role": "Réalisation",
+        "title": "Court métrage « Ruelle »",
+        "tools": "Réalisation, Storyboard, Direction artistique, Cadrage",
+        "year": "2025"
+      },
+      {
+        "category": "Réalisation",
+        "createdAt": "2026-12-13T00:11:22.885Z",
+        "description": "Clip narratif tourné en lumière naturelle avec une équipe de cinq personnes.",
+        "id": 2,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 2,
+        "role": "Réalisation",
+        "title": "Clip — Lumière du Plateau",
+        "tools": "Réalisation, Storyboard, Direction artistique, Cadrage",
+        "year": "2024"
+      },
+      {
+        "category": "Cinéma",
+        "createdAt": "2026-12-13T00:11:22.905Z",
+        "description": "Programmation et présentation d'une soirée de courts métrages québécois en plein air.",
+        "id": 3,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 2,
+        "role": "Réalisation",
+        "title": "Projection plein air — soirée courts",
+        "tools": "Réalisation, Storyboard, Direction artistique, Cadrage",
+        "year": "2024"
+      },
+      {
+        "category": "Vidéo",
+        "createdAt": "2026-12-13T00:11:22.931Z",
+        "description": "15 minutes sur les skateparks et les gens qui les font vivre, filmé sur un été complet.",
+        "id": 4,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 3,
+        "role": "Vidéo",
+        "title": "Documentaire — Skateparks de Montréal",
+        "tools": "Cadrage, Montage vidéo, Drone, Étalonnage",
+        "year": "2025"
+      },
+      {
+        "category": "Vidéo",
+        "createdAt": "2026-12-13T00:11:22.973Z",
+        "description": "Captation multicaméra d'une session acoustique dans un atelier d'Hochelaga.",
+        "id": 5,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 3,
+        "role": "Vidéo",
+        "title": "Captation — session acoustique",
+        "tools": "Cadrage, Montage vidéo, Drone, Étalonnage",
+        "year": "2025"
+      },
+      {
+        "category": "Vidéo",
+        "createdAt": "2026-12-13T00:11:22.989Z",
+        "description": "Direction photo et cadrage d'un clip tourné de nuit à Saint-Henri, drone inclus.",
+        "id": 6,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 3,
+        "role": "Vidéo",
+        "title": "Clip — tournage de nuit",
+        "tools": "Cadrage, Montage vidéo, Drone, Étalonnage",
+        "year": "2024"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.011Z",
+        "description": "Portraits d'artisans dans leurs ateliers, en lumière de fin de journée.",
+        "id": 7,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 4,
+        "role": "Photographie",
+        "title": "Série — Les artisans du Mile End",
+        "tools": "Portrait, Direction photo, Retouche, Photo produit",
+        "year": "2025"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.031Z",
+        "description": "Série de portraits en argentique et numérique, exposée dans un café du quartier.",
+        "id": 8,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 4,
+        "role": "Photographie",
+        "title": "Portraits — créatifs montréalais",
+        "tools": "Portrait, Direction photo, Retouche, Photo produit",
+        "year": "2024"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.046Z",
+        "description": "Douze tirages encadrés présentés en exposition collective.",
+        "id": 9,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 4,
+        "role": "Photographie",
+        "title": "Exposition — tirages noir et blanc",
+        "tools": "Portrait, Direction photo, Retouche, Photo produit",
+        "year": "2024"
+      },
+      {
+        "category": "Musique / Son",
+        "createdAt": "2026-12-13T00:11:23.067Z",
+        "description": "Production, prise de son et mixage de mon dernier single, ambiance nuit montréalaise.",
+        "id": 10,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 5,
+        "role": "Musique / Son",
+        "title": "Single — production et mixage",
+        "tools": "Beatmaking, Prise de son, Mixage",
+        "year": "2025"
+      },
+      {
+        "category": "Musique / Son",
+        "createdAt": "2026-12-13T00:11:23.083Z",
+        "description": "Bande-son et visuels projetés pour un spectacle dans une ancienne caserne.",
+        "id": 11,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 5,
+        "role": "Musique / Son",
+        "title": "Visuels live — projection scénique",
+        "tools": "Beatmaking, Prise de son, Mixage",
+        "year": "2025"
+      },
+      {
+        "category": "Musique / Son",
+        "createdAt": "2026-12-13T00:11:23.099Z",
+        "description": "Musique originale et design sonore pour un court de 8 minutes.",
+        "id": 12,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 5,
+        "role": "Musique / Son",
+        "title": "Bande originale — court métrage",
+        "tools": "Beatmaking, Prise de son, Mixage",
+        "year": "2024"
+      },
+      {
+        "category": "Motion design",
+        "createdAt": "2026-12-13T00:11:23.164Z",
+        "description": "Générique animé de 20 secondes : pellicule, néons et typographie qui danse.",
+        "id": 13,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 6,
+        "role": "Motion design",
+        "title": "Générique — balado cinéma",
+        "tools": "After Effects, Motion design, Animation 3D, Illustration",
+        "year": "2025"
+      },
+      {
+        "category": "Motion design",
+        "createdAt": "2026-12-13T00:11:23.182Z",
+        "description": "Série de boucles parfaites pour le lancement d'une marque locale.",
+        "id": 14,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 6,
+        "role": "Motion design",
+        "title": "Boucles animées — réseaux sociaux",
+        "tools": "After Effects, Motion design, Animation 3D, Illustration",
+        "year": "2025"
+      },
+      {
+        "category": "Animation",
+        "createdAt": "2026-12-13T00:11:23.196Z",
+        "description": "Animation image par image d'une rue montréalaise qui traverse les quatre saisons.",
+        "id": 15,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 6,
+        "role": "Motion design",
+        "title": "Court animé — saisons de Montréal",
+        "tools": "After Effects, Motion design, Animation 3D, Illustration",
+        "year": "2024"
+      },
+      {
+        "category": "Montage",
+        "createdAt": "2026-12-13T00:11:23.210Z",
+        "description": "Montage et étalonnage du documentaire d'Émile, présenté dans un café du quartier.",
+        "id": 16,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 7,
+        "role": "Montage",
+        "title": "Montage — documentaire skateparks",
+        "tools": "Montage vidéo, Étalonnage, After Effects",
+        "year": "2025"
+      },
+      {
+        "category": "Montage",
+        "createdAt": "2026-12-13T00:11:23.225Z",
+        "description": "Étalonnage de six épisodes d'une série web comique tournée sur le Plateau.",
+        "id": 17,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 7,
+        "role": "Montage",
+        "title": "Étalonnage — série web",
+        "tools": "Montage vidéo, Étalonnage, After Effects",
+        "year": "2024"
+      },
+      {
+        "category": "Montage",
+        "createdAt": "2026-12-13T00:11:23.239Z",
+        "description": "Montage rythmé de la bande-annonce officielle d'un festival de courts métrages.",
+        "id": 18,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 7,
+        "role": "Montage",
+        "title": "Bande-annonce — festival de courts",
+        "tools": "Montage vidéo, Étalonnage, After Effects",
+        "year": "2024"
+      },
+      {
+        "category": "Graphisme",
+        "createdAt": "2026-12-13T00:11:23.253Z",
+        "description": "Logo, menu et affiches pour un café de quartier. Typographie expressive, zéro beige.",
+        "id": 19,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 8,
+        "role": "Graphisme",
+        "title": "Identité — café de Parc-Extension",
+        "tools": "Branding, Typographie, Illustration, Réseaux sociaux",
+        "year": "2025"
+      },
+      {
+        "category": "Graphisme",
+        "createdAt": "2026-12-13T00:11:23.267Z",
+        "description": "Série d'affiches pour des soirées musicales, déclinée en formats print et réseaux sociaux.",
+        "id": 20,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 8,
+        "role": "Graphisme",
+        "title": "Affiches — nuits montréalaises",
+        "tools": "Branding, Typographie, Illustration, Réseaux sociaux",
+        "year": "2024"
+      },
+      {
+        "category": "Graphisme",
+        "createdAt": "2026-12-13T00:11:23.282Z",
+        "description": "Lettrage fait main et mise en page de la BD « Hiver à Montréal » de Maya.",
+        "id": 21,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 8,
+        "role": "Graphisme",
+        "title": "Lettrage — bande dessinée",
+        "tools": "Branding, Typographie, Illustration, Réseaux sociaux",
+        "year": "2025"
+      },
+      {
+        "category": "IA créative",
+        "createdAt": "2026-12-13T00:11:23.295Z",
+        "description": "Images générées par IA puis retravaillées à la main, Montréal au fil des saisons.",
+        "id": 22,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 9,
+        "role": "IA créative",
+        "title": "Court — Montréal généré par IA",
+        "tools": "Prompt IA, Photoshop, Direction artistique, Motion design",
+        "year": "2025"
+      },
+      {
+        "category": "IA créative",
+        "createdAt": "2026-12-13T00:11:23.309Z",
+        "description": "Mapping vidéo génératif projeté sur la façade d'un bâtiment du Plateau.",
+        "id": 23,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 9,
+        "role": "IA créative",
+        "title": "Projection — façade animée",
+        "tools": "Prompt IA, Photoshop, Direction artistique, Motion design",
+        "year": "2024"
+      },
+      {
+        "category": "IA créative",
+        "createdAt": "2026-12-13T00:11:23.322Z",
+        "description": "Portraits hybrides IA et Photoshop, imprimés en grand format.",
+        "id": 24,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 9,
+        "role": "IA créative",
+        "title": "Série — portraits impossibles",
+        "tools": "Prompt IA, Photoshop, Direction artistique, Motion design",
+        "year": "2024"
+      },
+      {
+        "category": "Illustration",
+        "createdAt": "2026-12-13T00:11:23.336Z",
+        "description": "12 pages à l'encre et à l'aquarelle, publiées en ligne et en petit tirage papier.",
+        "id": 25,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 10,
+        "role": "Illustration",
+        "title": "BD — Hiver à Montréal",
+        "tools": "Illustration, Storyboard, Typographie",
+        "year": "2025"
+      },
+      {
+        "category": "Illustration",
+        "createdAt": "2026-12-13T00:11:23.350Z",
+        "description": "Série d'aquarelles réalisée en résidence, exposée à la maison de la culture.",
+        "id": 26,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 10,
+        "role": "Illustration",
+        "title": "Illustrations — résidence d'artiste",
+        "tools": "Illustration, Storyboard, Typographie",
+        "year": "2024"
+      },
+      {
+        "category": "Illustration",
+        "createdAt": "2026-12-13T00:11:23.364Z",
+        "description": "Illustration de couverture et vignettes intérieures pour un recueil montréalais.",
+        "id": 27,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 10,
+        "role": "Illustration",
+        "title": "Couverture — recueil de poésie",
+        "tools": "Illustration, Storyboard, Typographie",
+        "year": "2024"
+      },
+      {
+        "category": "Cinéma",
+        "createdAt": "2026-12-13T00:11:23.377Z",
+        "description": "Lumière du lever du soleil dans les ruelles de Villeray, tournage en une matinée.",
+        "id": 28,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 11,
+        "role": "Cinéma",
+        "title": "Direction photo — « Ruelle »",
+        "tools": "Direction photo, Cadrage, Étalonnage, Prise de son",
+        "year": "2025"
+      },
+      {
+        "category": "Cinéma",
+        "createdAt": "2026-12-13T00:11:23.394Z",
+        "description": "Plans de nuit dans les stations, lumière pratique et caméra légère.",
+        "id": 29,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 11,
+        "role": "Cinéma",
+        "title": "Direction photo — tournage métro de nuit",
+        "tools": "Direction photo, Cadrage, Étalonnage, Prise de son",
+        "year": "2024"
+      },
+      {
+        "category": "Cinéma",
+        "createdAt": "2026-12-13T00:11:23.408Z",
+        "description": "Direction photo d'un pilote tourné en une fin de semaine dans un appartement du Plateau.",
+        "id": 30,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 11,
+        "role": "Cinéma",
+        "title": "Pilote série web — image",
+        "tools": "Direction photo, Cadrage, Étalonnage, Prise de son",
+        "year": "2025"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.421Z",
+        "description": "Lookbook complet shooté au centre-ville, du stylisme à la retouche.",
+        "id": 31,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 12,
+        "role": "Photographie",
+        "title": "Lookbook — marque locale",
+        "tools": "Photo produit, Stylisme, Retouche, Réseaux sociaux",
+        "year": "2025"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.434Z",
+        "description": "Boissons et pâtisseries photographiées pour le lancement d'une nouvelle identité.",
+        "id": 32,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 12,
+        "role": "Photographie",
+        "title": "Photo produit — café de quartier",
+        "tools": "Photo produit, Stylisme, Retouche, Réseaux sociaux",
+        "year": "2025"
+      },
+      {
+        "category": "Photographie",
+        "createdAt": "2026-12-13T00:11:23.446Z",
+        "description": "Contenu photo pour le lancement d'une boutique lavalloise.",
+        "id": 33,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 12,
+        "role": "Photographie",
+        "title": "Campagne — réseaux sociaux",
+        "tools": "Photo produit, Stylisme, Retouche, Réseaux sociaux",
+        "year": "2024"
+      },
+      {
+        "category": "Animation",
+        "createdAt": "2026-12-13T00:11:23.461Z",
+        "description": "Objets 3D animés intégrés au générique de Léa, mon premier projet d'équipe.",
+        "id": 34,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 13,
+        "role": "Animation",
+        "title": "Animation 3D — générique balado",
+        "tools": "Animation 3D, After Effects, Storyboard",
+        "year": "2025"
+      },
+      {
+        "category": "Animation",
+        "createdAt": "2026-12-13T00:11:23.475Z",
+        "description": "Court d'animation 3D de 45 secondes réalisé en formation.",
+        "id": 35,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 13,
+        "role": "Animation",
+        "title": "Court 3D — premier exercice",
+        "tools": "Animation 3D, After Effects, Storyboard",
+        "year": "2024"
+      },
+      {
+        "category": "Animation",
+        "createdAt": "2026-12-13T00:11:23.489Z",
+        "description": "Planches de storyboard dessinées à la main pour un court en préparation.",
+        "id": 36,
+        "imageUrl": null,
+        "images": [],
+        "isDemo": true,
+        "linkUrl": null,
+        "profileId": 13,
+        "role": "Animation",
+        "title": "Storyboard — court d'animation",
+        "tools": "Animation 3D, After Effects, Storyboard",
+        "year": "2024"
+      }
+    ],
+    "posts": [
+      {
+        "authorId": 11,
+        "body": "Question aux cinéastes du réseau : vous tournez vos pilotes de série web avec combien de jours de tournage ? Je prépare le mien en une fin de semaine, je prends tous les conseils.",
+        "category": "Cinéma",
+        "createdAt": "2026-12-07T13:01:04.228Z",
+        "id": 8,
+        "isDemo": true
+      },
+      {
+        "authorId": 10,
+        "body": "Ma BD « Hiver à Montréal » est terminée et publiée avec Aïcha au lettrage. Merci au réseau, c'est exactement pour ça que je suis ici : trouver les bonnes personnes.",
+        "category": "Illustration",
+        "createdAt": "2026-12-08T13:01:04.228Z",
+        "id": 7,
+        "isDemo": true
+      },
+      {
+        "authorId": 6,
+        "body": "Astuce motion du jour : anime d'abord le rythme sur la musique, ensuite seulement les formes. Un générique qui respire avec le son, ça change tout.",
+        "category": "Motion design",
+        "createdAt": "2026-12-09T13:01:04.228Z",
+        "id": 6,
+        "isDemo": true
+      },
+      {
+        "authorId": 5,
+        "body": "Le single est mixé. Maintenant, le clip : je cherche un vidéaste qui aime tourner de nuit. Ambiance Saint-Henri, néons, performance simple et forte.",
+        "category": "Musique / Son",
+        "createdAt": "2026-12-10T13:01:04.228Z",
+        "id": 5,
+        "isDemo": true
+      },
+      {
+        "authorId": 8,
+        "body": "La typographie expressive revient fort dans les identités de quartier. Mon conseil : une seule police, mais poussée à fond, vaut mieux que trois polices timides.",
+        "category": "Graphisme",
+        "createdAt": "2026-12-11T09:01:04.228Z",
+        "id": 4,
+        "isDemo": true
+      },
+      {
+        "authorId": 4,
+        "body": "Premier artisan photographié pour ma série du Mile End : un luthier qui travaille dans le même atelier depuis 30 ans. La lumière de fin de journée faisait tout le travail.",
+        "category": "Photographie",
+        "createdAt": "2026-12-11T13:01:04.228Z",
+        "id": 3,
+        "isDemo": true
+      },
+      {
+        "authorId": 2,
+        "body": "Repérages terminés pour « Dernier métro ». La lumière des stations la nuit, c'est déjà du cinéma. Tournage dans trois semaines, il me reste le son et l'affiche à trouver.",
+        "category": "Cinéma",
+        "createdAt": "2026-12-12T08:01:04.228Z",
+        "id": 2,
+        "isDemo": true
+      },
+      {
+        "authorId": 9,
+        "body": "Je viens de tester la génération vidéo sur des plans du centre-ville : en partant d'une vraie photo et en animant seulement la lumière, le résultat est fou. L'IA propose, l'humain dispose. Quelqu'un veut expérimenter avec moi sur un court ?",
+        "category": "IA créative",
+        "createdAt": "2026-12-12T12:01:04.228Z",
+        "id": 1,
+        "isDemo": true
+      }
+    ],
+    "profiles": [
+      {
+        "availability": "maintenant",
+        "bio": "Je suis le goat",
+        "city": "Montréal",
+        "createdAt": "2026-12-12T14:31:41.910Z",
+        "discipline": "Design graphique",
+        "id": 1,
+        "isDemo": false,
+        "isMe": true,
+        "name": "Malick",
+        "portfolioUrl": "https://www.instagram.com/hamickk_?avpt=bzRncW50Y2N1M3pw&utm_source=qr",
+        "skills": [
+          "Branding",
+          "Illustration",
+          "Photoshop",
+          "Illustrator",
+          "Figma",
+          "After Effects",
+          "Montage vidéo"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Réalisatrice de courts métrages. Je tourne en lumière naturelle, avec des équipes petites et motivées. Deux courts présentés en festival, un troisième en préparation.",
+        "city": "Montréal · Plateau",
+        "createdAt": "2026-10-15T14:01:04.228Z",
+        "discipline": "Réalisation",
+        "id": 2,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Nadia Benali",
+        "portfolioUrl": null,
+        "skills": [
+          "Réalisation",
+          "Storyboard",
+          "Direction artistique",
+          "Cadrage"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Vidéaste touche-à-tout : clips, documentaires, captations. J'ai ma caméra, un drone et beaucoup trop de cartes mémoire.",
+        "city": "Montréal · Hochelaga",
+        "createdAt": "2026-10-21T14:01:04.228Z",
+        "discipline": "Vidéo",
+        "id": 3,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Émile Charbonneau",
+        "portfolioUrl": null,
+        "skills": [
+          "Cadrage",
+          "Montage vidéo",
+          "Drone",
+          "Étalonnage"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Photographe portrait et documentaire. J'aime les gens, les ateliers, la lumière de fin de journée. Je prépare une série sur les artisans du quartier.",
+        "city": "Montréal · Mile End",
+        "createdAt": "2026-10-26T14:01:04.228Z",
+        "discipline": "Photographie",
+        "id": 4,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Sofia Marchand",
+        "portfolioUrl": null,
+        "skills": [
+          "Portrait",
+          "Direction photo",
+          "Retouche",
+          "Photo produit"
+        ]
+      },
+      {
+        "availability": "bientot",
+        "bio": "Artiste et beatmaker. Je sors un single bientôt et je cherche du monde pour le clip et la pochette. Le son, c'est mon affaire, l'image, on la fait ensemble.",
+        "city": "Montréal · Saint-Henri",
+        "createdAt": "2026-10-29T14:01:04.228Z",
+        "discipline": "Musique / Son",
+        "id": 5,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Karim Haddad",
+        "portfolioUrl": null,
+        "skills": [
+          "Beatmaking",
+          "Prise de son",
+          "Mixage"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Motion designer, obsédée par les génériques et les boucles parfaites. After Effects est ma deuxième maison.",
+        "city": "Montréal · Rosemont",
+        "createdAt": "2026-11-01T14:01:04.228Z",
+        "discipline": "Motion design",
+        "id": 6,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Léa Fontaine",
+        "portfolioUrl": null,
+        "skills": [
+          "After Effects",
+          "Motion design",
+          "Animation 3D",
+          "Illustration"
+        ]
+      },
+      {
+        "availability": "occupe",
+        "bio": "Monteur et étalonneur. Je donne du rythme aux images des autres. Occupé sur un documentaire en ce moment, mais toujours partant pour discuter.",
+        "city": "Montréal · Verdun",
+        "createdAt": "2026-11-03T14:01:04.228Z",
+        "discipline": "Montage",
+        "id": 7,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Noah Tremblay",
+        "portfolioUrl": null,
+        "skills": [
+          "Montage vidéo",
+          "Étalonnage",
+          "After Effects"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Graphiste spécialisée en identité visuelle pour les petits commerces et les artistes. Typographie expressive, couleurs franches, zéro beige.",
+        "city": "Montréal · Parc-Extension",
+        "createdAt": "2026-11-06T14:01:04.228Z",
+        "discipline": "Graphisme",
+        "id": 8,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Aïcha Diallo",
+        "portfolioUrl": null,
+        "skills": [
+          "Branding",
+          "Typographie",
+          "Illustration",
+          "Réseaux sociaux"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Je mélange IA générative, Photoshop et motion pour créer des images impossibles. L'IA propose, l'humain dispose.",
+        "city": "Montréal · Griffintown",
+        "createdAt": "2026-11-12T14:01:04.228Z",
+        "discipline": "IA créative",
+        "id": 9,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Hugo Pelletier",
+        "portfolioUrl": null,
+        "skills": [
+          "Prompt IA",
+          "Photoshop",
+          "Direction artistique",
+          "Motion design"
+        ]
+      },
+      {
+        "availability": "bientot",
+        "bio": "Illustratrice et autrice de bande dessinée. Encre, aquarelle et beaucoup de neige dans mes histoires.",
+        "city": "Montréal · Côte-des-Neiges",
+        "createdAt": "2026-11-15T14:01:04.228Z",
+        "discipline": "Illustration",
+        "id": 10,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Maya Chen",
+        "portfolioUrl": null,
+        "skills": [
+          "Illustration",
+          "Storyboard",
+          "Typographie"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Directeur photo. Je cherche toujours la lumière juste, même à 3 h du matin dans une ruelle. Équipement complet, bonne humeur incluse.",
+        "city": "Montréal · Villeray",
+        "createdAt": "2026-11-18T14:01:04.228Z",
+        "discipline": "Cinéma",
+        "id": 11,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Gabriel Ouellette",
+        "portfolioUrl": null,
+        "skills": [
+          "Direction photo",
+          "Cadrage",
+          "Étalonnage",
+          "Prise de son"
+        ]
+      },
+      {
+        "availability": "maintenant",
+        "bio": "Photographe produit et styliste. Je mets en valeur les marques locales, du lookbook aux réseaux sociaux.",
+        "city": "Laval",
+        "createdAt": "2026-11-23T14:01:04.228Z",
+        "discipline": "Photographie",
+        "id": 12,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Inès Laroche",
+        "portfolioUrl": null,
+        "skills": [
+          "Photo produit",
+          "Stylisme",
+          "Retouche",
+          "Réseaux sociaux"
+        ]
+      },
+      {
+        "availability": "occupe",
+        "bio": "Animateur 3D en début de parcours. Je cherche des projets pour pratiquer et rencontrer du monde du milieu.",
+        "city": "Longueuil",
+        "createdAt": "2026-11-30T14:01:04.228Z",
+        "discipline": "Animation",
+        "id": 13,
+        "isDemo": true,
+        "isMe": false,
+        "name": "Théo Bergeron",
+        "portfolioUrl": null,
+        "skills": [
+          "Animation 3D",
+          "After Effects",
+          "Storyboard"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "budget": "Gratuit, places limitées",
+        "category": "Photographie",
+        "createdAt": "2026-12-12T18:08:27.367Z",
+        "deadline": "2026-12-17",
+        "description": "Résidence pour artistes amateurs ou semi-professionnels en arts visuels : aquarelle, acrylique, huile, photographie, collage ou dessin. Sessions aux deux semaines dès fin janvier 2027, exposition collective à la fin. Rencontre d'information le 14 janvier 2027.\n\nAppel réel de Maison de la culture de Pointe-aux-Trembles, Ville de Montréal. Inscription avant le 17 décembre 2026, sans dossier à présenter. Source : https://Montreal.ca/articles/residence-artistique-la-maison-de-la-culture-de-pat-81759\nJe cherche un duo pour préparer la candidature ensemble.",
+        "id": 13,
+        "isDemo": false,
+        "location": "Montréal · Pointe-aux-Trembles",
+        "ownerId": 1,
+        "roles": [
+          {
+            "skills": [
+              "Photographie",
+              "Illustration"
+            ],
+            "spots": 1,
+            "title": "Binôme de résidence"
+          },
+          {
+            "skills": [
+              "Typographie",
+              "Branding"
+            ],
+            "spots": 1,
+            "title": "Graphiste pour l'exposition finale"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Duo pour : Résidence artistique RDP-PAT (hiver-printemps 2027)"
+      },
+      {
+        "budget": "",
+        "category": "Cinéma",
+        "createdAt": "2026-11-02T14:01:04.228Z",
+        "deadline": null,
+        "description": "Court métrage de 6 minutes tourné dans les ruelles de Villeray, au lever du soleil. Sélectionné dans deux festivals de courts. L'équipe au complet est restée en contact pour le prochain.",
+        "id": 12,
+        "isDemo": true,
+        "location": "Montréal · Villeray",
+        "ownerId": 2,
+        "roles": [
+          {
+            "skills": [
+              "Direction photo",
+              "Cadrage"
+            ],
+            "spots": 1,
+            "title": "Directeur photo"
+          },
+          {
+            "skills": [
+              "Montage vidéo",
+              "Étalonnage"
+            ],
+            "spots": 1,
+            "title": "Monteur"
+          }
+        ],
+        "status": "termine",
+        "title": "Court métrage « Ruelle »"
+      },
+      {
+        "budget": "",
+        "category": "Photographie",
+        "createdAt": "2026-12-04T14:01:04.228Z",
+        "deadline": "2026-12-24",
+        "description": "Lookbook photo pour une petite marque de vêtements montréalaise, shooté dans des lieux du centre-ville. On prépare aussi le contenu réseaux sociaux du lancement.",
+        "id": 11,
+        "isDemo": true,
+        "location": "Montréal · centre-ville",
+        "ownerId": 12,
+        "roles": [
+          {
+            "skills": [
+              "Réseaux sociaux",
+              "Retouche"
+            ],
+            "spots": 1,
+            "title": "Contenu réseaux sociaux"
+          },
+          {
+            "skills": [
+              "Stylisme",
+              "Photo produit"
+            ],
+            "spots": 1,
+            "title": "Styliste"
+          }
+        ],
+        "status": "en_cours",
+        "title": "Lookbook pour une marque locale"
+      },
+      {
+        "budget": "Repas de l'équipe à partager",
+        "category": "Cinéma",
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "deadline": "2026-12-28",
+        "description": "Je veux tourner le pilote d'une série web comique en une seule fin de semaine, dans un appartement du Plateau. J'ai l'équipement image au complet. Je cherche un réalisateur, quelqu'un au stylisme et maquillage, et un monteur.",
+        "id": 10,
+        "isDemo": true,
+        "location": "Montréal · Plateau",
+        "ownerId": 11,
+        "roles": [
+          {
+            "skills": [
+              "Réalisation",
+              "Storyboard"
+            ],
+            "spots": 1,
+            "title": "Réalisateur"
+          },
+          {
+            "skills": [
+              "Stylisme",
+              "Maquillage"
+            ],
+            "spots": 2,
+            "title": "Stylisme et maquillage"
+          },
+          {
+            "skills": [
+              "Montage vidéo",
+              "After Effects"
+            ],
+            "spots": 1,
+            "title": "Monteur"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Pilote de série web tourné en une fin de semaine"
+      },
+      {
+        "budget": "",
+        "category": "Illustration",
+        "createdAt": "2026-11-20T14:01:04.228Z",
+        "deadline": null,
+        "description": "Une bande dessinée de 12 pages sur un hiver montréalais, dessinée à l'encre et à l'aquarelle, avec un lettrage fait main. Publiée en ligne et en petit tirage papier.",
+        "id": 9,
+        "isDemo": true,
+        "location": "Montréal",
+        "ownerId": 10,
+        "roles": [
+          {
+            "skills": [
+              "Typographie",
+              "Illustration"
+            ],
+            "spots": 1,
+            "title": "Graphiste et lettrage"
+          }
+        ],
+        "status": "termine",
+        "title": "Bande dessinée courte : Hiver à Montréal"
+      },
+      {
+        "budget": "",
+        "category": "Vidéo",
+        "createdAt": "2026-11-16T14:01:04.228Z",
+        "deadline": null,
+        "description": "Un documentaire de 15 minutes sur les skateparks de Montréal et les gens qui les font vivre, filmé sur un été complet. Publié ensemble, présenté dans un café du quartier.",
+        "id": 8,
+        "isDemo": true,
+        "location": "Montréal · plusieurs parcs",
+        "ownerId": 3,
+        "roles": [
+          {
+            "skills": [
+              "Montage vidéo",
+              "Étalonnage"
+            ],
+            "spots": 1,
+            "title": "Monteur"
+          },
+          {
+            "skills": [
+              "Prise de son",
+              "Mixage"
+            ],
+            "spots": 1,
+            "title": "Preneur de son"
+          }
+        ],
+        "status": "termine",
+        "title": "Documentaire : skateparks de Montréal"
+      },
+      {
+        "budget": "",
+        "category": "Motion design",
+        "createdAt": "2026-12-03T14:01:04.228Z",
+        "deadline": "2026-12-22",
+        "description": "Un générique de 20 secondes pour un balado qui parle de cinéma québécois : pellicule, néons, typographie qui danse. L'équipe est presque complète, on est en pleine production.",
+        "id": 7,
+        "isDemo": true,
+        "location": "À distance",
+        "ownerId": 6,
+        "roles": [
+          {
+            "skills": [
+              "Animation 3D",
+              "After Effects"
+            ],
+            "spots": 1,
+            "title": "Animateur 3D"
+          },
+          {
+            "skills": [
+              "Typographie",
+              "Branding"
+            ],
+            "spots": 1,
+            "title": "Graphiste pour le titre"
+          },
+          {
+            "skills": [
+              "Illustration",
+              "Storyboard"
+            ],
+            "spots": 1,
+            "title": "Illustrateur"
+          }
+        ],
+        "status": "en_cours",
+        "title": "Générique animé pour un balado cinéma"
+      },
+      {
+        "budget": "",
+        "category": "Graphisme",
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "deadline": "2026-12-30",
+        "description": "Je refais l'identité d'un café de Parc-Extension : logo, menu, affiches. Pour lancer ça proprement, je cherche un photographe produit pour les boissons et pâtisseries, et un motion designer pour les réseaux sociaux.",
+        "id": 6,
+        "isDemo": true,
+        "location": "Montréal · Parc-Extension",
+        "ownerId": 8,
+        "roles": [
+          {
+            "skills": [
+              "Photo produit",
+              "Retouche"
+            ],
+            "spots": 1,
+            "title": "Photographe produit"
+          },
+          {
+            "skills": [
+              "Motion design",
+              "Réseaux sociaux"
+            ],
+            "spots": 1,
+            "title": "Motion designer réseaux sociaux"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Identité visuelle pour un café de quartier"
+      },
+      {
+        "budget": "",
+        "category": "IA créative",
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "deadline": "2027-01-06",
+        "description": "Un court d'animation de 2 minutes où Montréal se transforme au fil des saisons, images générées par IA puis retravaillées à la main. Je cherche un motion designer, un illustrateur pour les décors de départ et un compositeur.",
+        "id": 5,
+        "isDemo": true,
+        "location": "À distance",
+        "ownerId": 9,
+        "roles": [
+          {
+            "skills": [
+              "Réalisation",
+              "Storyboard"
+            ],
+            "spots": 1,
+            "title": "Réalisatrice"
+          },
+          {
+            "skills": [
+              "After Effects",
+              "Motion design"
+            ],
+            "spots": 2,
+            "title": "Motion designer"
+          },
+          {
+            "skills": [
+              "Illustration",
+              "Storyboard"
+            ],
+            "spots": 1,
+            "title": "Illustrateur décors"
+          },
+          {
+            "skills": [
+              "Beatmaking",
+              "Mixage"
+            ],
+            "spots": 1,
+            "title": "Compositeur"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Court d'animation généré par IA"
+      },
+      {
+        "budget": "Impression du zine à partager",
+        "category": "Photographie",
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "deadline": "2027-01-11",
+        "description": "Je photographie dix artisans du Mile End dans leurs ateliers, en lumière naturelle. À la fin, on publie un petit zine imprimé. Je cherche un coup de main en stylisme et un graphiste pour la mise en page du zine.",
+        "id": 4,
+        "isDemo": true,
+        "location": "Montréal · Mile End",
+        "ownerId": 4,
+        "roles": [
+          {
+            "skills": [
+              "Stylisme",
+              "Photo produit"
+            ],
+            "spots": 1,
+            "title": "Styliste et assistante photo"
+          },
+          {
+            "skills": [
+              "Typographie",
+              "Branding"
+            ],
+            "spots": 1,
+            "title": "Graphiste pour le zine"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Série photo : les artisans du Mile End"
+      },
+      {
+        "budget": "",
+        "category": "Musique / Son",
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "deadline": "2026-12-26",
+        "description": "Je sors un single le mois prochain, ambiance nuit montréalaise, et je veux un clip simple et fort : un lieu, une lumière, une performance. Je cherche un vidéaste pour filmer, un monteur, et un graphiste pour la pochette du single.",
+        "id": 3,
+        "isDemo": true,
+        "location": "Montréal · Saint-Henri et centre-ville",
+        "ownerId": 5,
+        "roles": [
+          {
+            "skills": [
+              "Cadrage",
+              "Réalisation"
+            ],
+            "spots": 2,
+            "title": "Vidéaste pour filmer"
+          },
+          {
+            "skills": [
+              "Montage vidéo",
+              "Étalonnage"
+            ],
+            "spots": 1,
+            "title": "Monteur du clip"
+          },
+          {
+            "skills": [
+              "Branding",
+              "Illustration",
+              "Photoshop"
+            ],
+            "spots": 1,
+            "title": "Graphiste pour la pochette"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Clip pour mon prochain single"
+      },
+      {
+        "budget": "Location de caméra à partager",
+        "category": "Réalisation",
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "deadline": "2027-01-02",
+        "description": "Un court métrage de 8 minutes tourné de nuit dans le métro de Montréal : deux inconnus, un dernier train, une conversation qui change tout. Scénario prêt, repérages faits. Il me manque une équipe image et son, plus quelqu'un pour l'affiche.",
+        "id": 2,
+        "isDemo": true,
+        "location": "Montréal · stations de métro",
+        "ownerId": 2,
+        "roles": [
+          {
+            "skills": [
+              "Direction photo",
+              "Cadrage"
+            ],
+            "spots": 1,
+            "title": "Directeur photo"
+          },
+          {
+            "skills": [
+              "Prise de son",
+              "Mixage"
+            ],
+            "spots": 1,
+            "title": "Preneur de son"
+          },
+          {
+            "skills": [
+              "Branding",
+              "Typographie",
+              "Illustration"
+            ],
+            "spots": 1,
+            "title": "Graphiste pour l'affiche"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Court métrage « Dernier métro »"
+      },
+      {
+        "budget": "",
+        "category": "Vidéo",
+        "createdAt": "2026-12-12T14:55:45.333Z",
+        "deadline": null,
+        "description": "Film de fou",
+        "id": 1,
+        "isDemo": false,
+        "location": "Montréal",
+        "ownerId": 1,
+        "roles": [
+          {
+            "skills": [],
+            "spots": 1,
+            "title": "Videaste"
+          }
+        ],
+        "status": "ouvert",
+        "title": "Clip aro"
+      }
+    ],
+    "ratings": [
+      {
+        "createdAt": "2026-12-12T11:01:04.228Z",
+        "id": 68,
+        "projectId": 1,
+        "raterId": 9,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-12T06:01:04.228Z",
+        "id": 67,
+        "projectId": 1,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-11T19:01:04.228Z",
+        "id": 66,
+        "projectId": 1,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-29T14:01:04.228Z",
+        "id": 65,
+        "projectId": 12,
+        "raterId": 5,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-28T14:01:04.228Z",
+        "id": 64,
+        "projectId": 12,
+        "raterId": 12,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-27T14:01:04.228Z",
+        "id": 63,
+        "projectId": 12,
+        "raterId": 6,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-11-26T14:01:04.228Z",
+        "id": 62,
+        "projectId": 12,
+        "raterId": 10,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-25T14:01:04.228Z",
+        "id": 61,
+        "projectId": 12,
+        "raterId": 9,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-24T14:01:04.228Z",
+        "id": 60,
+        "projectId": 12,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-23T14:01:04.228Z",
+        "id": 59,
+        "projectId": 12,
+        "raterId": 3,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-22T14:01:04.228Z",
+        "id": 58,
+        "projectId": 12,
+        "raterId": 4,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 57,
+        "projectId": 11,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "id": 56,
+        "projectId": 11,
+        "raterId": 10,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "id": 55,
+        "projectId": 11,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-05T14:01:04.228Z",
+        "id": 54,
+        "projectId": 11,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 53,
+        "projectId": 10,
+        "raterId": 9,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 52,
+        "projectId": 10,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 51,
+        "projectId": 10,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 50,
+        "projectId": 10,
+        "raterId": 5,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 49,
+        "projectId": 10,
+        "raterId": 3,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-03T14:01:04.228Z",
+        "id": 48,
+        "projectId": 9,
+        "raterId": 12,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-02T14:01:04.228Z",
+        "id": 47,
+        "projectId": 9,
+        "raterId": 9,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-01T14:01:04.228Z",
+        "id": 46,
+        "projectId": 9,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-30T14:01:04.228Z",
+        "id": 45,
+        "projectId": 9,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-29T14:01:04.228Z",
+        "id": 44,
+        "projectId": 9,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-11-28T14:01:04.228Z",
+        "id": 43,
+        "projectId": 9,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "id": 42,
+        "projectId": 8,
+        "raterId": 1,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-05T14:01:04.228Z",
+        "id": 41,
+        "projectId": 8,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-04T14:01:04.228Z",
+        "id": 40,
+        "projectId": 8,
+        "raterId": 6,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-03T14:01:04.228Z",
+        "id": 39,
+        "projectId": 8,
+        "raterId": 9,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-02T14:01:04.228Z",
+        "id": 38,
+        "projectId": 8,
+        "raterId": 11,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-01T14:01:04.228Z",
+        "id": 37,
+        "projectId": 8,
+        "raterId": 4,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-11-30T14:01:04.228Z",
+        "id": 36,
+        "projectId": 8,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 35,
+        "projectId": 7,
+        "raterId": 11,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 34,
+        "projectId": 7,
+        "raterId": 4,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "id": 33,
+        "projectId": 7,
+        "raterId": 3,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "id": 32,
+        "projectId": 7,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-05T14:01:04.228Z",
+        "id": 31,
+        "projectId": 7,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-04T14:01:04.228Z",
+        "id": 30,
+        "projectId": 7,
+        "raterId": 9,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 29,
+        "projectId": 6,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 28,
+        "projectId": 6,
+        "raterId": 2,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 27,
+        "projectId": 6,
+        "raterId": 10,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "id": 26,
+        "projectId": 6,
+        "raterId": 12,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-06T14:01:04.228Z",
+        "id": 25,
+        "projectId": 6,
+        "raterId": 4,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 24,
+        "projectId": 5,
+        "raterId": 10,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 23,
+        "projectId": 5,
+        "raterId": 3,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 22,
+        "projectId": 5,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 21,
+        "projectId": 5,
+        "raterId": 5,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 20,
+        "projectId": 5,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 19,
+        "projectId": 5,
+        "raterId": 13,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-07T14:01:04.228Z",
+        "id": 18,
+        "projectId": 5,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 17,
+        "projectId": 4,
+        "raterId": 11,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 16,
+        "projectId": 4,
+        "raterId": 3,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 15,
+        "projectId": 4,
+        "raterId": 10,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 14,
+        "projectId": 4,
+        "raterId": 8,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-08T14:01:04.228Z",
+        "id": 13,
+        "projectId": 4,
+        "raterId": 2,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 12,
+        "projectId": 3,
+        "raterId": 6,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 11,
+        "projectId": 3,
+        "raterId": 12,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 10,
+        "projectId": 3,
+        "raterId": 11,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 9,
+        "projectId": 3,
+        "raterId": 9,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 8,
+        "projectId": 3,
+        "raterId": 4,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-09T14:01:04.228Z",
+        "id": 7,
+        "projectId": 3,
+        "raterId": 2,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-12T14:01:04.228Z",
+        "id": 6,
+        "projectId": 2,
+        "raterId": 6,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 5,
+        "projectId": 2,
+        "raterId": 8,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 4,
+        "projectId": 2,
+        "raterId": 10,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-11T14:01:04.228Z",
+        "id": 3,
+        "projectId": 2,
+        "raterId": 9,
+        "score": 4
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 2,
+        "projectId": 2,
+        "raterId": 4,
+        "score": 5
+      },
+      {
+        "createdAt": "2026-12-10T14:01:04.228Z",
+        "id": 1,
+        "projectId": 2,
+        "raterId": 3,
+        "score": 5
+      }
+    ],
+    "reposts": [
+      {
+        "createdAt": "2026-12-11T23:46:58.512Z",
+        "id": 5,
+        "isDemo": true,
+        "note": "Le clip de Karim se prépare, il reste la pochette du single à créer.",
+        "profileId": 9,
+        "projectId": 3
+      },
+      {
+        "createdAt": "2026-12-12T13:46:58.489Z",
+        "id": 4,
+        "isDemo": true,
+        "note": "Un pilote de série web en une fin de semaine, il manque stylisme et montage.",
+        "profileId": 5,
+        "projectId": 10
+      },
+      {
+        "createdAt": "2026-12-11T13:46:58.467Z",
+        "id": 3,
+        "isDemo": true,
+        "note": "Je réalise ce court avec Hugo : Montréal au fil des saisons, IA et main humaine.",
+        "profileId": 2,
+        "projectId": 5
+      },
+      {
+        "createdAt": "2026-12-12T03:46:58.382Z",
+        "id": 2,
+        "isDemo": true,
+        "note": "La série de Sofia sur les artisans du Mile End mérite un beau zine. Graphistes, manifestez-vous.",
+        "profileId": 8,
+        "projectId": 4
+      },
+      {
+        "createdAt": "2026-12-12T07:46:58.362Z",
+        "id": 1,
+        "isDemo": true,
+        "note": "Nadia tourne de nuit dans le métro et cherche encore le son et l'affiche. Qui embarque ?",
+        "profileId": 3,
+        "projectId": 2
+      }
+    ],
+    "settings": {
+      "badge": {
+        "collabPoints": 15,
+        "finishedPoints": 30,
+        "levels": [
+          {
+            "color": "#6e6e64",
+            "label": "Nouveau venu",
+            "min": 0
+          },
+          {
+            "color": "#0e7fb8",
+            "label": "En ascension",
+            "min": 20
+          },
+          {
+            "color": "#0b7a5c",
+            "label": "Confirmé",
+            "min": 60
+          },
+          {
+            "color": "#5b3df5",
+            "label": "Référence",
+            "min": 120
+          },
+          {
+            "color": "#e0245e",
+            "label": "Pilier du réseau",
+            "min": 220
+          }
+        ],
+        "sparkCap": 30,
+        "sparkPoints": 1,
+        "starPoints": 2
+      },
+      "categories": [
+        "Graphisme",
+        "Photographie",
+        "Vidéo",
+        "Réalisation",
+        "Montage",
+        "Motion design",
+        "IA créative",
+        "Cinéma",
+        "Illustration",
+        "Musique / Son",
+        "Animation",
+        "Autre"
+      ],
+      "feed": {
+        "defaultFilter": "top",
+        "showStats": true,
+        "showStories": true,
+        "sparkMeaning": "ça m'inspire",
+        "sparkName": "étincelle",
+        "sparkSymbol": "✳"
+      },
+      "identity": {
+        "appName": "Réseau créatifs freelance",
+        "ghostText": "514",
+        "headerTagline": "Montréal d'abord",
+        "headerTaglineAccent": "le monde ensuite",
+        "heroKicker": "Fil créatif — Montréal → monde",
+        "heroSubtitle": "Les projets des créatifs les mieux notés en premier, puis défile comme sur Instagram.",
+        "heroTitle": "Les mieux notés",
+        "heroTitleAccent": "d'abord"
+      },
+      "nav": {
+        "defaultTab": "fil",
+        "hidden": [],
+        "labels": {
+          "collabs": "Collabs",
+          "creatifs": "Créatifs",
+          "fil": "Fil",
+          "news": "News",
+          "profil": "Profil",
+          "projets": "Projets",
+          "swipe": "Swipe"
+        },
+        "order": [
+          "fil",
+          "swipe",
+          "projets",
+          "news",
+          "creatifs",
+          "collabs",
+          "profil"
+        ]
+      },
+      "newsTopics": [
+        "Art",
+        "Graphisme",
+        "Photographie",
+        "Vidéo",
+        "Réalisation",
+        "Cinéma",
+        "IA créative",
+        "Illustration",
+        "Animation",
+        "Motion design",
+        "Musique / Son",
+        "Montréal"
+      ],
+      "sections": {
+        "showBlindProject": true,
+        "showOpportunities": true,
+        "showSimulationBanner": true
+      },
+      "skills": [
+        "Branding",
+        "Typographie",
+        "Illustration",
+        "Photoshop",
+        "Illustrator",
+        "Figma",
+        "Cadrage",
+        "Direction photo",
+        "Réalisation",
+        "Montage vidéo",
+        "Étalonnage",
+        "After Effects",
+        "Motion design",
+        "Drone",
+        "Portrait",
+        "Photo produit",
+        "Retouche",
+        "Storyboard",
+        "Prompt IA",
+        "Prise de son",
+        "Mixage",
+        "Beatmaking",
+        "Direction artistique",
+        "Réseaux sociaux",
+        "Stylisme",
+        "Maquillage",
+        "Scénographie",
+        "Animation 3D"
+      ],
+      "theme": {
+        "accent": "#f2f2ec",
+        "amber": "#d8d8ce",
+        "bgDark": "#0c0c0b",
+        "bgLight": "#ececea",
+        "coral": "#161613",
+        "cyan": "#8a8a80",
+        "font": "mono",
+        "pink": "#6e6e64",
+        "preset": "Mono encre",
+        "stickers": false,
+        "surfaceDark": "#171716",
+        "surfaceLight": "#fafaf8",
+        "textDark": "#f2f2ec",
+        "textLight": "#111110",
+        "texture": false,
+        "violet": "#3a3a36"
+      }
+    },
+    "sparks": [
+      {
+        "createdAt": "2026-12-08T09:46:58.087Z",
+        "id": 31,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 12
+      },
+      {
+        "createdAt": "2026-12-07T23:46:58.066Z",
+        "id": 30,
+        "isDemo": true,
+        "profileId": 5,
+        "projectId": 12
+      },
+      {
+        "createdAt": "2026-12-09T10:46:58.045Z",
+        "id": 29,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 9
+      },
+      {
+        "createdAt": "2026-12-08T19:46:58.017Z",
+        "id": 28,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 9
+      },
+      {
+        "createdAt": "2026-12-09T15:46:57.991Z",
+        "id": 27,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 8
+      },
+      {
+        "createdAt": "2026-12-09T05:46:57.967Z",
+        "id": 26,
+        "isDemo": true,
+        "profileId": 11,
+        "projectId": 8
+      },
+      {
+        "createdAt": "2026-12-12T19:46:57.942Z",
+        "id": 25,
+        "isDemo": true,
+        "profileId": 9,
+        "projectId": 10
+      },
+      {
+        "createdAt": "2026-12-12T16:46:57.912Z",
+        "id": 24,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 10
+      },
+      {
+        "createdAt": "2026-12-12T09:46:57.870Z",
+        "id": 23,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 10
+      },
+      {
+        "createdAt": "2026-12-12T03:46:57.845Z",
+        "id": 22,
+        "isDemo": true,
+        "profileId": 3,
+        "projectId": 10
+      },
+      {
+        "createdAt": "2026-12-11T14:46:57.819Z",
+        "id": 21,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 6
+      },
+      {
+        "createdAt": "2026-12-10T16:46:57.769Z",
+        "id": 20,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 6
+      },
+      {
+        "createdAt": "2026-12-10T01:46:57.738Z",
+        "id": 19,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 6
+      },
+      {
+        "createdAt": "2026-12-12T08:46:57.707Z",
+        "id": 18,
+        "isDemo": true,
+        "profileId": 3,
+        "projectId": 5
+      },
+      {
+        "createdAt": "2026-12-11T17:46:57.663Z",
+        "id": 17,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 5
+      },
+      {
+        "createdAt": "2026-12-10T23:46:57.623Z",
+        "id": 16,
+        "isDemo": true,
+        "profileId": 13,
+        "projectId": 5
+      },
+      {
+        "createdAt": "2026-12-10T11:46:57.578Z",
+        "id": 15,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 5
+      },
+      {
+        "createdAt": "2026-12-12T13:46:57.519Z",
+        "id": 14,
+        "isDemo": true,
+        "profileId": 11,
+        "projectId": 4
+      },
+      {
+        "createdAt": "2026-12-12T01:46:57.469Z",
+        "id": 13,
+        "isDemo": true,
+        "profileId": 8,
+        "projectId": 4
+      },
+      {
+        "createdAt": "2026-12-11T03:46:57.437Z",
+        "id": 12,
+        "isDemo": true,
+        "profileId": 2,
+        "projectId": 4
+      },
+      {
+        "createdAt": "2026-12-10T21:46:57.405Z",
+        "id": 11,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 4
+      },
+      {
+        "createdAt": "2026-12-12T14:46:57.366Z",
+        "id": 10,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 3
+      },
+      {
+        "createdAt": "2026-12-12T05:46:57.325Z",
+        "id": 9,
+        "isDemo": true,
+        "profileId": 12,
+        "projectId": 3
+      },
+      {
+        "createdAt": "2026-12-11T21:46:57.282Z",
+        "id": 8,
+        "isDemo": true,
+        "profileId": 9,
+        "projectId": 3
+      },
+      {
+        "createdAt": "2026-12-11T07:46:57.242Z",
+        "id": 7,
+        "isDemo": true,
+        "profileId": 2,
+        "projectId": 3
+      },
+      {
+        "createdAt": "2026-12-12T20:46:57.201Z",
+        "id": 6,
+        "isDemo": true,
+        "profileId": 6,
+        "projectId": 2
+      },
+      {
+        "createdAt": "2026-12-12T17:46:57.176Z",
+        "id": 5,
+        "isDemo": true,
+        "profileId": 9,
+        "projectId": 2
+      },
+      {
+        "createdAt": "2026-12-12T11:46:57.148Z",
+        "id": 4,
+        "isDemo": true,
+        "profileId": 10,
+        "projectId": 2
+      },
+      {
+        "createdAt": "2026-12-12T03:46:57.098Z",
+        "id": 3,
+        "isDemo": true,
+        "profileId": 8,
+        "projectId": 2
+      },
+      {
+        "createdAt": "2026-12-11T19:46:57.053Z",
+        "id": 2,
+        "isDemo": true,
+        "profileId": 3,
+        "projectId": 2
+      },
+      {
+        "createdAt": "2026-12-11T17:46:57.019Z",
+        "id": 1,
+        "isDemo": true,
+        "profileId": 4,
+        "projectId": 2
+      }
+    ]
+  },
+  "instructions_for_claude": [
+    "Reconstruis ou continue cette application à partir de ce fichier JSON.",
+    "Garde le concept, les écrans et les règles de badge décrits ici.",
+    "Commence par une version mobile-first fonctionnelle avec authentification, profils, portfolios, projets, candidatures par rôle, messagerie, fil, swipe, news et badges.",
+    "Remplace les données simulées par de vraies données utilisateur, mais garde-les comme données de démonstration clairement étiquetées si besoin.",
+    "Demande à Malick avant tout choix qui change le concept, le nom final ou le modèle gratuit."
+  ]
+}
