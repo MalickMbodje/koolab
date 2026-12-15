@@ -40,6 +40,16 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
   - `KB.refresh()` : recharge toutes les 20 s (sauf si une fenêtre est ouverte ou qu'on écrit).
 - Identifiants : `nid()` génère des grands nombres basés sur `Date.now()` pour éviter les collisions entre appareils.
 
+## Performance (2026-12-15)
+
+- supabase-js épinglé en version exacte (`@2.120.1/dist/umd/supabase.js`, cache immuable) et chargé en `defer` :
+  `KB.start` est lancé au `DOMContentLoaded` si `window.supabase` n'est pas encore là.
+- Démarrage instantané : `kb-me` (localStorage) garde `{u: uid, n: num}` ; si le jeton Supabase local correspond,
+  l'appli s'affiche aussitôt avec les données en cache (`KB_CACHE`), puis `KB.enter(true)` rafraîchit en silence.
+  `KB.ready` bloque l'envoi (`KB.sync`) tant que la première synchro n'est pas faite.
+- **Limite connue** : photos stockées en base64 dans `items.data` et vidéos seulement dans l'IndexedDB de l'appareil
+  qui les a ajoutées (les autres ne les voient pas). Chaque `KB.pull` retélécharge tout. Prochaine étape : Supabase Storage.
+
 ## Supabase
 
 - Projet : `https://iurboqslwzxuprtevltd.supabase.co`
