@@ -1,0 +1,12 @@
+# Documents personnels (commandes, factures) : jamais sur GitHub
+prive/
+
+# Secrets éventuels
+.env
+.env.*
+*.key
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,72 @@
+# Koolab — contexte du projet
+
+Koolab est un réseau social mobile pour créatifs freelance (graphistes, rappeurs, vidéastes…).
+Slogan : « Les créatifs font mieux ensemble. » Look noir et jaune (`#ffd23f`), logo à lunettes,
+affiches génératives colorées, typo Unbounded + Inter Tight. Interface en français.
+
+Le projet a été construit dans une conversation claude.ai, puis repris ici (Claude Code) le 2026-12-15.
+L'appli fonctionne : comptes, données partagées en ligne via Supabase.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | **L'appli entière** (HTML + CSS + JS dans un seul fichier, ~835 lignes, sans build). |
+| `supabase/schema.sql` | Schéma de la base : tables `profiles` et `items`, sécurité RLS. À exécuter dans Supabase > SQL Editor. |
+| `serve.ps1` | Petit serveur local pour tester sur téléphone (même Wi‑Fi). `powershell -ExecutionPolicy Bypass -File serve.ps1` puis `http://<IP du PC>:8080/`. |
+| `archive/index-v1-sans-supabase.html` | Ancienne version, données uniquement en local (localStorage). Référence seulement. |
+| `prive/` | Documents personnels (commande Namecheap). **Ignoré par Git**, ne jamais publier. |
+
+## Fonctionnalités
+
+Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil (navigation par `location.hash`, ex. `#decouvrir`).
+- Fil de projets, swipe de projets (droite = intéressé, gauche = passer).
+- Découvrir façon Reels : projets réalisés en plein écran, slider d'images, notation.
+- Appels à collaboration par rôle : postuler, accepter des candidatures, invitations.
+- Profils avec portfolio, abonnements, badges gagnés par les collaborations.
+- « Étincelles » (likes), reposts, notes, commentaires, messages privés.
+- Écran d'ouverture animé (splash) ; sur grand écran, l'appli s'affiche dans un cadre d'iPhone.
+
+## Architecture du code (`index.html`)
+
+- Données de démo dans un `<script id="seed" type="application/json">` → `SEED`.
+- État global `S` (sauvegardé dans `localStorage` sous la clé `rcf-v2`), `save()` puis `render()`.
+- `ME` = numéro (`num`) du profil connecté. Actions utilisateur dans l'objet `A` (`data-act="..."`).
+- Partie en ligne : objet `KB` en fin de fichier (« Koolab en ligne »).
+  - `KB.start()` crée le client Supabase, gère la session et l'écran de connexion (`authForm`).
+  - `KB.enter()` crée le profil au premier login. Le **premier compte** récupère le profil n°1 (Malick, le créateur) et ses projets locaux.
+  - `KB.pull()` charge `profiles` + `items` et les fusionne avec une base de démo réduite (`DEMO_KEEP=[9,12]`, profils de démo gardés).
+  - `KB.sync()` / `KB.flush()` : envoi différé (400 ms) des changements, par diff avec des instantanés JSON (`KB.snap`).
+  - `KB.refresh()` : recharge toutes les 20 s (sauf si une fenêtre est ouverte ou qu'on écrit).
+- Identifiants : `nid()` génère des grands nombres basés sur `Date.now()` pour éviter les collisions entre appareils.
+
+## Supabase
+
+- Projet : `https://iurboqslwzxuprtevltd.supabase.co`
+- Clé utilisée dans le code : clé **publishable** (`sb_publishable_…`). Elle est faite pour être publique ;
+  la sécurité repose sur les règles RLS de `schema.sql`. **Ne jamais mettre la clé `service_role` / secret dans le code.**
+- Tables :
+  - `profiles (id uuid = auth.users.id, num bigint unique, data jsonb)` — `num` est l'id du profil dans l'appli.
+  - `items (id bigint, kind text, owner uuid, to_user uuid, data jsonb)` — un objet de l'appli par ligne.
+    `kind` ∈ `projects, portfolioItems, comments, messages, applications, sparks, reposts, ratings, pfSparks, pfRatings, posts`.
+- RLS : tout utilisateur connecté lit tout, sauf les `messages` (expéditeur/destinataire seulement) ;
+  on ne crée/supprime que ce qui est à soi ; le destinataire peut modifier (ex. accepter une candidature).
+- Auth : email + mot de passe, confirmation par email, mot de passe oublié. Les liens de redirection utilisent
+  `location.origin + location.pathname` → **l'adresse du site doit être ajoutée dans Supabase > Authentication > URL Configuration**
+  (Site URL + Redirect URLs) à chaque nouvelle adresse (localhost, domaine final…).
+- Images : stockées en data-URL dans le JSON (`data`). Limite pratique : les grosses images peuvent être refusées (toast « Image trop lourde »).
+  Piste d'amélioration : Supabase Storage.
+
+## Mise en ligne (prévu)
+
+- Domaine acheté chez Namecheap (voir `prive/`).
+- Site statique : n'importe quel hébergeur statique convient (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+  Pas de build : publier le dossier tel quel, `index.html` à la racine.
+- Après mise en ligne : ajouter le domaine dans Supabase (URL Configuration), puis faire pointer le DNS Namecheap vers l'hébergeur.
+
+## Règles de travail
+
+- Garder un seul fichier `index.html` sans outil de build, sauf décision contraire de Malick.
+- Interface et textes en français, tutoiement.
+- Tester sur téléphone (mobile d'abord) après chaque changement d'interface.
+- Tout changement de schéma : modifier `supabase/schema.sql` (idempotent : `if not exists`, `drop policy if exists`) et le relancer dans Supabase.
