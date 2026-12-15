@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffd23f">
 <title>Koolab</title>
 <meta name="claude:search" content="Koolab, prototype mobile avec vidéos et abonnés, à cinq onglets façon Instagram (Accueil, Découvrir, Messages, Recherche, Profil), avec onglet Découvrir façon Reels (projets réalisés en plein écran, images en slider horizontal, notation), présenté dans un cadre d’iPhone 16 Pro Max sur grand écran d'un réseau social pour créatifs freelance : fil de projets façon Instagram, swipe de projets, appels à collaboration par rôle, profils avec portfolio et badges gagnés par les collaborations. On y donne des étincelles, on postule à un rôle, on accepte des candidatures et on échange des messages. Animation d’ouverture avec le logo à lunettes, look noir et jaune, affiches génératives colorées.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://iurboqslwzxuprtevltd.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#111110);--sf:light-dark(#ffffff,#1c1b19);--ink:light-dark(#151412,#f3f0ea);--mut:light-dark(#6b665e,#a39d93);--ln:light-dark(#e2ddd4,#2c2a27);--co:#2b3cff;--to:#ff5a36;--su:#ffd23f;--pk:#ff7ab6;--T:'Unbounded',system-ui,sans-serif}
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#f4f1ec;--sf:#fff;--ink:#151412;--mut:#6b665e;--ln:#e2ddd4}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111110;--sf:#1c1b19;--ink:#f3f0ea;--mut:#a39d93;--ln:#2c2a27}}:root[data-theme=dark]{--bg:#111110;--sf:#1c1b19;--ink:#f3f0ea;--mut:#a39d93;--ln:#2c2a27}}
@@ -590,7 +592,7 @@ function projForm(j){j=j||{title:'',category:G().categories[0],description:'',lo
  <button type="button" class="btn sm alt" data-act="addrole">+ Ajouter un rôle</button>
  <p><button class="btn co" style="width:100%;margin-top:18px">${j.id?'Enregistrer':'Publier l’appel à collaboration'}</button></p></form>`}
 const roleRow=r=>`<div class="rr"><input name="rt" placeholder="Ex. Directeur photo" value="${esc(r.title)}" aria-label="Titre du rôle"><input name="rs" type="number" min="1" value="${r.spots}" aria-label="Places"><button type="button" class="btn sm alt" data-act="delrole" aria-label="Retirer">×</button><input name="rk" placeholder="Compétences, séparées par des virgules" value="${esc(r.skills.join(', '))}" style="grid-column:1/-1" aria-label="Compétences"></div>`;
-const toImg=f=>f.type.startsWith('video/')?storeVideo(f):f.type=='image/gif'?new Promise(res=>{if(f.size>2.5e6){toast('GIF trop lourd (2,5 Mo max dans le prototype)');return res(null)}const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(f)}):new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};im.onerror=()=>res(null);im.src=fr.result};fr.readAsDataURL(f)});
+const toImg=f=>f.type.startsWith('video/')?storeVideo(f):f.type=='image/gif'?new Promise(res=>{if(f.size>2.5e6){toast('GIF trop lourd (2,5 Mo max dans le prototype)');return res(null)}const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(f)}):new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>res(null);im.src=fr.result};fr.readAsDataURL(f)});
 function head(cat,title,p,extra){return`<div class="bhead"><span class="pill">${esc(cat)}</span><h1>${esc(title)}</h1><div class="row" style="gap:12px"><button data-act="prof" data-v="${p.id}" class="row">${ring(p,44)}<span style="text-align:left"><b>${esc(p.name)}</b> ${demo(p)}<br><span class="small mut">${esc(p.discipline)} · ${esc(p.city)}</span></span></button>${badge(p.id)}${p.id!=ME?`<button class="chip" data-act="follow" data-v="${p.id}">${S.follows.includes(p.id)?'Suivi':'Suivre'}</button>`:''}</div>${extra||''}</div>`}
 function more(pid,skip){const L=S.portfolioItems.filter(i=>i.profileId==pid&&i.id!=skip).slice(0,6);return L.length?`<h3 class="sec" style="font-size:18px">Plus de ${esc(P(pid).name.split(' ')[0])}</h3><div class="more">${L.map(i=>`<button data-act="pf" data-v="${i.id}" aria-label="${esc(i.title)}">${thumb(i)}</button>`).join('')}</div>`:''}
 function board(title,html,key){const v=$('#viewer'),same=v.classList.contains('on')&&v.dataset.k==key,y=v.scrollTop;$('#viewerIn').innerHTML=`<div class="vbar"><button class="vx" data-act="vclose" aria-label="Fermer">×</button><b>${esc(title)}</b></div>`+html;v.dataset.k=key;v.classList.add('on');v.scrollTop=same?y:0;lockSync()}
@@ -699,7 +701,7 @@ function bindSwipe(){const c=$('#swc');if(!c)return;let x0=null,dx=0;const y=c.q
  c.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;y.style.opacity=Math.max(0,dx/120);n.style.opacity=Math.max(0,-dx/120)});
  const end=()=>{if(x0==null)return;x0=null;c.style.transition='';const id=c.dataset.id;if(dx>110){c.style.transform='translateX(130%) rotate(20deg)';setTimeout(()=>{c.style.transform='';y.style.opacity=0;A.want(id)},200)}else if(dx<-110){c.style.transform='translateX(-130%) rotate(-20deg)';setTimeout(()=>A.pass(id),200)}else{c.style.transform='';y.style.opacity=n.style.opacity=0;if(Math.abs(dx)<6)A.open(id)}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-{const sp=$('#splash'),off=()=>{sp.classList.add('off');setTimeout(()=>sp.remove(),500)};const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;sp.addEventListener('click',off);setTimeout(off,rm?600:2300)}
+{const sp=$('#splash'),off=()=>{sp.classList.add('off');setTimeout(()=>sp.remove(),500)};const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;sp.addEventListener('click',off);setTimeout(off,rm?500:1600)}
 addEventListener('resize',()=>{if(location.hash=='#decouvrir')sizeReels()});
 addEventListener('hashchange',()=>{close();scr().scrollTop=0;render()});
 {try{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4)d.data[i+3]=Math.random()*140;x.putImageData(d,0,0);document.getElementById('grainimg').setAttribute('href',c.toDataURL())}catch(e){}}
@@ -765,7 +767,11 @@ function authForm(msg,err){const up=authMode=='signup';
    authMsg(/invalid login/i.test(m)?'Email ou mot de passe incorrect.':/not confirmed/i.test(m)?'Confirme d’abord ton email avec le lien reçu.':/already registered|already exists/i.test(m)?'Ce compte existe déjà : connecte-toi.':/rate limit|security purposes/i.test(m)?'Trop d’essais, attends une minute.':'Problème de connexion. Vérifie internet et réessaie.',1)}};}
 
 /* entrée dans l'app */
-KB.enter=async()=>{authShell('<p class="ld">Chargement de Koolab…</p>');
+/* démarrage rapide : si ce compte était déjà connecté sur cet appareil, on affiche tout de suite
+   les dernières données gardées, puis on rafraîchit en arrière-plan */
+const KB_CACHE=(()=>{try{const c=JSON.parse(localStorage.getItem('kb-me')),t=JSON.parse(localStorage.getItem('sb-iurboqslwzxuprtevltd-auth-token'));
+ if(c&&t&&t.user&&t.user.id==c.u&&S.profiles.some(p=>p.id==c.n&&!p.isDemo)){ME=c.n;return c}}catch(e){}return null})();
+KB.enter=async(quiet)=>{if(!quiet)authShell('<p class="ld">Chargement de Koolab…</p>');
  try{const pr=await KB.sb.from('profiles').select('*');if(pr.error)throw pr.error;
   let mine=pr.data.find(r=>r.id==KB.user.id);
   if(!mine){const md=KB.user.user_metadata||{};const claim=!pr.data.some(r=>r.num==1);let num,data;
@@ -778,10 +784,11 @@ KB.enter=async()=>{authShell('<p class="ld">Chargement de Koolab…</p>');
    if(mine.num==1){/* le premier compte récupère les projets réels de Malick gardés sur cet appareil */
     const rows=[];for(const k of ['projects','portfolioItems'])(S[k]||[]).forEach(x=>{if(!x.isDemo&&ownOf(k,x)==1)rows.push({id:x.id,kind:k,owner:KB.user.id,data:x})});
     if(rows.length){const r=await KB.sb.from('items').upsert(rows);if(r.error)console.warn(r.error)}}}
-  ME=mine.num;KB.sig='';await KB.pull();
+  ME=mine.num;try{localStorage.setItem('kb-me',JSON.stringify({u:KB.user.id,n:ME}))}catch(e){}
+  KB.sig='';await KB.pull();KB.ready=1;
   const a=$('#auth');if(a){a.style.transition='opacity .35s';a.style.opacity=0;setTimeout(()=>a.remove(),380)}
-  render();
- }catch(e){console.error(e);authForm(/relation|does not exist|schema cache/i.test(String(e.message))?'La base de données n’est pas encore prête (étape SQL à faire dans Supabase).':'Impossible de charger Koolab. Vérifie internet et réessaie.',1)}};
+  if(quiet){if(!$('#sheet').classList.contains('on')&&!$('#viewer').classList.contains('on')){const y=scr().scrollTop;render();scr().scrollTop=y}}else render();
+ }catch(e){console.error(e);if(quiet){KB.ready=1;toast('Connexion lente : tu vois les dernières données enregistrées');return}authForm(/relation|does not exist|schema cache/i.test(String(e.message))?'La base de données n’est pas encore prête (étape SQL à faire dans Supabase).':'Impossible de charger Koolab. Vérifie internet et réessaie.',1)}};
 
 KB.pull=async()=>{const [pr,it]=await Promise.all([KB.sb.from('profiles').select('*'),KB.sb.from('items').select('*').order('created_at').limit(10000)]);
  if(pr.error||it.error)throw (pr.error||it.error);
@@ -795,7 +802,7 @@ KB.pull=async()=>{const [pr,it]=await Promise.all([KB.sb.from('profiles').select
  KB.snapP=JSON.stringify({...P(ME),follows:S.follows});
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true};
 
-KB.sync=()=>{if(!KB.user)return;KB.pending=1;clearTimeout(KB.t);KB.t=setTimeout(KB.flush,400)};
+KB.sync=()=>{if(!KB.user||!KB.ready)return;KB.pending=1;clearTimeout(KB.t);KB.t=setTimeout(KB.flush,400)};
 KB.flush=async()=>{if(!KB.user)return;if(KB.busy){KB.again=1;return}KB.busy=1;KB.again=0;KB.pending=0;const later=[];
  try{const mineUps=[],otherUps=[],dels=[];
   for(const k of KINDS){const cur=new Map((S[k]||[]).filter(x=>x&&!KB.base.has(k+':'+x.id)).map(x=>[x.id,x]));
@@ -816,19 +823,19 @@ KB.flush=async()=>{if(!KB.user)return;if(KB.busy){KB.again=1;return}KB.busy=1;KB
 KB.refresh=async()=>{if(!KB.user||document.hidden||KB.busy||KB.pending)return;
  if($('#sheet').classList.contains('on')||$('#viewer').classList.contains('on'))return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea,select'))return;
  try{if(await KB.pull()){const y=scr().scrollTop;render();scr().scrollTop=y}}catch(e){}};
-setInterval(KB.refresh,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)KB.refresh()});
-A.logout=async()=>{try{await KB.sb.auth.signOut()}catch(e){}KB.user=null;close();A.vclose();try{localStorage.removeItem(KEY)}catch(e){}authMode='login';authForm('Tu es déconnecté.')};
+setInterval(KB.refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)KB.refresh()});
+A.logout=async()=>{try{await KB.sb.auth.signOut()}catch(e){}KB.user=null;KB.ready=0;close();A.vclose();try{localStorage.removeItem(KEY);localStorage.removeItem('kb-me')}catch(e){}authMode='login';authForm('Tu es déconnecté.')};
 {const _ep=A.editp;A.editp=(...a)=>{_ep(...a);$('#sheetIn').insertAdjacentHTML('beforeend',`<p style="text-align:center;margin:28px 0 8px"><button class="btn alt" data-act="logout">Se déconnecter</button></p><p class="hint" style="text-align:center">${esc(KB.user&&KB.user.email||'')}</p>`)}}
 
 KB.start=async()=>{if(!window.supabase||!supabase.createClient){authShell('<p class="msg err">Koolab n’arrive pas à se connecter. Vérifie internet et recharge la page.</p>');return}
  KB.sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- authShell('<p class="ld">Chargement…</p>');
- try{const {data}=await KB.sb.auth.getSession();if(data.session){KB.user=data.session.user;return KB.enter()}}catch(e){}
+ try{const {data}=await KB.sb.auth.getSession();if(data.session){KB.user=data.session.user;return KB.enter(!!KB_CACHE&&KB_CACHE.u==KB.user.id)}}catch(e){}
  KB.sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){authShell(`<form id="npw"><label for="np">Nouveau mot de passe</label><input id="np" type="password" minlength="6" autocomplete="new-password" required><button class="btn">Enregistrer</button><p class="msg"></p></form>`);
   $('#npw').onsubmit=async e=>{e.preventDefault();const {error}=await KB.sb.auth.updateUser({password:$('#np').value});if(error)return authMsg('Mot de passe refusé (6 caractères minimum).',1);KB.user=s.user;KB.enter()}}});
  authForm()};
 
-KB.start();
+if(KB_CACHE)render();else authShell('<p class="ld">Chargement…</p>');
+if(window.supabase)KB.start();else addEventListener('DOMContentLoaded',KB.start);
 }
 </script>
 </body>
