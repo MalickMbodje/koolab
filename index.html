@@ -327,7 +327,8 @@ const vAsp=s=>{const m=vmeta(vk(s));return m&&m.w?m.w/m.h:16/9};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
 async function upMedia(path,blob,type){if(!KB.sb||!KB.user)throw new Error('hors ligne');
- const r=await KB.sb.storage.from('media').upload(path,blob,{contentType:type||blob.type,cacheControl:'31536000',upsert:true});if(r.error)throw r.error;return pub(path)}
+ const r=await KB.sb.storage.from('media').upload(path,blob,{contentType:type||blob.type,cacheControl:'31536000'});
+ if(r.error&&!/exist|duplicate|409/i.test((r.error.message||'')+(r.error.statusCode||'')))throw r.error;return pub(path)}
 async function upImage(blob){const ext=blob.type=='image/gif'?'gif':blob.type=='image/png'?'png':'jpg';return upMedia(`${KB.user.id}/i${rid()}.${ext}`,blob)}
 const PLAY='<span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
 function media(s,mode){if(!isVid(s))return`<img src="${esc(s)}" alt="" draggable="false"${mode=='lazy'?' loading="lazy"':''}>`;const k=vk(s),p=poster(s);
