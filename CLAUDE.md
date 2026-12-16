@@ -71,6 +71,12 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Images : stockées en data-URL dans le JSON (`data`). Limite pratique : les grosses images peuvent être refusées (toast « Image trop lourde »).
   Piste d'amélioration : Supabase Storage.
 
+## Emails (en cours, 2026-12-15)
+
+- Envoi prévu via **Resend** (SMTP) avec l'expéditeur `no-reply@koolab.art` ; domaine à vérifier dans Resend (enregistrements DNS chez Namecheap).
+- Supabase > Authentication > SMTP : `smtp.resend.com`, port 465, utilisateur `resend`, mot de passe = clé API Resend (jamais dans le code ni sur GitHub).
+- Modèles en français dans `supabase/emails/` (confirmation, mot de passe), à coller dans Supabase > Authentication > Emails > Templates.
+
 ## GitHub et mise en ligne
 
 - Dépôt : https://github.com/MalickMbodje/koolab (public), branche `main`.
