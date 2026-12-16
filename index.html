@@ -788,7 +788,7 @@ function authForm(msg,err){const up=authMode=='signup';
     authMode='login';authForm('Compte créé. Ouvre l’email de confirmation qu’on vient de t’envoyer, puis connecte-toi.');}
    else{const {data,error}=await KB.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;KB.user=data.user;await KB.enter()}}
   catch(er){b.disabled=false;const m=String(er&&er.message||'');
-   authMsg(/invalid login/i.test(m)?'Email ou mot de passe incorrect.':/not confirmed/i.test(m)?'Confirme d’abord ton email avec le lien reçu.':/already registered|already exists/i.test(m)?'Ce compte existe déjà : connecte-toi.':/rate limit|security purposes/i.test(m)?'Trop d’essais, attends une minute.':'Problème de connexion. Vérifie internet et réessaie.',1)}};}
+   authMsg(/invalid login/i.test(m)?'Email ou mot de passe incorrect.':/not confirmed/i.test(m)?'Confirme d’abord ton email avec le lien reçu.':/already registered|already exists/i.test(m)?'Ce compte existe déjà : connecte-toi.':/rate limit|security purposes/i.test(m)?'Trop d’essais, attends une minute.':/sending|smtp|email/i.test(m)?'L’email de confirmation n’a pas pu partir. Réessaie dans quelques minutes.':'Problème de connexion. Vérifie internet et réessaie.',1);console.warn('Auth :',m)}};}
 
 /* entrée dans l'app */
 /* démarrage rapide : si ce compte était déjà connecté sur cet appareil, on affiche tout de suite
