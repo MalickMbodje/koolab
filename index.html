@@ -758,7 +758,8 @@ const AUTH_CSS=`#auth{position:fixed;inset:0;z-index:99;background:#ffd23f;color
 #auth .btn{width:100%;margin-top:18px;min-height:52px;background:#151412;color:#ffd23f;font-size:17px}
 #auth .asw{margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 #auth .msg{min-height:22px;width:100%;margin:10px 0 0;text-align:center;font-weight:600}#auth .msg.err{color:#a3220b}
-#auth .ld{text-align:center;font-weight:700}`;
+#auth .ld{text-align:center;font-weight:700}
+#auth label.rem{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}#auth label.rem input{width:22px;height:22px;min-height:0;margin:0;accent-color:#151412;box-shadow:none}`;
 const WM=($('#splash .wm')||{}).outerHTML||'<h1 style="font-size:56px;text-align:center">Koolab</h1>';
 function authShell(inner){let a=$('#auth');if(!a){const st=document.createElement('style');st.textContent=AUTH_CSS;document.head.appendChild(st);
  a=document.createElement('div');a.id='auth';($('#phone')||document.body).appendChild(a)}
@@ -769,9 +770,10 @@ function authForm(msg,err){const up=authMode=='signup';
  const a=authShell(`<form id="authF" novalidate>
  ${up?`<label for="au-n">Ton nom</label><input id="au-n" name="name" autocomplete="name" required placeholder="Prénom Nom">
  <label for="au-d">Ton métier</label><input id="au-d" name="disc" list="au-m" placeholder="Ex. Graphiste, Rappeur, Vidéaste"><datalist id="au-m">${METIERS.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>`:''}
- <label for="au-e">Adresse email</label><input id="au-e" name="email" type="email" autocomplete="email" inputmode="email" required>
+ <label for="au-e">Adresse email</label><input id="au-e" name="email" type="email" autocomplete="${up?'email':'username'}" inputmode="email" required value="${up?'':esc(localStorage.getItem('kb-email')||'')}">
  <label for="au-p">Mot de passe</label><input id="au-p" name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="6" required${up?' placeholder="6 caractères minimum"':''}>
  ${up?'<p class="hint" style="margin:10px 0 0">En créant un compte, tu confirmes avoir 14 ans ou plus et tu acceptes les <a href="legal.html#conditions" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="legal.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</p>':''}
+ <label class="rem" for="au-r"><input id="au-r" name="rem" type="checkbox"${localStorage.getItem('kb-temp')?'':' checked'}> Se souvenir de moi</label>
  <button class="btn" type="submit">${up?'Créer mon compte':'Se connecter'}</button><p class="msg" role="status"></p></form>
  <button class="asw" type="button" id="authSw">${up?'Déjà un compte ? Connecte-toi':'Pas encore de compte ? Inscris-toi'}</button>
  ${up?'':'<button class="asw" type="button" id="authFg" style="margin-top:0;font-weight:500">Mot de passe oublié ?</button>'}`);
@@ -782,17 +784,24 @@ function authForm(msg,err){const up=authMode=='signup';
  a.querySelector('#authF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),em=String(f.get('email')).trim(),pw=String(f.get('pw'));
   if(!em||!em.includes('@'))return authMsg('Écris une adresse email valide.',1);if(pw.length<6)return authMsg('Le mot de passe doit avoir au moins 6 caractères.',1);
   if(up&&!String(f.get('name')).trim())return authMsg('Écris ton nom.',1);
+  // « Se souvenir de moi » : coché = email gardé et session gardée ; décoché = déconnexion à la fermeture du navigateur.
+  const rem=!!f.get('rem');if(rem){localStorage.setItem('kb-email',em);localStorage.removeItem('kb-temp')}else{localStorage.removeItem('kb-email');localStorage.setItem('kb-temp','1');sessionStorage.setItem('kb-live','1')}
   const b=e.target.querySelector('.btn');b.disabled=true;authMsg(up?'Création du compte…':'Connexion…');
   try{if(up){const {data,error}=await KB.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{name:String(f.get('name')).trim(),disc:String(f.get('disc')||'').trim()}}});
     if(error)throw error;if(data.session){KB.user=data.user;return KB.enter()}
     authMode='login';authForm('Compte créé. Ouvre l’email de confirmation qu’on vient de t’envoyer, puis connecte-toi.');}
-   else{const {data,error}=await KB.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;KB.user=data.user;await KB.enter()}}
+   else{const {data,error}=await KB.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;KB.user=data.user;
+    // propose au téléphone / navigateur d'enregistrer le mot de passe (Chrome, Android ; Safari le propose de lui-même)
+    if(rem&&window.PasswordCredential)try{await navigator.credentials.store(new PasswordCredential({id:em,password:pw,name:em}))}catch(x){}
+    await KB.enter()}}
   catch(er){b.disabled=false;const m=String(er&&er.message||'');
    authMsg(/invalid login/i.test(m)?'Email ou mot de passe incorrect.':/not confirmed/i.test(m)?'Confirme d’abord ton email avec le lien reçu.':/already registered|already exists/i.test(m)?'Ce compte existe déjà : connecte-toi.':/rate limit|security purposes/i.test(m)?'Trop d’essais, attends une minute.':/sending|smtp|email/i.test(m)?'L’email de confirmation n’a pas pu partir. Réessaie dans quelques minutes.':'Problème de connexion. Vérifie internet et réessaie.',1);console.warn('Auth :',m)}};}
 
 /* entrée dans l'app */
 /* démarrage rapide : si ce compte était déjà connecté sur cet appareil, on affiche tout de suite
    les dernières données gardées, puis on rafraîchit en arrière-plan */
+// « Se souvenir de moi » décoché : la session ne survit pas à la fermeture du navigateur.
+try{if(localStorage.getItem('kb-temp')&&!sessionStorage.getItem('kb-live')){localStorage.removeItem('sb-iurboqslwzxuprtevltd-auth-token');localStorage.removeItem('kb-me')}}catch(e){}
 const KB_CACHE=(()=>{try{const c=JSON.parse(localStorage.getItem('kb-me')),t=JSON.parse(localStorage.getItem('sb-iurboqslwzxuprtevltd-auth-token'));
  if(c&&t&&t.user&&t.user.id==c.u&&S.profiles.some(p=>p.id==c.n&&!p.isDemo)){ME=c.n;return c}}catch(e){}return null})();
 KB.enter=async(quiet)=>{if(!quiet)authShell('<p class="ld">Chargement de Koolab…</p>');

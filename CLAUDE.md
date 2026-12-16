@@ -54,6 +54,14 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
   `KB.migrate()` (après la 1re synchro) déplace les anciennes photos base64 et vidéos IndexedDB de l'utilisateur connecté.
   Anciennes clés vidéo sans `/` = vidéos restées sur un seul appareil (lues depuis IndexedDB).
 
+## Connexion (2026-12-15)
+
+- « Se souvenir de moi » (coché par défaut) : email gardé dans `kb-email` et pré-rempli ; enregistrement du mot de passe proposé
+  (`PasswordCredential` sur Chrome/Android, Safari le fait seul). Décoché : `kb-temp` → le jeton Supabase est effacé au prochain
+  lancement si `sessionStorage.kb-live` n'existe plus (navigateur fermé).
+- Lien « mot de passe oublié » : `KB.start` repère `type=recovery` dans l'adresse avant `getSession()` et affiche le formulaire
+  « nouveau mot de passe » (sinon le lien ouvrait directement le compte).
+
 ## Supabase
 
 - Projet : `https://iurboqslwzxuprtevltd.supabase.co`
