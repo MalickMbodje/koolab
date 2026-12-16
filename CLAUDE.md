@@ -71,6 +71,18 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Images : stockées en data-URL dans le JSON (`data`). Limite pratique : les grosses images peuvent être refusées (toast « Image trop lourde »).
   Piste d'amélioration : Supabase Storage.
 
+## Confiance et sécurité (2026-12-15)
+
+- `legal.html` : politique de confidentialité (#confidentialite) et conditions (#conditions), 14 ans minimum, contact `contact@koolab.art`.
+- Dans `index.html` (bloc « Confiance et sécurité ») : `A.report` → table `reports` ; `A.block`/`A.unblock` → `P(ME).blocked`
+  (le `render` enveloppé masque tout ce qui vient des profils bloqués, sans modifier les données) ;
+  `A.delacct` efface les fichiers Storage de l'utilisateur puis appelle `rpc('delete_my_account')`.
+- SQL correspondant dans `schema.sql` (sections 4 et 5) et `storage.sql` (règle « lister mes fichiers »).
+- Icônes et aperçu de partage dans `img/` (générés), `manifest.webmanifest`.
+- `.github/workflows/supabase-reveil.yml` (ping tous les 3 jours) : pas encore poussé, le jeton gh n'a pas le droit `workflow`
+  (`gh auth refresh -s workflow` à faire par Malick).
+- Stratégie de lancement : doc Claude https://claude.ai/artifact/SLvnXuLH37xv79giV9b8a4
+
 ## Emails (en cours, 2026-12-15)
 
 - Envoi prévu via **Resend** (SMTP) avec l'expéditeur `no-reply@koolab.art` ; domaine à vérifier dans Resend (enregistrements DNS chez Namecheap).
