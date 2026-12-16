@@ -83,11 +83,14 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
   (`gh auth refresh -s workflow` à faire par Malick).
 - Stratégie de lancement : doc Claude https://claude.ai/artifact/SLvnXuLH37xv79giV9b8a4
 
-## Emails (en cours, 2026-12-15)
+## Emails (fonctionnels depuis le 2026-12-15)
 
-- Envoi prévu via **Resend** (SMTP) avec l'expéditeur `no-reply@koolab.art` ; domaine à vérifier dans Resend (enregistrements DNS chez Namecheap).
-- Supabase > Authentication > SMTP : `smtp.resend.com`, port 465, utilisateur `resend`, mot de passe = clé API Resend (jamais dans le code ni sur GitHub).
-- Modèles en français dans `supabase/emails/` (confirmation, mot de passe), à coller dans Supabase > Authentication > Emails > Templates.
+- Envoi via **Resend** (SMTP), expéditeur `Koolab <no-reply@koolab.art>`, domaine koolab.art vérifié (DNS chez Namecheap : `resend._domainkey`, `rsend`, `send`, `_dmarc`).
+- Supabase > Authentication > SMTP rempli par l'**intégration Resend ↔ Supabase** (Resend > Settings > Integrations), clé « Supabase Integration ».
+  Panne passée : « 535 Invalid username » quand le SMTP était rempli à la main. Diagnostic : Supabase > Logs > Auth (ligne ERROR).
+- « Confirm email » activé. Limite d'envoi : 100 emails/h (Authentication > Rate Limits ; l'intégration l'avait baissée à 25).
+- Modèles en français dans `supabase/emails/` (confirmation, mot de passe), collés dans Supabase > Emails > Templates.
+  Fond clair + logo en image : le jaune sur fond noir devenait marron/vert dans Gmail en mode sombre.
 
 ## GitHub et mise en ligne
 
