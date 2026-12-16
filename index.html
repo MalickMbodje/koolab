@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffd23f">
 <title>Koolab</title>
+<meta name="description" content="Koolab, le réseau des jeunes créatifs : montre tes projets, trouve des collaborateurs et crée à plusieurs. Les créatifs font mieux ensemble.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Koolab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website"><meta property="og:url" content="https://koolab.art/"><meta property="og:site_name" content="Koolab">
+<meta property="og:title" content="Koolab · Les créatifs font mieux ensemble."><meta property="og:description" content="Le réseau des jeunes créatifs : montre tes projets, trouve des collaborateurs et crée à plusieurs.">
+<meta property="og:image" content="https://koolab.art/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Koolab, prototype mobile avec vidéos et abonnés, à cinq onglets façon Instagram (Accueil, Découvrir, Messages, Recherche, Profil), avec onglet Découvrir façon Reels (projets réalisés en plein écran, images en slider horizontal, notation), présenté dans un cadre d’iPhone 16 Pro Max sur grand écran d'un réseau social pour créatifs freelance : fil de projets façon Instagram, swipe de projets, appels à collaboration par rôle, profils avec portfolio et badges gagnés par les collaborations. On y donne des étincelles, on postule à un rôle, on accepte des candidatures et on échange des messages. Animation d’ouverture avec le logo à lunettes, look noir et jaune, affiches génératives colorées.">
 <link rel="preconnect" href="https://iurboqslwzxuprtevltd.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
@@ -764,6 +771,7 @@ function authForm(msg,err){const up=authMode=='signup';
  <label for="au-d">Ton métier</label><input id="au-d" name="disc" list="au-m" placeholder="Ex. Graphiste, Rappeur, Vidéaste"><datalist id="au-m">${METIERS.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>`:''}
  <label for="au-e">Adresse email</label><input id="au-e" name="email" type="email" autocomplete="email" inputmode="email" required>
  <label for="au-p">Mot de passe</label><input id="au-p" name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="6" required${up?' placeholder="6 caractères minimum"':''}>
+ ${up?'<p class="hint" style="margin:10px 0 0">En créant un compte, tu confirmes avoir 14 ans ou plus et tu acceptes les <a href="legal.html#conditions" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="legal.html#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</p>':''}
  <button class="btn" type="submit">${up?'Créer mon compte':'Se connecter'}</button><p class="msg" role="status"></p></form>
  <button class="asw" type="button" id="authSw">${up?'Déjà un compte ? Connecte-toi':'Pas encore de compte ? Inscris-toi'}</button>
  ${up?'':'<button class="asw" type="button" id="authFg" style="margin-top:0;font-weight:500">Mot de passe oublié ?</button>'}`);
@@ -860,7 +868,33 @@ KB.refresh=async()=>{if(!KB.user||document.hidden||KB.busy||KB.pending)return;
  try{if(await KB.pull()){const y=scr().scrollTop;render();scr().scrollTop=y}}catch(e){}};
 setInterval(KB.refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)KB.refresh()});
 A.logout=async()=>{try{await KB.sb.auth.signOut()}catch(e){}KB.user=null;KB.ready=0;close();A.vclose();try{localStorage.removeItem(KEY);localStorage.removeItem('kb-me')}catch(e){}authMode='login';authForm('Tu es déconnecté.')};
-{const _ep=A.editp;A.editp=(...a)=>{_ep(...a);$('#sheetIn').insertAdjacentHTML('beforeend',`<p style="text-align:center;margin:28px 0 8px"><button class="btn alt" data-act="logout">Se déconnecter</button></p><p class="hint" style="text-align:center">${esc(KB.user&&KB.user.email||'')}</p>`)}}
+/* ---- Confiance et sécurité : bloquer, signaler, supprimer son compte ---- */
+const BLK=()=>{const b=(P(ME)||{}).blocked;return Array.isArray(b)?b:[]};
+const AUTHOR={projects:'ownerId',portfolioItems:'profileId',comments:'profileId',messages:'fromId',applications:'profileId',sparks:'profileId',reposts:'profileId',ratings:'raterId',pfSparks:'profileId',pfRatings:'raterId',posts:'authorId'};
+/* pendant l'affichage, on masque tout ce qui vient des profils bloqués (les données ne sont pas modifiées) */
+{const _r=render;render=function(){const b=BLK();if(!b.length)return _r.apply(this,arguments);const bak={profiles:S.profiles},bp=new Set(),bi=new Set();
+ for(const k in AUTHOR)bak[k]=S[k];
+ S.projects=(S.projects||[]).filter(x=>b.includes(x.ownerId)?(bp.add(x.id),0):1);
+ S.portfolioItems=(S.portfolioItems||[]).filter(x=>b.includes(x.profileId)?(bi.add(x.id),0):1);
+ for(const k in AUTHOR)if(k!='projects'&&k!='portfolioItems')S[k]=(S[k]||[]).filter(x=>!b.includes(x[AUTHOR[k]])&&!(k=='messages'&&b.includes(x.toId))&&!bp.has(x.projectId)&&!bi.has(x.itemId));
+ S.profiles=S.profiles.filter(p=>!b.includes(p.id));
+ try{return _r.apply(this,arguments)}finally{Object.assign(S,bak)}}}
+{const _pf=profile;profile=pid=>_pf(pid)+(pid!=ME&&KB.user?`<div style="display:flex;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap"><button class="btn alt sm" data-act="report" data-v="profile:${pid}">Signaler</button><button class="btn alt sm" data-act="${BLK().includes(pid)?'unblock':'block'}" data-v="${pid}">${BLK().includes(pid)?'Débloquer':'Bloquer'}</button></div>`:'')}
+{const _ps=projSheet;projSheet=id=>_ps(id)+(J(id)&&J(id).ownerId!=ME&&KB.user?`<p style="text-align:center;margin:24px 0 4px"><button class="btn alt sm" data-act="report" data-v="projects:${id}">Signaler ce projet</button></p>`:'')}
+A.report=async v=>{const r=prompt('Pourquoi signales-tu ce contenu ?\n(harcèlement, contenu choquant, plagiat, arnaque, autre…)');if(r==null)return;
+ try{const q=await KB.sb.from('reports').insert({target:String(v),reason:r.trim().slice(0,1000)});if(q.error)throw q.error;toast('Merci, ton signalement a été envoyé.')}catch(e){console.error(e);toast('Signalement impossible pour le moment. Réessaie plus tard.')}};
+A.block=v=>{v=+v;const p=P(v);if(!confirm(`Bloquer ${p.name} ?\nTu ne verras plus ses projets, ses messages ni ses commentaires.`))return;const me=P(ME);me.blocked=[...new Set([...BLK(),v])];S.follows=(S.follows||[]).filter(f=>f!=v);save();close();A.vclose();render();toast(p.name+' est bloqué')};
+A.unblock=v=>{v=+v;P(ME).blocked=BLK().filter(b=>b!=v);save();close();render();toast(P(v).name+' est débloqué')};
+A.delacct=async()=>{const t=prompt('Supprimer ton compte efface pour toujours ton profil, tes projets, tes messages, tes photos et tes vidéos.\n\nÉcris SUPPRIMER pour confirmer.');if(t==null)return;if(t.trim().toUpperCase()!='SUPPRIMER')return toast('Ton compte est conservé.');
+ if(!KB.user)return;toast('Suppression du compte…');KB.ready=0;clearTimeout(KB.t);clearTimeout(KB.retry);
+ try{const st=KB.sb.storage.from('media'),uid=KB.user.id;for(let i=0;i<50;i++){const {data,error}=await st.list(uid,{limit:100});if(error||!data||!data.length)break;const r=await st.remove(data.map(f=>uid+'/'+f.name));if(r.error||data.length<100)break}
+  const r=await KB.sb.rpc('delete_my_account');if(r.error)throw r.error;
+  try{await KB.sb.auth.signOut({scope:'local'})}catch(e){}KB.user=null;close();A.vclose();try{localStorage.removeItem(KEY);localStorage.removeItem('kb-me')}catch(e){}authMode='login';authForm('Ton compte a été supprimé. Merci d’avoir fait partie de Koolab.')}
+ catch(e){console.error(e);KB.ready=1;toast('Suppression impossible pour le moment. Réessaie plus tard.')}};
+{const _ep=A.editp;A.editp=(...a)=>{_ep(...a);const bl=BLK();$('#sheetIn').insertAdjacentHTML('beforeend',`${bl.length?`<h3 class="sec" style="font-size:18px">Profils bloqués</h3>${bl.map(b=>`<p style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0"><span>${esc(P(b).name)}</span><button class="btn alt sm" data-act="unblock" data-v="${b}">Débloquer</button></p>`).join('')}`:''}
+ <p style="text-align:center;margin:28px 0 8px"><button class="btn alt" data-act="logout">Se déconnecter</button></p><p class="hint" style="text-align:center">${esc(KB.user&&KB.user.email||'')}</p>
+ <p class="hint" style="text-align:center;margin-top:18px"><a href="legal.html#confidentialite" target="_blank" rel="noopener">Confidentialité</a> · <a href="legal.html#conditions" target="_blank" rel="noopener">Conditions</a> · <a href="mailto:contact@koolab.art">Contact</a></p>
+ <p style="text-align:center;margin:18px 0 8px"><button class="btn alt sm" data-act="delacct" style="color:#ff5a36">Supprimer mon compte</button></p>`)}}
 
 KB.start=async()=>{if(!window.supabase||!supabase.createClient){authShell('<p class="msg err">Koolab n’arrive pas à se connecter. Vérifie internet et recharge la page.</p>');return}
  KB.sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});

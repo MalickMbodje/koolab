@@ -22,3 +22,8 @@ create policy "media : modifier mes fichiers" on storage.objects for update to a
   using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "media : supprimer mes fichiers" on storage.objects for delete to authenticated
   using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Lister ses propres fichiers (nécessaire pour les effacer quand on supprime son compte)
+drop policy if exists "media : lister mes fichiers" on storage.objects;
+create policy "media : lister mes fichiers" on storage.objects for select to authenticated
+  using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);

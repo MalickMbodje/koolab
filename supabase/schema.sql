@@ -44,3 +44,24 @@ create policy "créer mes contenus" on public.items for insert to authenticated 
 create policy "modifier mes contenus" on public.items for update to authenticated
   using (owner = auth.uid() or to_user = auth.uid());
 create policy "supprimer mes contenus" on public.items for delete to authenticated using (owner = auth.uid());
+
+-- 4. Signalements : chacun peut signaler, personne ne lit depuis l'appli
+--    (à consulter dans Supabase > Table Editor > reports)
+create table if not exists public.reports (
+  id bigint generated always as identity primary key,
+  reporter uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  target text not null,                -- ex. 'profile:12' ou 'projects:1734…'
+  reason text,
+  created_at timestamptz default now()
+);
+alter table public.reports enable row level security;
+drop policy if exists "signaler" on public.reports;
+create policy "signaler" on public.reports for insert to authenticated with check (reporter = auth.uid());
+
+-- 5. Supprimer son compte depuis l'appli (profil et contenus partent en cascade)
+create or replace function public.delete_my_account() returns void
+language sql security definer set search_path = '' as $$
+  delete from auth.users where id = auth.uid();
+$$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
