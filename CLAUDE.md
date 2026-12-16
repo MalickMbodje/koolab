@@ -79,8 +79,9 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
   `A.delacct` efface les fichiers Storage de l'utilisateur puis appelle `rpc('delete_my_account')`.
 - SQL correspondant dans `schema.sql` (sections 4 et 5) et `storage.sql` (règle « lister mes fichiers »).
 - Icônes et aperçu de partage dans `img/` (générés), `manifest.webmanifest`.
-- `.github/workflows/supabase-reveil.yml` (ping tous les 3 jours) : pas encore poussé, le jeton gh n'a pas le droit `workflow`
-  (`gh auth refresh -s workflow` à faire par Malick).
+- `.github/workflows/supabase-reveil.yml` : ping de la base tous les 3 jours (GitHub Actions), en ligne et testé le 2026-12-15.
+  Réponse attendue 401 (« permission denied », Postgres atteint = activité) ; le jeton gh a maintenant le droit `workflow`.
+- SQL des sections 4–5 de `schema.sql` et la règle « lister mes fichiers » de `storage.sql` : lancés dans Supabase le 2026-12-15.
 - Stratégie de lancement : doc Claude https://claude.ai/artifact/SLvnXuLH37xv79giV9b8a4
 
 ## Emails (fonctionnels depuis le 2026-12-15)
