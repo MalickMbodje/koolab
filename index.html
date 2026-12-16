@@ -274,6 +274,8 @@ nav.bar a.news{background:color-mix(in srgb,var(--ink) 88%,transparent);color:va
 .bdot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}.bmbar{flex:1;height:4px;min-width:30px;background:var(--ln);border-radius:4px;overflow:hidden}.bmbar i{display:block;height:100%;background:var(--c)}
 .igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:16px -16px 0}.igrid button{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--sf)}
 .igrid svg,.igrid img,.igrid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.igrid .imul{position:absolute;top:6px;right:7px;color:#fff;font-size:15px;text-shadow:0 1px 4px #0008}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);margin:16px -16px 0;border-bottom:1px solid var(--ln)}.ptabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;color:var(--mut);font-size:11px;font-weight:700;border-bottom:2px solid transparent;margin-bottom:-1px}.ptabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}.ptabs svg{width:22px;height:22px}
+.ptabs+div .igrid{margin-top:2px}.igrid .itag{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;border-radius:999px;background:#000a;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .soft .chip{font-size:13px;padding:4px 10px;min-height:0;opacity:.85}
 .pbtn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:14px 0 6px}.pbtn .btn{width:100%;justify-content:center}
 .pname h1{font-size:clamp(26px,7vw,36px)}
@@ -583,10 +585,22 @@ function profile(pid){const p=P(pid),me=pid==ME,s=score(pid),b=G().badge,pf=S.po
  ${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:''}${!me&&(p.skills.length||ptools(pid).length||p.portfolioUrl)?`<button class="pabout" data-act="about" data-v="${pid}">Compétences et outils ›</button>`:''}
  <div class="pbtn">${me?`<button class="btn sm alt" data-act="editp">Modifier le profil</button><button class="btn sm alt" data-act="studio">Studio</button>`:`<button class="btn sm ${fo?'alt':'co'}" data-act="follow" data-v="${pid}">${fo?'Suivi':'Suivre'}</button><button class="btn sm alt" data-act="chat" data-v="${pid}">Écrire</button><button class="btn sm alt" data-act="invite" data-v="${pid}">Inviter</button>`}</div>
  <button class="bmini" data-act="badgeinfo" data-v="${pid}" style="--c:${s.cur.color}"><i class="bdot"></i><b>${esc(s.cur.label)}</b><span>${s.total} pts${a?` · ★ ${a.toFixed(1)}`:''}</span><span class="bmbar"><i style="width:${pct}%"></i></span><span aria-hidden="true">›</span></button>
- <div class="igrid">${pf.map(i=>`<button data-act="pf" data-v="${i.id}" aria-label="${esc(i.title)}">${thumb(i)}${(i.images||[]).length>1?'<span class="imul" aria-hidden="true">❐</span>':''}</button>`).join('')}</div>${pf.length?'':`<p class="mut" style="text-align:center;margin:18px 0">${me?'Publie ton premier projet : il apparaîtra ici.':'Pas encore de projet réalisé.'}</p>`}
- ${me?`<button class="btn sm alt" style="width:100%;margin-top:10px" data-act="create">+ Publier</button>`:''}
- ${mp.length?`<h2 class="sec">Publications</h2>${mp.map(post).join('')}`:''}
- <h2 class="sec">Dans le réseau</h2><div class="list">${pr.map(j=>`<button class="it" data-act="open" data-v="${j.id}"><div class="cvw">${art(j.id,j.category,400,400)}</div><div><span class="mut small">${STAT[j.status]} · ${j.ownerId==pid?'créateur':esc(team(j).find(a=>a.profileId==pid)?.roleTitle||'')}</span><h3>${esc(j.title)}</h3></div></button>`).join('')||'<p class="mut">Aucune collaboration pour l’instant.</p>'}</div>`}
+ <div class="ptabs" role="tablist">${PTABS.map(([k,ic,l])=>`<button role="tab" aria-label="${l}" aria-selected="${(PTAB[pid]||'posts')==k}" data-act="ptab" data-v="${pid}" data-k="${k}">${ic}<span>${l}</span></button>`).join('')}</div>
+ <div id="ptc${pid}">${ptab(pid,PTAB[pid]||'posts')}</div>`}
+// Onglets du profil, façon Instagram : ses posts, ce qu'il a reposté, les projets où il collabore.
+const PTAB={},PTABS=[['posts',IC('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'),'Posts'],
+ ['reposts',IC('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'),'Repostés'],
+ ['collabs',IC('<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 14.6c2.6-.3 4.9 1.2 5.5 4.4"/>'),'Collabs']];
+const jtile=(j,tag)=>`<button data-act="open" data-v="${j.id}" aria-label="${esc(j.title)}">${art(j.id,j.category,400,500)}<span class="itag">${esc(tag)}</span></button>`;
+function ptab(pid,k){const me=pid==ME,empty=t=>`<p class="mut" style="text-align:center;margin:22px 0">${t}</p>`;
+ if(k=='reposts'){const L=S.reposts.filter(r=>r.profileId==pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(r=>J(r.projectId)).filter(Boolean);
+  return L.length?`<div class="igrid">${L.map(j=>jtile(j,P(j.ownerId).name.split(' ')[0])).join('')}</div>`:empty(me?'Les projets que tu repostes apparaîtront ici.':'Rien de reposté pour l’instant.')}
+ if(k=='collabs'){const L=involved(pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  return L.length?`<div class="igrid">${L.map(j=>jtile(j,j.ownerId==pid?'Créateur':(team(j).find(a=>a.profileId==pid)?.roleTitle||'Équipe'))).join('')}</div>`:empty(me?'Les projets où tu collabores apparaîtront ici.':'Aucune collaboration pour l’instant.')}
+ const pf=S.portfolioItems.filter(i=>i.profileId==pid),mp=S.posts.filter(x=>x.authorId==pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ return`${pf.length?`<div class="igrid">${pf.map(i=>`<button data-act="pf" data-v="${i.id}" aria-label="${esc(i.title)}">${thumb(i)}${(i.images||[]).length>1?'<span class="imul" aria-hidden="true">❐</span>':''}</button>`).join('')}</div>`:empty(me?'Publie ton premier projet : il apparaîtra ici.':'Pas encore de projet réalisé.')}
+ ${me?`<button class="btn sm alt" style="width:100%;margin-top:12px" data-act="create">+ Publier</button>`:''}
+ ${mp.length?`<div style="margin-top:8px">${mp.map(post).join('')}</div>`:''}`}
 V.profil=()=>profile(ME);
 // Outils utilisés : tirés des projets réalisés de la personne.
 function ptools(pid){const t=new Set();S.portfolioItems.filter(i=>i.profileId==pid).forEach(i=>String(i.tools||'').split(/[,;·]/).map(x=>x.trim()).filter(Boolean).forEach(x=>t.add(x)));return[...t]}
@@ -709,7 +723,8 @@ const A={
  follow:(v,e)=>{v=+v;S.follows=S.follows.includes(v)?S.follows.filter(x=>x!=v):[...S.follows,v];save();e.textContent=S.follows.includes(v)?'Suivi':'Suivre'},
  acc:v=>decide(+v,1),ref:v=>decide(+v,0),chat:v=>{close();showChat(+v);const i=$('#viewer .chatf input');i&&i.focus()},
  status:(v,e)=>{const j=J(v),s=e.dataset.k;j.status=s;save();if(s=='termine')toast('Projet terminé et publié ensemble — +'+G().badge.finishedPoints+' pts pour l’équipe');showProj(+v);render()},
- invite:(v,e)=>inviteSheet(+v,+e.dataset.k),badgeinfo:v=>open(`<h2 style="font-size:24px">Niveau</h2>${badgeCard(+v)}`),
+ invite:(v,e)=>inviteSheet(+v,+e.dataset.k),ptab:(v,e)=>{const k=e.dataset.k;PTAB[+v]=k;const c=document.getElementById('ptc'+v);if(c)c.innerHTML=ptab(+v,k);e.closest('.ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k))},
+ badgeinfo:v=>open(`<h2 style="font-size:24px">Niveau</h2>${badgeCard(+v)}`),
  about:v=>{const p=P(+v),t=ptools(+v);open(`<h2 style="font-size:24px">@${esc(hdl(p))}</h2>${p.discipline?`<p class="mut" style="margin-top:2px">${esc(p.discipline)}</p>`:''}
   ${p.skills.length?`<h3 class="sec" style="font-size:16px">Compétences</h3><div class="row soft">${p.skills.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}
   ${t.length?`<h3 class="sec" style="font-size:16px">Outils utilisés</h3><div class="row soft">${t.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}
