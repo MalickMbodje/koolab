@@ -90,6 +90,8 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Supabase > Authentication > SMTP rempli par l'**intégration Resend ↔ Supabase** (Resend > Settings > Integrations), clé « Supabase Integration ».
   Panne passée : « 535 Invalid username » quand le SMTP était rempli à la main. Diagnostic : Supabase > Logs > Auth (ligne ERROR).
 - « Confirm email » activé. Limite d'envoi : 100 emails/h (Authentication > Rate Limits ; l'intégration l'avait baissée à 25).
+- `contact@koolab.art` : redirection Namecheap (Domain > Redirect Email) vers le Gmail de Malick (MX eforward*.registrar-servers.com).
+  Pour répondre en tant que contact@ : Gmail > « Envoyer en tant que » via smtp.resend.com (clé Resend à part).
 - Modèles en français dans `supabase/emails/` (confirmation, mot de passe), collés dans Supabase > Emails > Templates.
   Fond clair + logo en image : le jaune sur fond noir devenait marron/vert dans Gmail en mode sombre.
 
