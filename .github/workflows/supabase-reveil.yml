@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Requête à la base
+        # Sans compte, la base répond 401 « permission denied » (code Postgres 42501) :
+        # la requête a bien atteint Postgres, c'est ce qui compte comme activité.
         run: |
-          curl -fsS "https://iurboqslwzxuprtevltd.supabase.co/rest/v1/profiles?select=num&limit=1" \
-            -H "apikey: sb_publishable_ENYb85WqJk7lKvLH6uJ4BA_l_O397R2" -o /dev/null -w "HTTP %{http_code}\n"
+          code=$(curl -sS -o /dev/null -w "%{http_code}" "https://iurboqslwzxuprtevltd.supabase.co/rest/v1/profiles?select=num&limit=1" \
+            -H "apikey: sb_publishable_ENYb85WqJk7lKvLH6uJ4BA_l_O397R2")
+          echo "HTTP $code"
+          [ "$code" = "200" ] || [ "$code" = "401" ]
