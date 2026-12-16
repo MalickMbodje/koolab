@@ -897,10 +897,18 @@ A.delacct=async()=>{const t=prompt('Supprimer ton compte efface pour toujours to
  <p style="text-align:center;margin:18px 0 8px"><button class="btn alt sm" data-act="delacct" style="color:#ff5a36">Supprimer mon compte</button></p>`)}}
 
 KB.start=async()=>{if(!window.supabase||!supabase.createClient){authShell('<p class="msg err">Koolab n’arrive pas à se connecter. Vérifie internet et recharge la page.</p>');return}
+ // Lien « mot de passe oublié » : on le repère AVANT que Supabase n'efface l'adresse,
+ // sinon getSession() trouve la session et ouvre le compte sans demander le nouveau mot de passe.
+ const rec=/type=recovery/.test(location.hash+location.search);
+ const npw=s=>{if(KB.npw)return;KB.npw=1;
+  authShell(`<form id="npw"><p class="tag">Choisis ton nouveau mot de passe.</p><label for="np">Nouveau mot de passe</label><input id="np" type="password" minlength="6" autocomplete="new-password" required><button class="btn">Enregistrer</button><p class="msg"></p></form>`);
+  $('#npw').onsubmit=async e=>{e.preventDefault();const {error}=await KB.sb.auth.updateUser({password:$('#np').value});
+   if(error)return authMsg(/different|same/i.test(error.message)?'Choisis un mot de passe différent de l’ancien.':'Mot de passe refusé (6 caractères minimum).',1);
+   KB.npw=0;KB.user=s.user;KB.enter()}};
  KB.sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- try{const {data}=await KB.sb.auth.getSession();if(data.session){KB.user=data.session.user;return KB.enter(!!KB_CACHE&&KB_CACHE.u==KB.user.id)}}catch(e){}
- KB.sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){authShell(`<form id="npw"><label for="np">Nouveau mot de passe</label><input id="np" type="password" minlength="6" autocomplete="new-password" required><button class="btn">Enregistrer</button><p class="msg"></p></form>`);
-  $('#npw').onsubmit=async e=>{e.preventDefault();const {error}=await KB.sb.auth.updateUser({password:$('#np').value});if(error)return authMsg('Mot de passe refusé (6 caractères minimum).',1);KB.user=s.user;KB.enter()}}});
+ KB.sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY')npw(s)});
+ try{const {data}=await KB.sb.auth.getSession();if(data.session){if(rec||KB.npw)return npw(data.session);KB.user=data.session.user;return KB.enter(!!KB_CACHE&&KB_CACHE.u==KB.user.id)}}catch(e){}
+ if(KB.npw)return;
  authForm()};
 
 if(KB_CACHE)render();else authShell('<p class="ld">Chargement…</p>');
