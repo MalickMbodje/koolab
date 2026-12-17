@@ -127,3 +127,18 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Boutons « Continuer avec Google » / « avec mon numéro » : n'apparaissent que si le fournisseur est activé dans Supabase (lu via `/auth/v1/settings`).
   Google : **actif depuis le 2026-12-17** (projet Google Cloud `koolab`, client OAuth web « Koolab », origine https://koolab.art, redirection `…supabase.co/auth/v1/callback` ; app « En production », pages légales dans Branding ; secret collé par Malick dans Supabase). SMS : demande un compte Twilio (payant).
 - Double vérification (TOTP, appli d'authentification) : Modifier le profil > Sécurité (`A.mfa`) ; à la connexion `KB.mfaGate()` demande le code.
+
+## Page d'accueil, stories, statistiques, admin (2026-12-17)
+
+- Design : `docs/superpowers/specs/2026-12-17-stories-accueil-tableaux-design.md` ; plan : `docs/superpowers/plans/2026-12-17-stories-accueil-tableaux.md`.
+- **Page d'accueil publique** (`landing()`, `LAND_CSS`) : affichée par `KB.start` quand il n'y a pas de session ; `#connexion` / `#inscription` ouvrent directement le formulaire ;
+  `authShell` est enveloppé (retire `#land`), `authForm` ajoute « ‹ Retour ». Animations CSS + IntersectionObserver, coupées par `prefers-reduced-motion`. À retoucher avec Malick.
+- **Stories** : `items.kind='stories'` (dans `KINDS`), `{id, authorId, media, music?:{url,name,start}, createdAt, expiresAt(+24 h)}`. Rangée `storyRail()` en tête du fil
+  (remplace l'ancienne rangée de raccourcis profils), lecteur `#sv` (`svOpen/svShow/svNext`), création `A.storyNew`, son `upAudio` (`<uid>/a<id>.<ext>`, 5 Mo).
+  « Vu » par appareil `kb-sseen-<num>`. `sClean()` supprime ses stories expirées (et fichiers) une fois par session.
+- **Vues** : `items.kind='views'`, `owner`=spectateur, `to_user`=propriétaire, `data {t:'p'|'pf'|'pr'|'s', target, day}` ; une par cible/jour/appareil (`kb-views-<num>`).
+  Jamais chargées par `KB.pull` (`.neq('kind','views')`) ; lues par `KB.views(sinceDay)`. RLS : lisibles seulement par owner/to_user (comme les messages).
+  Abonnements datés : `profile.followedAt[num]` (depuis le 2026-12-17).
+- **Tableau de bord pro** : bouton « 📊 Stats » sur son profil → `A.stats(7|30)` / `statsData(days)`.
+- **Admin** : `ADMIN` = uid de Malick ; `A.admin` (depuis Stats › « Koolab (admin) » ou `#admin`) : inscriptions, publications, membres actifs, signalements (`reports.done`, `A.rdone`).
+- SQL lancé le 2026-12-17 : audio dans le bucket `media`, `reports.done` + règles admin, index `items(to_user, kind)`, règle « contenus lisibles » avec `views`.

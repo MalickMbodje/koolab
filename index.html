@@ -1187,6 +1187,35 @@ A.stats=async(v)=>{const days=+v||7;open(`<h2 style="font-size:24px;margin:0">Ta
  ${d.stories.length?d.stories.map(s=>`<div class="row small" style="justify-content:space-between;padding:6px 0"><span>${new Date(s.createdAt).toLocaleDateString('fr-CA',{day:'numeric',month:'short'})} · ${new Date(s.createdAt).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})}</span><b>👁 ${s.views}</b></div>`).join(''):'<p class="mut small">Aucune story sur cette période.</p>'}
  <p class="small mut" style="margin-top:18px">Les vues sont comptées depuis le 17 décembre 2026. Seul toi vois ces chiffres.</p>`};
 
+// ===== Tableau de bord admin (réservé au compte ADMIN) =====
+A.admin=async()=>{if(!KB.user||KB.user.id!=ADMIN)return;open('<h2 style="font-size:24px;margin:0">Koolab — admin</h2><p class="mut">Chargement…</p>');
+ let pr,rp;try{[pr,rp]=await Promise.all([KB.sb.from('profiles').select('num,created_at,data').order('created_at'),KB.sb.from('reports').select('*').order('created_at',{ascending:false}).limit(200)]);if(pr.error)throw pr.error}
+ catch(e){console.error(e);$('#sheetIn').innerHTML='<h2 style="font-size:24px">Koolab — admin</h2><p class="mut">Impossible de charger les chiffres. Vérifie ta connexion.</p>';return}
+ const P2=pr.data,d7=dayAgo(6),d30=dayAgo(29),inP=(x,a)=>(x||'').slice(0,10)>=a;
+ const ins={tot:P2.length,w:P2.filter(p=>inP(p.created_at,d7)).length,m:P2.filter(p=>inP(p.created_at,d30)).length};
+ const days=[...Array(30)].map((_,i)=>{const d=dayAgo(29-i);return{d,n:P2.filter(p=>(p.created_at||'').slice(0,10)==d).length}}),mx=Math.max(1,...days.map(x=>x.n));
+ const real=new Set(P2.map(p=>p.num)),pubs=[['Projets','projects','ownerId'],['Projets réalisés','portfolioItems','profileId'],['Posts','posts','authorId'],['Stories','stories','authorId'],['Commentaires','comments','profileId']];
+ const cnt=(k,o,a)=>(S[k]||[]).filter(x=>real.has(x[o])&&inP(x.createdAt,a)).length;
+ const act=a=>{const s=new Set();['projects:ownerId','portfolioItems:profileId','posts:authorId','stories:authorId','comments:profileId','sparks:profileId','reposts:profileId','ratings:raterId','pfSparks:profileId','messages:fromId'].forEach(z=>{const [k,o]=z.split(':');(S[k]||[]).forEach(x=>{if(real.has(x[o])&&inP(x.createdAt,a))s.add(x[o])})});return s.size};
+ const inv={};Object.entries(KB.map||{}).forEach(([n,u])=>inv[u]=+n);
+ const R=rp&&!rp.error?rp.data:null,todo=R?R.filter(r=>!r.done):[];
+ const tlink=t=>{const [k,id]=String(t||'').split(':');const lab={profile:'Profil',projects:'Projet',portfolioItems:'Projet réalisé',posts:'Post',comments:'Commentaire',stories:'Story',messages:'Message'}[k]||k;
+  const act2=k=='profile'?'prof':k=='projects'?'open':k=='portfolioItems'?'pf':'';const nm=k=='profile'?P(+id).name:k=='projects'?(S.projects.find(j=>j.id==+id)||{}).title:k=='portfolioItems'?(S.portfolioItems.find(i=>i.id==+id)||{}).title:'';
+  return act2?`<button class="chip" data-act="${act2}" data-v="${esc(id)}">${esc(lab)}${nm?' : '+esc(String(nm).slice(0,30)):''} ›</button>`:`<span class="chip">${esc(lab)} n° ${esc(id||'?')}</span>`};
+ const box=(l,v)=>`<div style="background:rgba(127,127,127,.14);border-radius:16px;padding:12px"><div class="small mut">${l}</div><b style="font:800 24px/1.2 Unbounded,sans-serif">${v}</b></div>`;
+ $('#sheetIn').innerHTML=`<h2 style="font-size:24px;margin:0 0 12px">Koolab — admin</h2>
+ <h3 class="sec" style="font-size:17px">Inscriptions</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${box('Total',ins.tot)}${box('7 jours','+'+ins.w)}${box('30 jours','+'+ins.m)}</div>
+ <div style="display:flex;align-items:flex-end;gap:2px;height:80px;margin-top:10px;border-bottom:1px solid var(--ln,#ddd)">${days.map(x=>`<div title="${x.d} : ${x.n}" style="flex:1;height:${Math.max(3,x.n/mx*100)}%;background:#ffd23f;border-radius:3px 3px 0 0"></div>`).join('')}</div><div class="row small mut" style="justify-content:space-between"><span>il y a 30 jours</span><span>aujourd’hui</span></div>
+ <h3 class="sec" style="font-size:17px;margin-top:16px">Publications</h3>
+ <table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="mut small"><td></td><td style="text-align:right">7 j</td><td style="text-align:right">30 j</td></tr>${pubs.map(([l,k,o])=>`<tr><td style="padding:5px 0">${l}</td><td style="text-align:right"><b>${cnt(k,o,d7)}</b></td><td style="text-align:right">${cnt(k,o,d30)}</td></tr>`).join('')}
+ <tr><td style="padding:5px 0">Membres actifs</td><td style="text-align:right"><b>${act(d7)}</b></td><td style="text-align:right">${act(d30)}</td></tr></table>
+ <h3 class="sec" style="font-size:17px;margin-top:16px">Signalements à traiter ${R?`(${todo.length})`:''}</h3>
+ ${!R?'<p class="mut small">Lecture des signalements impossible (règle Supabase manquante ?).</p>':todo.length?todo.map(r=>`<div style="border-top:1px solid var(--ln,#ddd);padding:10px 0"><div class="small mut">${new Date(r.created_at).toLocaleString('fr-CA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · par ${esc(P(inv[r.reporter]).name||'?')}</div>
+  <div style="margin:4px 0">${esc(r.reason||'(sans raison)')}</div><div class="row" style="gap:6px;flex-wrap:wrap">${tlink(r.target)}<button class="chip" data-act="rdone" data-v="${r.id}">✓ Traité</button></div></div>`).join(''):'<p class="mut small">Aucun signalement en attente. 👍</p>'}
+ <p class="small mut" style="margin-top:16px">Visible seulement par toi.</p>`};
+A.rdone=async v=>{if(!KB.user||KB.user.id!=ADMIN)return;const r=await KB.sb.from('reports').update({done:true}).eq('id',+v);if(r.error){toast('Impossible de marquer comme traité');return}toast('Signalement traité ✓');A.admin()};
+addEventListener('hashchange',()=>{if(location.hash=='#admin'&&KB.user&&KB.user.id==ADMIN)A.admin()});
+
 // ===== Page d'accueil publique (visiteurs non connectés), animée =====
 const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#151412;color:#f4efe6;overflow-y:auto;overflow-x:hidden;font-family:'Inter Tight',system-ui,sans-serif;scroll-behavior:smooth}
 @media (min-width:760px) and (min-height:560px){#phone>#land{position:absolute;inset:11px;border-radius:min(52px,6.1vh)}}
