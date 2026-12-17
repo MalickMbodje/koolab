@@ -38,7 +38,7 @@ drop policy if exists "modifier mes contenus" on public.items;
 drop policy if exists "supprimer mes contenus" on public.items;
 -- Les messages privés ne sont lisibles que par l'expéditeur et le destinataire
 create policy "contenus lisibles" on public.items for select to authenticated
-  using (kind <> 'messages' or owner = auth.uid() or to_user = auth.uid());
+  using (kind not in ('messages','views') or owner = auth.uid() or to_user = auth.uid());
 create policy "créer mes contenus" on public.items for insert to authenticated with check (owner = auth.uid());
 -- Le destinataire peut aussi mettre à jour (ex. accepter une candidature)
 create policy "modifier mes contenus" on public.items for update to authenticated

@@ -879,7 +879,7 @@ KB.enter=async(quiet)=>{if(!quiet)authShell('<p class="ld">Chargement de Koolab�
   if(quiet){if(!$('#sheet').classList.contains('on')&&!$('#viewer').classList.contains('on')){const y=scr().scrollTop;render();scr().scrollTop=y}}else render();
  }catch(e){console.error(e);if(quiet){KB.ready=1;toast('Connexion lente : tu vois les dernières données enregistrées');return}authForm(/relation|does not exist|schema cache/i.test(String(e.message))?'La base de données n’est pas encore prête (étape SQL à faire dans Supabase).':'Impossible de charger Koolab. Vérifie internet et réessaie.',1)}};
 
-KB.pull=async()=>{const [pr,it]=await Promise.all([KB.sb.from('profiles').select('*'),KB.sb.from('items').select('*').order('created_at').limit(10000)]);
+KB.pull=async()=>{const [pr,it]=await Promise.all([KB.sb.from('profiles').select('*'),KB.sb.from('items').select('*').neq('kind','views').order('created_at').limit(10000)]);
  if(pr.error||it.error)throw (pr.error||it.error);
  const sig=JSON.stringify([pr.data,it.data]);if(sig==KB.sig)return false;KB.sig=sig;
  KB.map={};pr.data.forEach(r=>KB.map[r.num]=r.id);
@@ -1040,6 +1040,20 @@ A.notifs=()=>{const seen=localStorage.getItem(NSEEN())||'',L=notifs();
  open(`<h2 style="font-size:24px">Notifications</h2>${L.map(x=>{const p=P(x.who);return`<button class="nrow${x.t&&x.t>seen?' new':''}" data-act="${x.act}" data-v="${x.v}">${av(p,42)}<span><b>${esc(p.name)}</b> ${x.txt}${x.t?`<br><small class="mut">${ago(x.t)}</small>`:''}</span></button>`}).join('')||'<p class="mut" style="margin-top:14px">Rien pour l’instant. Quand quelqu’un s’abonne, aime, commente ou te mentionne, tu le verras ici.</p>'}`);
  try{localStorage.setItem(NSEEN(),now())}catch(e){}bellSync()};
 {const _r=render;render=function(){const o=_r.apply(this,arguments);try{bellSync()}catch(e){}return o}}
+
+// ===== Vues (statistiques) : une ligne par (spectateur, cible, jour), jamais chargées par KB.pull =====
+const STATS_START='2026-12-17';
+const today=()=>new Date().toISOString().slice(0,10);
+function view(t,target,ownerNum){try{if(!KB.user||!KB.ready||ownerNum==ME||!target)return;const op=P(ownerNum);if(!op||op.isDemo)return;const to=KB.map&&KB.map[ownerNum];if(!to)return;
+ const k='kb-views-'+ME,d=today();let s={};try{s=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}if(s.d!=d)s={d,k:[]};const key=t+':'+target;if(s.k.includes(key))return;s.k.push(key);
+ try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}
+ KB.sb.from('items').insert({id:Date.now()*1000+(Math.random()*1000|0),kind:'views',to_user:to,data:{t,target:+target,day:d}}).then(r=>{if(r.error)console.warn('vue',r.error.message)})}catch(e){}}
+KB.views=async(sinceDay)=>{const r=await KB.sb.from('items').select('owner,data,created_at').eq('kind','views').eq('to_user',KB.user.id).gte('created_at',sinceDay+'T00:00:00Z').limit(50000);if(r.error)throw r.error;return r.data};
+{const _sp=showProj;showProj=function(id){const o=_sp.apply(this,arguments);try{const j=J(id);j&&view('pr',j.id,j.ownerId)}catch(e){}return o}}
+{const _vw=viewer;viewer=function(i){const o=_vw.apply(this,arguments);try{i&&view('pf',i.id,i.profileId)}catch(e){}return o}}
+{const _pr=A.prof;A.prof=function(v,...r){const o=_pr.call(this,v,...r);try{view('p',+v,+v)}catch(e){}return o}}
+// Abonnements datés (pour « abonnés gagnés »), à partir du 2026-12-17
+{const _fo=A.follow;A.follow=function(v,...r){const o=_fo.call(this,v,...r);try{const me=P(ME);me.followedAt=me.followedAt||{};if(S.follows.includes(+v))me.followedAt[+v]=now();else delete me.followedAt[+v];save();KB.sync()}catch(e){}return o}}
 
 // ===== Page d'accueil publique (visiteurs non connectés), animée =====
 const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#151412;color:#f4efe6;overflow-y:auto;overflow-x:hidden;font-family:'Inter Tight',system-ui,sans-serif;scroll-behavior:smooth}
