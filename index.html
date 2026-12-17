@@ -142,7 +142,9 @@ a.chip{text-decoration:none;color:inherit}.sbx{display:flex;align-items:center;g
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 .logo{width:40px;height:40px;border-radius:11px;background:var(--su);color:#151412;display:grid;place-items:center;flex:none}.logo svg{width:30px;height:16px;fill:currentColor}.top b{font-size:20px!important;letter-spacing:-.02em}
 .top b{font-family:var(--T);font-size:15px;display:block;line-height:1.1}.top span{font-size:13px;color:var(--mut)}
-.top .me{margin-left:4px}.hbtn{width:40px;height:40px;border-radius:50%;font-size:26px;line-height:1;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ink) 7%,transparent)}.hbtn.hcr{margin-left:auto}.hbtn[hidden]{display:none}
+.top .me{margin-left:4px}.hbtn{width:40px;height:40px;border-radius:50%;font-size:26px;line-height:1;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ink) 7%,transparent)}.hbtn.hcr{margin-left:auto}.hbell{margin-left:auto;position:relative}.hbell~.hcr{margin-left:0}
+.ndot{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/18px system-ui,sans-serif;font-style:normal;text-align:center}
+.nrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--ln)}.nrow>span{flex:1;min-width:0}.nrow.new b::after{content:'';display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ff3b30;vertical-align:middle}.hbtn[hidden]{display:none}
 </style>
 <style>
 #splash{position:fixed;inset:0;z-index:100;background:#ffd23f;color:#151412;display:grid;place-items:center;transition:opacity .45s,visibility .45s;cursor:pointer}
@@ -158,7 +160,7 @@ a.chip{text-decoration:none;color:inherit}.sbx{display:flex;align-items:center;g
 @keyframes glint{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 </style>
 
-<div id="phone"><div class="sbar" aria-hidden="true"><span id="clk">9:41</span><span class="ico"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.6 7a6.2 6.2 0 0 1 8.8 0l-1.4 1.4a4.2 4.2 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/></svg><svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div><div class="island" aria-hidden="true"></div><div id="splash" role="img" aria-label="Koolab" title="Toucher pour entrer"><div class="wm"><span class="k">k</span><svg class="gl" viewBox="0 4 112 50" aria-hidden="true"><rect x="2" y="8" width="48" height="44" rx="18"/><rect x="62" y="8" width="48" height="44" rx="18"/><path d="M48 20 Q56 12 64 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path class="gt" d="M14 20 L24 30"/><path class="gt gt2" d="M74 20 L84 30"/></svg><span class="lab">lab</span></div><p>Les créatifs font mieux ensemble.</p></div><div id="screen"><header class="top"><div class="wrap"><button class="hbtn" id="backBtn" data-act="back" aria-label="Retour" hidden>‹</button><div class="logo" aria-hidden="true"><svg viewBox="0 4 112 50"><rect x="2" y="8" width="48" height="44" rx="18"/><rect x="62" y="8" width="48" height="44" rx="18"/><path d="M48 20 Q56 12 64 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M14 20 L24 30 M74 20 L84 30" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><b id="appName">Koolab</b><button class="hbtn hcr" data-act="create" aria-label="Créer">+</button><button class="me" data-act="tab" data-v="profil" aria-label="Mon profil" id="meAv"></button></div></header>
+<div id="phone"><div class="sbar" aria-hidden="true"><span id="clk">9:41</span><span class="ico"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.6 7a6.2 6.2 0 0 1 8.8 0l-1.4 1.4a4.2 4.2 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/></svg><svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div><div class="island" aria-hidden="true"></div><div id="splash" role="img" aria-label="Koolab" title="Toucher pour entrer"><div class="wm"><span class="k">k</span><svg class="gl" viewBox="0 4 112 50" aria-hidden="true"><rect x="2" y="8" width="48" height="44" rx="18"/><rect x="62" y="8" width="48" height="44" rx="18"/><path d="M48 20 Q56 12 64 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path class="gt" d="M14 20 L24 30"/><path class="gt gt2" d="M74 20 L84 30"/></svg><span class="lab">lab</span></div><p>Les créatifs font mieux ensemble.</p></div><div id="screen"><header class="top"><div class="wrap"><button class="hbtn" id="backBtn" data-act="back" aria-label="Retour" hidden>‹</button><div class="logo" aria-hidden="true"><svg viewBox="0 4 112 50"><rect x="2" y="8" width="48" height="44" rx="18"/><rect x="62" y="8" width="48" height="44" rx="18"/><path d="M48 20 Q56 12 64 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M14 20 L24 30 M74 20 L84 30" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><b id="appName">Koolab</b><button class="hbtn hbell" data-act="notifs" aria-label="Notifications" id="bell"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><i class="ndot" id="ndot" hidden></i></button><button class="hbtn hcr" data-act="create" aria-label="Créer">+</button><button class="me" data-act="tab" data-v="profil" aria-label="Mon profil" id="meAv"></button></div></header>
 
 <main id="view" class="wrap"><p class="mut" style="padding:40px 0">Chargement du réseau…</p></main></div>
 
@@ -689,7 +691,7 @@ function inviteSheet(pid,jid){const mine=S.projects.filter(j=>j.ownerId==ME&&j.s
  const people=S.profiles.filter(p=>p.id!=ME);
  open(`<h2 style="font-size:24px">Inviter dans un projet</h2><form data-form="invite"><label for="ip">Créatif</label><select id="ip" name="p">${people.map(p=>`<option value="${p.id}" ${p.id==pid?'selected':''}>${esc(p.name)} · ${esc(p.discipline)}</option>`).join('')}</select><label for="ir">Projet et rôle</label><select id="ir" name="r">${mine.flatMap(j=>j.roles.filter(r=>left(j,r)>0).map(r=>`<option value="${j.id}|${esc(r.title)}" ${j.id==jid?'selected':''}>${esc(j.title)} — ${esc(r.title)}</option>`)).join('')}</select><label for="im">Message</label><textarea id="im" name="m" rows="3"></textarea><p><button class="btn co" style="width:100%">Envoyer l’invitation</button></p></form>`)}
 function decide(aid,ok){const a=S.applications.find(x=>x.id==aid),j=J(a.projectId),r=j.roles.find(r=>r.title==a.roleTitle);
- if(ok&&r&&left(j,r)<=0)return toast('Ce rôle est déjà complet');a.status=ok?'acceptee':'refusee';
+ if(ok&&r&&left(j,r)<=0)return toast('Ce rôle est déjà complet');a.status=ok?'acceptee':'refusee';a.decidedAt=now();
  const other=a.profileId==ME?j.ownerId:a.profileId;
  S.messages.push({id:nid(S.messages),fromId:ME,toId:other,body:ok?`C’est confirmé pour « ${j.title} » (${a.roleTitle}). On s’organise ici !`:`Merci pour ton intérêt pour « ${j.title} ». Ce ne sera pas pour cette fois.`,createdAt:now()});
  toast(ok?'Bienvenue dans l’équipe — +'+G().badge.collabPoints+' pts de badge':'Réponse envoyée');save();if($('#viewer').classList.contains('on')&&$('#viewer').dataset.k=='p'+j.id)showProj(j.id);render()}
@@ -781,7 +783,7 @@ addEventListener('hashchange',()=>{close();scr().scrollTop=0;render()});
 /* ---------- Koolab en ligne : comptes + données partagées (Supabase) ---------- */
 const SB_URL='https://iurboqslwzxuprtevltd.supabase.co',SB_KEY='sb_publishable_ENYb85WqJk7lKvLH6uJ4BA_l_O397R2';
 const KINDS=['projects','portfolioItems','comments','messages','applications','sparks','reposts','ratings','pfSparks','pfRatings','posts'];
-const DEMO_KEEP=[9,12];
+const DEMO_KEEP=[];// plus aucun profil de démo depuis le 2026-12-16
 const KB={sb:null,user:null,map:{},snap:{},own:{},base:new Set(),snapP:'',busy:0,again:0,t:0,sig:''};
 const nowNum=()=>Date.now()*100+(Math.random()*100|0);
 function demoBase(){const d=fresh(),keep=new Set(DEMO_KEEP),ok=id=>keep.has(id);
@@ -809,6 +811,9 @@ const AUTH_CSS=`#auth{position:fixed;inset:0;z-index:99;background:#ffd23f;color
 #auth .asw{margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 #auth .msg{min-height:22px;width:100%;margin:10px 0 0;text-align:center;font-weight:600}#auth .msg.err{color:#a3220b}
 #auth .ld{text-align:center;font-weight:700}
+#auth .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:600;font-size:14px}#auth .or::before,#auth .or::after{content:'';flex:1;height:1px;background:rgb(0 0 0/.2)}
+#auth .alt{width:100%;min-height:50px;margin-top:8px;border-radius:999px;background:#fff;color:#151412;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+#auth .code{letter-spacing:.4em;text-align:center;font-size:22px;font-weight:800}
 #auth label.rem{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}#auth label.rem input{width:22px;height:22px;min-height:0;margin:0;accent-color:#151412;box-shadow:none}`;
 const WM=($('#splash .wm')||{}).outerHTML||'<h1 style="font-size:56px;text-align:center">Koolab</h1>';
 function authShell(inner){let a=$('#auth');if(!a){const st=document.createElement('style');st.textContent=AUTH_CSS;document.head.appendChild(st);
@@ -826,8 +831,9 @@ function authForm(msg,err){const up=authMode=='signup';
  <label class="rem" for="au-r"><input id="au-r" name="rem" type="checkbox"${localStorage.getItem('kb-temp')?'':' checked'}> Se souvenir de moi</label>
  <button class="btn" type="submit">${up?'Créer mon compte':'Se connecter'}</button><p class="msg" role="status"></p></form>
  <button class="asw" type="button" id="authSw">${up?'Déjà un compte ? Connecte-toi':'Pas encore de compte ? Inscris-toi'}</button>
- ${up?'':'<button class="asw" type="button" id="authFg" style="margin-top:0;font-weight:500">Mot de passe oublié ?</button>'}`);
+ ${up?'':'<button class="asw" type="button" id="authFg" style="margin-top:0;font-weight:500">Mot de passe oublié ?</button>'}<div id="authAlt"></div>`);
  if(msg)authMsg(msg,err);
+ authAlt();
  a.querySelector('#authSw').onclick=()=>{authMode=up?'login':'signup';authForm()};
  const fg=a.querySelector('#authFg');if(fg)fg.onclick=async()=>{const em=a.querySelector('#au-e').value.trim();if(!em)return authMsg('Écris ton email, puis touche encore « Mot de passe oublié ».',1);
   const {error}=await KB.sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});authMsg(error?'Envoi impossible, réessaie plus tard.':'On t’a envoyé un email pour changer ton mot de passe.',!!error)};
@@ -843,7 +849,7 @@ function authForm(msg,err){const up=authMode=='signup';
    else{const {data,error}=await KB.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;KB.user=data.user;
     // propose au téléphone / navigateur d'enregistrer le mot de passe (Chrome, Android ; Safari le propose de lui-même)
     if(rem&&window.PasswordCredential)try{await navigator.credentials.store(new PasswordCredential({id:em,password:pw,name:em}))}catch(x){}
-    await KB.enter()}}
+    if(await KB.mfaGate())return;await KB.enter()}}
   catch(er){b.disabled=false;const m=String(er&&er.message||'');
    authMsg(/invalid login/i.test(m)?'Email ou mot de passe incorrect.':/not confirmed/i.test(m)?'Confirme d’abord ton email avec le lien reçu.':/already registered|already exists/i.test(m)?'Ce compte existe déjà : connecte-toi.':/rate limit|security purposes/i.test(m)?'Trop d’essais, attends une minute.':/sending|smtp|email/i.test(m)?'L’email de confirmation n’a pas pu partir. Réessaie dans quelques minutes.':'Problème de connexion. Vérifie internet et réessaie.',1);console.warn('Auth :',m)}};}
 
@@ -881,7 +887,16 @@ KB.pull=async()=>{const [pr,it]=await Promise.all([KB.sb.from('profiles').select
  S.profiles=[...base.profiles,...pr.data.map(r=>({...r.data,id:r.num,isDemo:false,isMe:r.num==ME}))];
  const me=pr.data.find(r=>r.num==ME);S.follows=((me&&me.data.follows)||[]).slice();
  KB.snap={};KB.own={};
- KINDS.forEach(k=>{const rem=it.data.filter(r=>r.kind==k);S[k]=[...(base[k]||[]),...rem.map(r=>r.data)];rem.forEach(r=>{KB.snap[k+':'+r.data.id]=JSON.stringify(r.data);KB.own[k+':'+r.data.id]=r.owner})});
+ KINDS.forEach(k=>{S[k]=[...(base[k]||[]),...it.data.filter(r=>r.kind==k).map(r=>r.data)]});
+ // on ignore ce qui pointe vers un profil ou un projet disparu (ex. anciens profils de démo) ;
+ // ces lignes ne sont pas mises dans KB.snap, donc rien n'est effacé de la base.
+ const pids=new Set(S.profiles.map(p=>p.id));S.projects=S.projects.filter(j=>pids.has(j.ownerId));S.portfolioItems=S.portfolioItems.filter(i=>pids.has(i.profileId));
+ const jids=new Set(S.projects.map(j=>j.id)),fids=new Set(S.portfolioItems.map(i=>i.id));
+ const keep=(k,x)=>{if(k=='projects'||k=='portfolioItems')return true;const o=ownOf(k,x);if(o==null||!pids.has(o))return false;
+  if(x.projectId!=null&&!jids.has(x.projectId))return false;if(x.itemId!=null&&!fids.has(x.itemId))return false;
+  if(k=='messages'&&!pids.has(x.toId))return false;if(k=='applications'&&!pids.has(x.profileId))return false;return true};
+ KINDS.forEach(k=>{S[k]=S[k].filter(x=>keep(k,x))});S.follows=S.follows.filter(id=>pids.has(id));
+ KINDS.forEach(k=>{const ids=new Set(S[k].map(x=>x.id));it.data.forEach(r=>{if(r.kind==k&&ids.has(r.data.id)){KB.snap[k+':'+r.data.id]=JSON.stringify(r.data);KB.own[k+':'+r.data.id]=r.owner}})});
  KB.snapP=JSON.stringify({...P(ME),follows:S.follows});
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true};
 
@@ -951,9 +966,80 @@ A.delacct=async()=>{const t=prompt('Supprimer ton compte efface pour toujours to
   try{await KB.sb.auth.signOut({scope:'local'})}catch(e){}KB.user=null;close();A.vclose();try{localStorage.removeItem(KEY);localStorage.removeItem('kb-me')}catch(e){}authMode='login';authForm('Ton compte a été supprimé. Merci d’avoir fait partie de Koolab.')}
  catch(e){console.error(e);KB.ready=1;toast('Suppression impossible pour le moment. Réessaie plus tard.')}};
 {const _ep=A.editp;A.editp=(...a)=>{_ep(...a);const bl=BLK();$('#sheetIn').insertAdjacentHTML('beforeend',`${bl.length?`<h3 class="sec" style="font-size:18px">Profils bloqués</h3>${bl.map(b=>`<p style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0"><span>${esc(P(b).name)}</span><button class="btn alt sm" data-act="unblock" data-v="${b}">Débloquer</button></p>`).join('')}`:''}
+ <h3 class="sec" style="font-size:18px">Sécurité</h3><p class="hint" style="margin:0 0 10px">La double vérification demande un code de ton téléphone à chaque connexion : même avec ton mot de passe, personne d’autre ne peut entrer.</p><button class="btn alt sm" data-act="mfa" style="width:100%">🔒 Double vérification (activer / désactiver)</button>
  <p style="text-align:center;margin:28px 0 8px"><button class="btn alt" data-act="logout">Se déconnecter</button></p><p class="hint" style="text-align:center">${esc(KB.user&&KB.user.email||'')}</p>
  <p class="hint" style="text-align:center;margin-top:18px"><a href="legal.html#confidentialite" target="_blank" rel="noopener">Confidentialité</a> · <a href="legal.html#conditions" target="_blank" rel="noopener">Conditions</a> · <a href="mailto:contact@koolab.art">Contact</a></p>
  <p style="text-align:center;margin:18px 0 8px"><button class="btn alt sm" data-act="delacct" style="color:#ff5a36">Supprimer mon compte</button></p>`)}}
+
+/* ---- Autres façons de se connecter : Google et téléphone (SMS).
+   Les boutons n'apparaissent que si le moyen est activé dans Supabase > Authentication > Providers. ---- */
+const GSVG='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+let AUTHCFG=null;
+async function authAlt(){const box=$('#authAlt');if(!box)return;
+ if(!AUTHCFG)try{AUTHCFG=await (await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}})).json()}catch(e){AUTHCFG={}}
+ const ex=AUTHCFG.external||{},g=ex.google,ph=ex.phone;if(!g&&!ph||!$('#authAlt'))return;
+ box.innerHTML=`<p class="or">ou</p>${g?`<button class="alt" type="button" id="auG">${GSVG} Continuer avec Google</button>`:''}${ph?`<button class="alt" type="button" id="auP">📱 Continuer avec mon numéro</button>`:''}`;
+ if(g)$('#auG').onclick=async()=>{authMsg('Ouverture de Google…');const {error}=await KB.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)authMsg('Connexion Google impossible pour le moment.',1)};
+ if(ph)$('#auP').onclick=phoneForm}
+function phoneForm(){authShell(`<form id="phF"><label for="ph">Ton numéro de téléphone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 514 555 0123" required><p class="hint" style="margin:6px 0 0">Avec l’indicatif du pays (+1 pour le Canada, +33 pour la France). On t’envoie un code par SMS.</p><button class="btn">Recevoir le code</button><p class="msg" role="status"></p></form><button class="asw" type="button" id="phB">Retour</button>`);
+ $('#phB').onclick=()=>authForm();
+ $('#phF').onsubmit=async e=>{e.preventDefault();const n=$('#ph').value.replace(/[^\d+]/g,''),num=n.startsWith('+')?n:'+1'+n;if(num.length<9)return authMsg('Numéro incomplet.',1);
+  authMsg('Envoi du code…');const {error}=await KB.sb.auth.signInWithOtp({phone:num});if(error){console.warn(error);return authMsg(/rate|security/i.test(error.message)?'Trop d’essais, attends une minute.':'Envoi du SMS impossible. Vérifie le numéro.',1)}
+  authShell(`<form id="phC"><label for="pc">Code reçu par SMS au ${esc(num)}</label><input id="pc" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button class="btn">Valider</button><p class="msg" role="status"></p></form><button class="asw" type="button" id="phB2">Changer de numéro</button>`);
+  $('#phB2').onclick=phoneForm;
+  $('#phC').onsubmit=async e=>{e.preventDefault();authMsg('Vérification…');const {data,error}=await KB.sb.auth.verifyOtp({phone:num,token:$('#pc').value.trim(),type:'sms'});
+   if(error)return authMsg('Code incorrect ou expiré.',1);KB.user=data.user;if(await KB.mfaGate())return;KB.enter()}}}
+
+/* ---- Double vérification (application d'authentification : Google Authenticator, Authy, 1Password…) ---- */
+KB.mfaGate=async()=>{try{const {data}=await KB.sb.auth.mfa.getAuthenticatorAssuranceLevel();if(!data||data.nextLevel!='aal2'||data.currentLevel=='aal2')return false;
+  const fl=await KB.sb.auth.mfa.listFactors(),fac=((fl.data&&fl.data.totp)||[]).find(f=>f.status=='verified');if(!fac)return false;
+  authShell(`<form id="mfF"><p class="tag">Double vérification</p><label for="mc">Code à 6 chiffres de ton application d’authentification</label><input id="mc" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button class="btn">Valider</button><p class="msg" role="status"></p></form><button class="asw" type="button" id="mfX">Se déconnecter</button>`);
+  setTimeout(()=>{const i=$('#mc');i&&i.focus()},50);
+  $('#mfX').onclick=()=>A.logout();
+  $('#mfF').onsubmit=async e=>{e.preventDefault();authMsg('Vérification…');const {error}=await KB.sb.auth.mfa.challengeAndVerify({factorId:fac.id,code:$('#mc').value.trim()});
+   if(error)return authMsg('Code incorrect, réessaie.',1);const u=await KB.sb.auth.getUser();KB.user=u.data.user;KB.enter()};return true}catch(e){console.warn('MFA',e);return false}};
+A.mfa=async()=>{if(!KB.user)return;let fl;try{fl=await KB.sb.auth.mfa.listFactors()}catch(e){return toast('Réessaie dans un instant.')}
+ const all=(fl.data&&fl.data.all)||[],on=all.find(f=>f.factor_type=='totp'&&f.status=='verified');
+ if(on){if(!confirm('Désactiver la double vérification ?\nTon compte sera protégé seulement par ton mot de passe.'))return;
+  const {error}=await KB.sb.auth.mfa.unenroll({factorId:on.id});return toast(error?'Reconnecte-toi avec ton code, puis réessaie.':'Double vérification désactivée')}
+ for(const f of all)if(f.status!='verified')try{await KB.sb.auth.mfa.unenroll({factorId:f.id})}catch(e){}
+ const {data,error}=await KB.sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Koolab '+Date.now()});if(error){console.warn(error);return toast('Activation impossible pour le moment.')}
+ open(`<h2 style="font-size:24px">Double vérification</h2><p>1. Installe une application d’authentification (Google Authenticator, Authy, 1Password…).</p><p>2. Scanne ce code avec elle :</p>
+ <p style="text-align:center"><img src="${esc(data.totp.qr_code)}" alt="QR code" style="width:200px;height:200px;background:#fff;border-radius:12px;padding:8px"></p>
+ <p class="hint" style="text-align:center;word-break:break-all">Sur ce téléphone ? Ajoute plutôt cette clé à la main :<br><b style="user-select:all">${esc(data.totp.secret)}</b></p>
+ <form id="mfE"><label for="me6">3. Écris le code à 6 chiffres affiché</label><input id="me6" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="letter-spacing:.4em;text-align:center;font-size:22px;font-weight:800"><button class="btn co" style="width:100%;margin-top:12px">Activer</button></form>`);
+ $('#mfE').onsubmit=async e=>{e.preventDefault();e.stopPropagation();const r=await KB.sb.auth.mfa.challengeAndVerify({factorId:data.id,code:$('#me6').value.trim()});
+  if(r.error)return toast('Code incorrect, réessaie.');close();toast('Double vérification activée 🔒')}};
+
+/* ---- Notifications : calculées à partir des données partagées (étincelles, commentaires, abonnés, mentions…) ---- */
+const NSEEN=()=>'kb-nseen-'+ME;
+function notifs(){if(!KB.user||!P(ME))return[];const me=ME,h='@'+hdl(P(me)),L=[],T=j=>`« ${esc((J(j)||{}).title||'un projet')} »`;
+ const mJ=new Set(S.projects.filter(j=>j.ownerId==me).map(j=>j.id)),mF=new Set(S.portfolioItems.filter(i=>i.profileId==me).map(i=>i.id));
+ const add=(t,who,txt,act,v)=>{if(who!=me&&P(who))L.push({t:t||'',who,txt,act,v})};
+ const ment=s=>new RegExp(h.replace(/\./g,'\\.')+'(?![a-z0-9._])','i').test(String(s||''));
+ S.sparks.forEach(s=>mJ.has(s.projectId)&&add(s.createdAt,s.profileId,`a mis une étincelle sur ${T(s.projectId)}`,'open',s.projectId));
+ S.pfSparks.forEach(s=>mF.has(s.itemId)&&add(s.createdAt,s.profileId,`a aimé ton projet « ${esc((S.portfolioItems.find(i=>i.id==s.itemId)||{}).title||'')} »`,'pf',s.itemId));
+ S.comments.forEach(c=>{if(mJ.has(c.projectId))add(c.createdAt,c.profileId,`a commenté ${T(c.projectId)} : ${esc(String(c.body).slice(0,80))}`,'open',c.projectId);else if(ment(c.body))add(c.createdAt,c.profileId,`t’a mentionné dans un commentaire`,'open',c.projectId)});
+ S.reposts.forEach(r=>mJ.has(r.projectId)&&add(r.createdAt,r.profileId,`a reposté ${T(r.projectId)}`,'open',r.projectId));
+ S.ratings.forEach(r=>mJ.has(r.projectId)&&add(r.createdAt,r.raterId,`a noté ${T(r.projectId)} ${'★'.repeat(r.score)}`,'open',r.projectId));
+ S.applications.forEach(a=>{const j=J(a.projectId);if(!j)return;
+  if(a.origin=='candidature'&&mJ.has(a.projectId)&&a.status=='attente')add(a.createdAt,a.profileId,`veut rejoindre ${T(a.projectId)} (${esc(a.roleTitle)})`,'open',a.projectId);
+  if(a.origin=='invitation'&&a.profileId==me&&a.status=='attente')add(a.createdAt,j.ownerId,`t’invite sur ${T(a.projectId)} (${esc(a.roleTitle)})`,'open',a.projectId);
+  if(a.origin=='candidature'&&a.profileId==me&&a.status!='attente'&&a.decidedAt)add(a.decidedAt,j.ownerId,`${a.status=='acceptee'?'a accepté':'n’a pas retenu'} ta candidature pour ${T(a.projectId)}`,'open',a.projectId)});
+ const lastMsg={};S.messages.forEach(m=>{if(m.toId==me&&(!lastMsg[m.fromId]||m.createdAt>lastMsg[m.fromId].createdAt))lastMsg[m.fromId]=m});
+ Object.values(lastMsg).forEach(m=>add(m.createdAt,m.fromId,`t’a écrit : ${esc(String(m.body).slice(0,80))}`,'chat',m.fromId));
+ S.posts.forEach(p=>ment(p.body)&&add(p.createdAt,p.authorId,`t’a mentionné dans un post`,'prof',p.authorId));
+ S.projects.forEach(j=>j.ownerId!=me&&ment(j.description)&&add(j.createdAt,j.ownerId,`t’a mentionné dans ${T(j.id)}`,'open',j.id));
+ // abonnés : pas de date dans les données, on retient le moment où on les voit pour la première fois
+ let fm={};try{fm=JSON.parse(localStorage.getItem('kb-fol-'+me)||'null')}catch(e){}const first=!fm;fm=fm||{};let ch=0;
+ S.profiles.forEach(p=>{if(p.id!=me&&(p.follows||[]).includes(me)){if(!(p.id in fm)){fm[p.id]=first?'':now();ch=1}add(fm[p.id],p.id,'s’est abonné à toi','prof',p.id)}});
+ if(ch||first)try{localStorage.setItem('kb-fol-'+me,JSON.stringify(fm))}catch(e){}
+ return L.sort((a,b)=>String(b.t).localeCompare(String(a.t))).slice(0,80)}
+function bellSync(){const d=$('#ndot');if(!d)return;const seen=localStorage.getItem(NSEEN())||'',n=notifs().filter(x=>x.t&&x.t>seen).length;d.hidden=!n;d.textContent=n>9?'9+':n;document.title=(n?`(${n}) `:'')+'Koolab'}
+A.notifs=()=>{const seen=localStorage.getItem(NSEEN())||'',L=notifs();
+ open(`<h2 style="font-size:24px">Notifications</h2>${L.map(x=>{const p=P(x.who);return`<button class="nrow${x.t&&x.t>seen?' new':''}" data-act="${x.act}" data-v="${x.v}">${av(p,42)}<span><b>${esc(p.name)}</b> ${x.txt}${x.t?`<br><small class="mut">${ago(x.t)}</small>`:''}</span></button>`}).join('')||'<p class="mut" style="margin-top:14px">Rien pour l’instant. Quand quelqu’un s’abonne, aime, commente ou te mentionne, tu le verras ici.</p>'}`);
+ try{localStorage.setItem(NSEEN(),now())}catch(e){}bellSync()};
+{const _r=render;render=function(){const o=_r.apply(this,arguments);try{bellSync()}catch(e){}return o}}
 
 KB.start=async()=>{if(!window.supabase||!supabase.createClient){authShell('<p class="msg err">Koolab n’arrive pas à se connecter. Vérifie internet et recharge la page.</p>');return}
  // Lien « mot de passe oublié » : on le repère AVANT que Supabase n'efface l'adresse,
@@ -966,7 +1052,7 @@ KB.start=async()=>{if(!window.supabase||!supabase.createClient){authShell('<p cl
    KB.npw=0;KB.user=s.user;KB.enter()}};
  KB.sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  KB.sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY')npw(s)});
- try{const {data}=await KB.sb.auth.getSession();if(data.session){if(rec||KB.npw)return npw(data.session);KB.user=data.session.user;return KB.enter(!!KB_CACHE&&KB_CACHE.u==KB.user.id)}}catch(e){}
+ try{const {data}=await KB.sb.auth.getSession();if(data.session){if(rec||KB.npw)return npw(data.session);KB.user=data.session.user;if(await KB.mfaGate())return;return KB.enter(!!KB_CACHE&&KB_CACHE.u==KB.user.id)}}catch(e){}
  if(KB.npw)return;
  authForm()};
 
