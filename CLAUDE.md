@@ -125,5 +125,5 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Cloche 🔔 (`notifs()`, `A.notifs`) : calculée à partir des données (étincelles, commentaires, reposts, notes, candidatures, invitations, messages, mentions `@pseudo`, nouveaux abonnés).
   « Vu » gardé par appareil dans `kb-nseen-<num>` ; abonnés vus dans `kb-fol-<num>` (pas de date dans les données). Pas encore de notifications push sur le téléphone.
 - Boutons « Continuer avec Google » / « avec mon numéro » : n'apparaissent que si le fournisseur est activé dans Supabase (lu via `/auth/v1/settings`).
-  Google : à configurer (Google Cloud > identifiants OAuth, puis Supabase > Authentication > Providers > Google). SMS : demande un compte Twilio (payant).
+  Google : **actif depuis le 2026-12-17** (projet Google Cloud `koolab`, client OAuth web « Koolab », origine https://koolab.art, redirection `…supabase.co/auth/v1/callback` ; app « En production », pages légales dans Branding ; secret collé par Malick dans Supabase). SMS : demande un compte Twilio (payant).
 - Double vérification (TOTP, appli d'authentification) : Modifier le profil > Sécurité (`A.mfa`) ; à la connexion `KB.mfaGate()` demande le code.
