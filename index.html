@@ -467,7 +467,7 @@ V.fil=()=>{const g=G(),f=S.filt;let L=S.projects.slice();const rec=(a,b)=>b.crea
  if(f=='pourtoi')L=pourToi(L);else if(f=='suivis')L=L.filter(j=>S.follows.includes(j.ownerId)).sort(rec);else L.sort(rec);
  const ps=S.posts.slice().sort(rec);let out='';L.forEach((j,i)=>{out+=card(j);if(i%2==1&&ps.length)out+=post(ps.shift())});out+=ps.map(post).join('');
  const st=S.profiles.filter(p=>p.id!=ME).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
- return`${g.feed.showStories?`<div class="scroll stories"><button class="story" data-act="addpf">${'<span class="ring" style="--c:var(--ln)">'+av(P(ME),60)+'</span>'}<span>Ta story</span></button>${st.map(p=>`<button class="story" data-act="prof" data-v="${p.id}">${ring(p,60)}<span>${esc(p.name.split(' ')[0])}</span></button>`).join('')}</div>`:''}
+ return`${typeof storyRail=='function'?storyRail():''}
  <div class="scroll" style="margin-bottom:4px">${[['pourtoi','Pour toi'],['recent','Récents'],['suivis','Suivis']].map(([k,t])=>`<button class="chip ${f==k?'on':''}" data-act="filt" data-v="${k}">${t}</button>`).join('')}</div>
  ${out||'<p class="mut">Suis des créatifs pour remplir ce fil.</p>'}
  <p class="mut small" style="text-align:center;margin:24px 0">Double-tape une image pour donner une ${esc(g.feed.sparkName)} ${sym()}.${g.sections.showSimulationBanner?'<br>Les profils marqués « démo » sont simulés.':''}</p>`};
@@ -782,7 +782,7 @@ addEventListener('hashchange',()=>{close();scr().scrollTop=0;render()});
 {try{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4)d.data[i+3]=Math.random()*140;x.putImageData(d,0,0);document.getElementById('grainimg').setAttribute('href',c.toDataURL())}catch(e){}}
 /* ---------- Koolab en ligne : comptes + données partagées (Supabase) ---------- */
 const SB_URL='https://iurboqslwzxuprtevltd.supabase.co',SB_KEY='sb_publishable_ENYb85WqJk7lKvLH6uJ4BA_l_O397R2';
-const KINDS=['projects','portfolioItems','comments','messages','applications','sparks','reposts','ratings','pfSparks','pfRatings','posts'];
+const KINDS=['projects','portfolioItems','comments','messages','applications','sparks','reposts','ratings','pfSparks','pfRatings','posts','stories'];
 const DEMO_KEEP=[];// plus aucun profil de démo depuis le 2026-12-16
 const KB={sb:null,user:null,map:{},snap:{},own:{},base:new Set(),snapP:'',busy:0,again:0,t:0,sig:''};
 const nowNum=()=>Date.now()*100+(Math.random()*100|0);
@@ -798,7 +798,7 @@ function demoBase(){const d=fresh(),keep=new Set(DEMO_KEEP),ok=id=>keep.has(id);
  d.pfSparks=(d.pfSparks||[]).filter(s=>ok(s.profileId)&&pf.has(s.itemId));
  d.pfRatings=(d.pfRatings||[]).filter(s=>ok(s.raterId)&&pf.has(s.itemId));
  d.posts=(d.posts||[]).filter(p=>ok(p.authorId));d.messages=[];return d}
-const ownOf=(k,x)=>({projects:x.ownerId,portfolioItems:x.profileId,comments:x.profileId,messages:x.fromId,sparks:x.profileId,reposts:x.profileId,ratings:x.raterId,pfSparks:x.profileId,pfRatings:x.raterId,posts:x.authorId,applications:x.origin=='invitation'?(J(x.projectId)||{}).ownerId:x.profileId})[k];
+const ownOf=(k,x)=>({projects:x.ownerId,portfolioItems:x.profileId,comments:x.profileId,messages:x.fromId,sparks:x.profileId,reposts:x.profileId,ratings:x.raterId,pfSparks:x.profileId,pfRatings:x.raterId,posts:x.authorId,stories:x.authorId,applications:x.origin=='invitation'?(J(x.projectId)||{}).ownerId:x.profileId})[k];
 const destOf=(k,x)=>k=='messages'?x.toId:k=='applications'?(x.origin=='invitation'?x.profileId:(J(x.projectId)||{}).ownerId):null;
 
 /* écran de connexion */
@@ -1054,6 +1054,100 @@ KB.views=async(sinceDay)=>{const r=await KB.sb.from('items').select('owner,data,
 {const _pr=A.prof;A.prof=function(v,...r){const o=_pr.call(this,v,...r);try{view('p',+v,+v)}catch(e){}return o}}
 // Abonnements datés (pour « abonnés gagnés »), à partir du 2026-12-17
 {const _fo=A.follow;A.follow=function(v,...r){const o=_fo.call(this,v,...r);try{const me=P(ME);me.followedAt=me.followedAt||{};if(S.follows.includes(+v))me.followedAt[+v]=now();else delete me.followedAt[+v];save();KB.sync()}catch(e){}return o}}
+
+// ===== Stories (24 h) avec musique =====
+const STORY_CSS=`.srail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;margin:0 0 6px;scrollbar-width:none}.srail::-webkit-scrollbar{display:none}
+.srail button{flex:none;display:grid;justify-items:center;gap:5px;width:70px;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:600 11.5px/1.15 'Inter Tight',sans-serif}
+.srail .sr{width:66px;height:66px;border-radius:50%;padding:3px;background:#d9d4cc;position:relative}.srail .sr.new{background:conic-gradient(#ffd23f,#ff5a36,#ff7ab6,#ffd23f)}
+.srail .sr>*{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg,#fff);overflow:hidden;display:block;box-sizing:border-box}.srail .sr img{object-fit:cover}
+.srail .sr .add{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#151412;color:#ffd23f;border:2px solid var(--bg,#fff);display:grid;place-items:center;font:800 15px/1 sans-serif}
+.srail span.n{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sv{position:fixed;inset:0;z-index:120;background:#000;color:#fff;display:none;user-select:none;-webkit-user-select:none;touch-action:none}#sv.on{display:block}
+@media (min-width:760px) and (min-height:560px){#phone>#sv{position:absolute;inset:11px;border-radius:min(52px,6.1vh);overflow:hidden}}
+#sv .sm{position:absolute;inset:0;display:grid;place-items:center}#sv .sm img,#sv .sm video{width:100%;height:100%;object-fit:contain}
+#sv .bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:2}#sv .bars i{flex:1;height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}#sv .bars i b{display:block;height:100%;width:0;background:#fff}
+#sv .sh{position:absolute;top:calc(22px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:3;text-shadow:0 1px 3px #0008}
+#sv .sh .who{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:700 15px 'Inter Tight',sans-serif;padding:0;cursor:pointer}#sv .sh small{opacity:.8;font-weight:500}
+#sv .sh .sp{flex:1}#sv .ib{background:#0006;border:0;color:#fff;width:36px;height:36px;border-radius:50%;font:700 18px/1 sans-serif;cursor:pointer;display:grid;place-items:center}
+#sv .tz{position:absolute;top:80px;bottom:90px;z-index:1}#sv .tz.l{left:0;width:35%}#sv .tz.r{right:0;width:65%}
+#sv .sf{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:3}
+#sv .mus{display:flex;align-items:center;gap:6px;background:#0007;border-radius:99px;padding:8px 12px;font:600 13px 'Inter Tight',sans-serif;max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sv .seen{background:#0007;border:0;color:#fff;border-radius:99px;padding:8px 12px;font:600 13px 'Inter Tight',sans-serif;cursor:pointer}
+.snew .pv{border-radius:18px;overflow:hidden;background:#151412;aspect-ratio:9/14;max-height:46vh;display:grid;place-items:center;margin:8px auto 12px}.snew .pv img,.snew .pv video{width:100%;height:100%;object-fit:cover}
+.snew .snd{background:#f4efe6;border-radius:14px;padding:12px;margin:8px 0}.snew input[type=range]{width:100%}`;
+{const st=document.createElement('style');st.textContent=STORY_CSS;document.head.appendChild(st)}
+const SDUR=5000,SVMAX=15000;if(!Array.isArray(S.stories))S.stories=[];
+const sLive=()=>{const t=now(),bl=BLK();return (S.stories||[]).filter(s=>s&&s.expiresAt>t&&!bl.includes(s.authorId)&&S.profiles.some(p=>p.id==s.authorId))};
+const sSeen=()=>{try{return JSON.parse(localStorage.getItem('kb-sseen-'+ME)||'[]')}catch(e){return[]}};
+const sMark=id=>{const a=sSeen();if(!a.includes(id)){a.push(id);try{localStorage.setItem('kb-sseen-'+ME,JSON.stringify(a.slice(-500)))}catch(e){}}};
+function sGroups(){const L=sLive(),seen=sSeen(),m=new Map();L.sort((a,b)=>a.createdAt.localeCompare(b.createdAt)).forEach(s=>{if(!m.has(s.authorId))m.set(s.authorId,[]);m.get(s.authorId).push(s)});
+ const g=[...m.entries()].map(([a,l])=>({a,l,unseen:l.some(s=>!seen.includes(s.id)),last:l[l.length-1].createdAt}));
+ return g.sort((x,y)=>(y.a==ME)-(x.a==ME)||(y.unseen-x.unseen)||y.last.localeCompare(x.last))}
+function storyRail(){if(!KB.user)return'';sClean();const G2=sGroups(),mine=G2.find(g=>g.a==ME);
+ const me=P(ME),meB=`<button data-act="${mine?'story':'storyNew'}" data-v="${ME}" aria-label="Ta story"><span class="sr${mine&&mine.unseen?' new':''}">${av(me,60)}<i class="add" data-act="storyNew" aria-label="Ajouter une story">+</i></span><span class="n">Ta story</span></button>`;
+ return`<div class="srail">${meB}${G2.filter(g=>g.a!=ME).map(g=>{const p=P(g.a);return`<button data-act="story" data-v="${g.a}" aria-label="Story de ${esc(p.name)}"><span class="sr${g.unseen?' new':''}">${av(p,60)}</span><span class="n">${esc((p.handle||p.name||'').split(' ')[0])}</span></button>`}).join('')}</div>`}
+// supprime mes stories expirées (et leurs fichiers), une fois par session
+function sClean(){if(sClean.done||!KB.ready||!KB.user)return;sClean.done=1;const t=now(),old=(S.stories||[]).filter(s=>s.authorId==ME&&s.expiresAt<=t);if(!old.length)return;
+ const paths=[];old.forEach(s=>[s.media,s.music&&s.music.url].forEach(u=>{if(!u)return;const p=isVid(u)?vk(u):String(u).startsWith(MEDIA_BASE)?decodeURIComponent(String(u).slice(MEDIA_BASE.length)):'';if(p&&p.startsWith(KB.user.id+'/')){paths.push(p);if(isVid(u))paths.push(p+'.jpg')}}));
+ S.stories=S.stories.filter(s=>!old.includes(s));save();KB.sync();if(paths.length)KB.sb.storage.from('media').remove(paths).catch(()=>{})}
+async function upAudio(f){if(!f||!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav)$/i.test(f.name))throw new Error('type');if(f.size>5e6)throw new Error('poids');
+ const ext=(f.name.split('.').pop()||'mp3').toLowerCase().slice(0,4),type=f.type||({mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav'})[ext]||'audio/mpeg';
+ return upMedia(`${KB.user.id}/a${rid()}.${ext}`,f,type)}
+// ---- création ----
+A.storyNew=()=>{if(!KB.user)return;open(`<div class="snew"><h2 style="font-size:24px;margin:0 0 6px">Nouvelle story</h2><p class="mut" style="margin:0 0 10px">Visible 24 h par tout le réseau.</p>
+ <label class="btn" style="display:block;text-align:center;cursor:pointer">Choisir une photo ou une vidéo<input id="snF" type="file" accept="image/*,video/*" hidden></label><div id="snB"></div></div>`);
+ const st={media:null,music:null};
+ $('#snF').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#snB').innerHTML='<p class="mut">Envoi…</p>';const m=await toImg(f);if(!m){$('#snB').innerHTML='';return}st.media=m;draw()};
+ function draw(){const m=st.media,isv=isVid(m);
+  $('#snB').innerHTML=`<div class="pv">${isv?`<video src="${esc(pub(vk(m)))}" playsinline muted autoplay loop></video>`:`<img src="${esc(m)}" alt="">`}</div>
+  <div class="snd">${st.music?`<b>♪ ${esc(st.music.name)}</b><label for="snS" class="small mut" style="display:block;margin-top:8px">Début du son : <span id="snT">${Math.round(st.music.start)} s</span></label><input id="snS" type="range" min="0" max="${Math.max(0,Math.floor(st.music.dur-5))}" step="1" value="${st.music.start}"><label for="snN" class="small mut">Nom du son</label><input id="snN" maxlength="60" value="${esc(st.music.name)}"><div class="row" style="gap:8px;margin-top:8px"><button class="chip" id="snP" type="button">▶ Écouter</button><button class="chip" id="snX" type="button">Retirer le son</button></div>`
+   :`<label style="cursor:pointer;display:block;font-weight:700">♪ Ajouter un son<input id="snA" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden></label><p class="small mut" style="margin:4px 0 0">MP3, M4A, AAC ou WAV, 5 Mo max. Utilise un son dont tu as les droits.</p>`}</div>
+  <button class="btn" id="snGo" type="button" style="width:100%">Partager</button>`;
+  const a=$('#snA');if(a)a.onchange=async e=>{const f=e.target.files[0];if(!f)return;a.closest('.snd').querySelector('p').textContent='Envoi du son…';
+   try{const url=await upAudio(f);const au=new Audio(url);au.preload='metadata';const dur=await new Promise(r=>{au.onloadedmetadata=()=>r(au.duration||30);au.onerror=()=>r(30);setTimeout(()=>r(30),6000)});
+    st.music={url,name:f.name.replace(/\.[^.]+$/,'').slice(0,60),start:0,dur};draw()}
+   catch(err){toast(err.message=='poids'?'Son trop lourd : 5 Mo maximum':err.message=='type'?'Ce fichier n’est pas un son (MP3, M4A, AAC, WAV)':'Envoi du son impossible. Ta story peut partir sans son.');draw()}};
+  const s=$('#snS');if(s)s.oninput=()=>{st.music.start=+s.value;$('#snT').textContent=s.value+' s'};
+  const n=$('#snN');if(n)n.oninput=()=>{st.music.name=n.value.trim()||'Son original'};
+  let pa=null;const p=$('#snP');if(p)p.onclick=()=>{if(pa){pa.pause();pa=null;p.textContent='▶ Écouter';return}pa=new Audio(st.music.url);pa.currentTime=st.music.start;pa.play().catch(()=>{});p.textContent='❚❚ Stop';setTimeout(()=>{if(pa){pa.pause();pa=null;p.textContent='▶ Écouter'}},15000)};
+  const x=$('#snX');if(x)x.onclick=()=>{if(pa)pa.pause();st.music=null;draw()};
+  $('#snGo').onclick=()=>{if(pa)pa.pause();const c=now(),s2={id:nid(S.stories||[]),authorId:ME,media:st.media,createdAt:c,expiresAt:new Date(Date.now()+864e5).toISOString()};
+   if(st.music)s2.music={url:st.music.url,name:st.music.name,start:st.music.start};S.stories=[...(S.stories||[]),s2];save();KB.sync();close();toast('Story partagée ✓');render()}}};
+// ---- lecteur ----
+let SV=null;
+A.story=v=>{const G2=sGroups(),i=G2.findIndex(g=>g.a==+v);if(i<0)return;const seen=sSeen();const gi=G2[i],si=Math.max(0,gi.l.findIndex(s=>!seen.includes(s.id)));svOpen(G2,i,si)};
+function svOpen(groups,gi,si){let el=$('#sv');if(!el){el=document.createElement('div');el.id='sv';($('#phone')||document.body).appendChild(el)}
+ SV={groups,gi,si,t0:0,el:0,paused:false,raf:0,audio:null,muted:false};el.classList.add('on');svShow()}
+function svClose(){if(!SV)return;cancelAnimationFrame(SV.raf);if(SV.audio)SV.audio.pause();const el=$('#sv');if(el){el.classList.remove('on');el.innerHTML=''}SV=null;render()}
+function svCur(){const g=SV.groups[SV.gi];return g&&g.l[SV.si]}
+function svNext(){const g=SV.groups[SV.gi];if(SV.si<g.l.length-1){SV.si++;return svShow()}if(SV.gi<SV.groups.length-1){SV.gi++;SV.si=0;return svShow()}svClose()}
+function svPrev(){if(SV.si>0){SV.si--;return svShow()}if(SV.gi>0){SV.gi--;SV.si=SV.groups[SV.gi].l.length-1;return svShow()}SV.el=0;SV.t0=performance.now()}
+function svShow(){const s=svCur();if(!s)return svClose();if(s.expiresAt<=now()&&s.authorId!=ME)return svNext();cancelAnimationFrame(SV.raf);if(SV.audio){SV.audio.pause();SV.audio=null}
+ const g=SV.groups[SV.gi],p=P(s.authorId),mine=s.authorId==ME,isv=isVid(s.media),h=Math.max(0,Math.round((Date.now()-Date.parse(s.createdAt))/36e5));
+ const el=$('#sv');el.innerHTML=`<div class="sm">${isv?`<video src="${esc(pub(vk(s.media)))}" playsinline ${s.music?'muted':''} autoplay></video>`:`<img src="${esc(s.media)}" alt="">`}</div>
+ <div class="bars">${g.l.map((x,i)=>`<i><b style="width:${i<SV.si?100:0}%"></b></i>`).join('')}</div>
+ <div class="sh"><button class="who" data-sv="prof">${av(p,32)}<span>${esc(p.name)} <small>${h<1?'à l’instant':h+' h'}</small></span></button><span class="sp"></span>${s.music?`<button class="ib" data-sv="mute" aria-label="Couper le son">${SV.muted?'🔇':'🔊'}</button>`:''}${mine?`<button class="ib" data-sv="del" aria-label="Supprimer la story">🗑</button>`:''}<button class="ib" data-sv="x" aria-label="Fermer">✕</button></div>
+ <div class="tz l" data-sv="prev"></div><div class="tz r" data-sv="next"></div>
+ <div class="sf">${s.music?`<span class="mus">♪ ${esc(s.music.name)}</span>`:''}<span class="sp" style="flex:1"></span>${mine?`<button class="seen" data-sv="seen">👁 Vu par …</button>`:''}</div>`;
+ sMark(s.id);if(!mine)view('s',s.id,s.authorId);
+ if(s.music){const a=new Audio(s.music.url);a.currentTime=s.music.start||0;a.muted=SV.muted;a.play().catch(()=>{});SV.audio=a}
+ if(mine)KB.views(s.createdAt.slice(0,10)).then(L=>{const n=new Set(L.filter(r=>r.data.t=='s'&&r.data.target==s.id).map(r=>r.owner)).size;const b=el.querySelector('[data-sv=seen]');if(b)b.textContent=`👁 Vu par ${n}`}).catch(()=>{});
+ let dur=SDUR;const v=el.querySelector('video');if(v){dur=SVMAX;v.onloadedmetadata=()=>{dur=Math.min(SVMAX,(v.duration||15)*1000)}}
+ SV.t0=performance.now();SV.el=0;const bar=el.querySelectorAll('.bars b')[SV.si];
+ const tick=t=>{if(!SV)return;if(!SV.paused){const e=SV.el+(t-SV.t0);bar.style.width=Math.min(100,e/dur*100)+'%';if(e>=dur)return svNext()}SV.raf=requestAnimationFrame(tick)};SV.raf=requestAnimationFrame(tick)}
+function svPause(on){if(!SV||SV.paused==on)return;const t=performance.now();if(on){SV.el+=t-SV.t0;SV.paused=true}else{SV.t0=t;SV.paused=false}const v=$('#sv video');if(v)on?v.pause():v.play().catch(()=>{});if(SV.audio)on?SV.audio.pause():SV.audio.play().catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest('#sv [data-sv]');if(!b||!SV)return;e.stopPropagation();const k=b.dataset.sv,s=svCur();
+ if(Date.now()-(SV.hold||0)<400)return;
+ if(k=='next')svNext();else if(k=='prev')svPrev();else if(k=='x')svClose();
+ else if(k=='mute'){SV.muted=!SV.muted;if(SV.audio)SV.audio.muted=SV.muted;b.textContent=SV.muted?'🔇':'🔊'}
+ else if(k=='prof'){const a=s.authorId;svClose();A.prof(a)}
+ else if(k=='del'){if(!confirm('Supprimer cette story ?'))return;S.stories=S.stories.filter(x=>x.id!=s.id);save();KB.sync();SV.groups[SV.gi].l.splice(SV.si,1);if(!SV.groups[SV.gi].l.length)return svClose();SV.si=Math.min(SV.si,SV.groups[SV.gi].l.length-1);svShow()}
+ else if(k=='seen'){svPause(true);KB.views(s.createdAt.slice(0,10)).then(L=>{const ids=[...new Set(L.filter(r=>r.data.t=='s'&&r.data.target==s.id).map(r=>r.owner))];const inv={};Object.entries(KB.map||{}).forEach(([n,u])=>inv[u]=+n);
+  const ps=ids.map(u=>P(inv[u])).filter(p=>p&&p.name!='?');alert(ps.length?'Vu par :\n'+ps.map(p=>p.name).join('\n'):'Personne n’a encore vu cette story.');svPause(false)}).catch(()=>svPause(false))}},true);
+// appui long = pause ; glisser vers le bas = fermer
+{let y0=0,ht=0;document.addEventListener('pointerdown',e=>{if(!SV||!e.target.closest('#sv'))return;y0=e.clientY;ht=setTimeout(()=>{SV&&(SV.hold=Date.now(),svPause(true))},250)});
+ document.addEventListener('pointerup',e=>{clearTimeout(ht);if(!SV)return;if(SV.paused&&SV.hold){svPause(false);SV.hold=Date.now()}if(e.clientY-y0>90&&e.target.closest('#sv'))svClose()})}
+document.addEventListener('keydown',e=>{if(!SV)return;if(e.key=='Escape')svClose();if(e.key=='ArrowRight')svNext();if(e.key=='ArrowLeft')svPrev()});
 
 // ===== Page d'accueil publique (visiteurs non connectés), animée =====
 const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#151412;color:#f4efe6;overflow-y:auto;overflow-x:hidden;font-family:'Inter Tight',system-ui,sans-serif;scroll-behavior:smooth}
