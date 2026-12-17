@@ -65,3 +65,15 @@ language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- 6. Tableau de bord admin (2026-12-17) : seul le compte de Malick lit et traite les signalements
+alter table public.reports add column if not exists done boolean default false;
+drop policy if exists "reports admin lecture" on public.reports;
+drop policy if exists "reports admin traité" on public.reports;
+create policy "reports admin lecture" on public.reports for select to authenticated
+  using (auth.uid() = 'a40a23f2-cee1-47b9-806c-21bd60186d5e');
+create policy "reports admin traité" on public.reports for update to authenticated
+  using (auth.uid() = 'a40a23f2-cee1-47b9-806c-21bd60186d5e');
+
+-- 7. Vues (statistiques) : lues par destinataire, jamais chargées en bloc
+create index if not exists items_to_kind_idx on public.items(to_user, kind);

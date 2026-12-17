@@ -5,7 +5,8 @@
 -- 1. Le dossier "media" : lisible par tous via son lien, 50 Mo max par fichier
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 52428800,
-        array['image/jpeg','image/png','image/gif','image/webp','video/mp4','video/quicktime','video/webm'])
+        array['image/jpeg','image/png','image/gif','image/webp','video/mp4','video/quicktime','video/webm',
+              'audio/mpeg','audio/mp4','audio/aac','audio/x-m4a','audio/wav','audio/x-wav'])
 on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit,

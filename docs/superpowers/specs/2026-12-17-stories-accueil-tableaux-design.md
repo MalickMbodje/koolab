@@ -42,6 +42,7 @@ Choix de construction (décidés par Claude, annoncés à Malick) : tout dans `i
 - Affichée quand il n'y a pas de session, à la place du formulaire de connexion (`authForm`). Liens directs `#connexion` / `#inscription` possibles ; un retour de lien email (confirmation, `type=recovery`) continue d'aller au bon formulaire.
 - Contenu (première version, à retoucher avec Malick) : logo + « Les créatifs font mieux ensemble. » ; une phrase d'accroche pour élèves en art et jeunes créatifs ; 3 blocs (Montre ton travail · Trouve tes collaborateurs · Monte des projets à plusieurs) ; une bande d'affiches génératives (`art()`) en guise d'exemples — **pas de vrais projets**, car les visiteurs non connectés ne peuvent pas les lire ; boutons « Créer mon compte » (→ formulaire inscription) et « J'ai déjà un compte » (→ connexion) en haut et en bas ; pied de page : confidentialité, conditions, contact@koolab.art.
 - Défilement vertical plein écran, même cadre iPhone sur grand écran.
+- **Animations (demandées par Malick)** : entrée du logo et du slogan (apparition + léger rebond des lunettes), mots de l'accroche qui arrivent un par un, blocs qui glissent en apparaissant au défilement, bande d'affiches qui défile en continu, bouton principal qui « respire » doucement. CSS + IntersectionObserver, légères ; désactivées si le téléphone demande moins d'animations (`prefers-reduced-motion`).
 
 ### 2. Stories avec musique
 - Données : `items.kind='stories'`, `data = {id, authorId, media, music?: {url, name, start}, createdAt, expiresAt}` (expiresAt = +24 h). Ajouté à `KINDS`.
