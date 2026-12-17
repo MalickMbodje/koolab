@@ -585,7 +585,7 @@ function profile(pid){const p=P(pid),me=pid==ME,s=score(pid),b=G().badge,pf=S.po
  <div class="pid"><h1>@${esc(hdl(p))}</h1>${demo(p)}</div>
  ${p.discipline?`<div class="pjob">${esc(p.discipline)}</div>`:''}
  ${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:''}${!me&&(p.skills.length||ptools(pid).length||p.portfolioUrl)?`<button class="pabout" data-act="about" data-v="${pid}">Compétences et outils ›</button>`:''}
- <div class="pbtn">${me?`<button class="btn sm alt" data-act="editp">Modifier le profil</button><button class="btn sm alt" data-act="studio">Studio</button>`:`<button class="btn sm ${fo?'alt':'co'}" data-act="follow" data-v="${pid}">${fo?'Suivi':'Suivre'}</button><button class="btn sm alt" data-act="chat" data-v="${pid}">Écrire</button><button class="btn sm alt" data-act="invite" data-v="${pid}">Inviter</button>`}</div>
+ <div class="pbtn">${me?`<button class="btn sm alt" data-act="editp">Modifier le profil</button><button class="btn sm alt" data-act="stats" data-v="7">📊 Stats</button><button class="btn sm alt" data-act="studio">Studio</button>`:`<button class="btn sm ${fo?'alt':'co'}" data-act="follow" data-v="${pid}">${fo?'Suivi':'Suivre'}</button><button class="btn sm alt" data-act="chat" data-v="${pid}">Écrire</button><button class="btn sm alt" data-act="invite" data-v="${pid}">Inviter</button>`}</div>
  <button class="bmini" data-act="badgeinfo" data-v="${pid}" style="--c:${s.cur.color}"><i class="bdot"></i><b>${esc(s.cur.label)}</b><span>${s.total} pts${a?` · ★ ${a.toFixed(1)}`:''}</span><span class="bmbar"><i style="width:${pct}%"></i></span><span aria-hidden="true">›</span></button>
  <div class="ptabs" role="tablist">${PTABS.map(([k,ic,l])=>`<button role="tab" aria-label="${l}" aria-selected="${(PTAB[pid]||'posts')==k}" data-act="ptab" data-v="${pid}" data-k="${k}">${ic}<span>${l}</span></button>`).join('')}</div>
  <div id="ptc${pid}">${ptab(pid,PTAB[pid]||'posts')}</div>`}
@@ -1074,7 +1074,7 @@ const STORY_CSS=`.srail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14
 #sv .mus{display:flex;align-items:center;gap:6px;background:#0007;border-radius:99px;padding:8px 12px;font:600 13px 'Inter Tight',sans-serif;max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #sv .seen{background:#0007;border:0;color:#fff;border-radius:99px;padding:8px 12px;font:600 13px 'Inter Tight',sans-serif;cursor:pointer}
 .snew .pv{border-radius:18px;overflow:hidden;background:#151412;aspect-ratio:9/14;max-height:46vh;display:grid;place-items:center;margin:8px auto 12px}.snew .pv img,.snew .pv video{width:100%;height:100%;object-fit:cover}
-.snew .snd{background:#f4efe6;border-radius:14px;padding:12px;margin:8px 0}.snew input[type=range]{width:100%}`;
+.snew .snd{background:rgba(127,127,127,.14);border-radius:14px;padding:12px;margin:8px 0}.snew input[type=range]{width:100%}`;
 {const st=document.createElement('style');st.textContent=STORY_CSS;document.head.appendChild(st)}
 const SDUR=5000,SVMAX=15000;if(!Array.isArray(S.stories))S.stories=[];
 const sLive=()=>{const t=now(),bl=BLK();return (S.stories||[]).filter(s=>s&&s.expiresAt>t&&!bl.includes(s.authorId)&&S.profiles.some(p=>p.id==s.authorId))};
@@ -1148,6 +1148,44 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sv [data-sv]');
 {let y0=0,ht=0;document.addEventListener('pointerdown',e=>{if(!SV||!e.target.closest('#sv'))return;y0=e.clientY;ht=setTimeout(()=>{SV&&(SV.hold=Date.now(),svPause(true))},250)});
  document.addEventListener('pointerup',e=>{clearTimeout(ht);if(!SV)return;if(SV.paused&&SV.hold){svPause(false);SV.hold=Date.now()}if(e.clientY-y0>90&&e.target.closest('#sv'))svClose()})}
 document.addEventListener('keydown',e=>{if(!SV)return;if(e.key=='Escape')svClose();if(e.key=='ArrowRight')svNext();if(e.key=='ArrowLeft')svPrev()});
+
+// ===== Tableau de bord pro (statistiques du créatif connecté) =====
+const ADMIN='a40a23f2-cee1-47b9-806c-21bd60186d5e';// compte de Malick (tableau de bord admin)
+const dayAgo=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+let STV={at:0,L:[]};
+async function statsData(days){const since=dayAgo(days-1),prev=dayAgo(2*days-1);
+ if(Date.now()-STV.at>60e3||STV.days<days){STV={at:Date.now(),days,L:await KB.views(prev)}}
+ const myJ=new Set(S.projects.filter(j=>j.ownerId==ME).map(j=>j.id)),myF=new Set(S.portfolioItems.filter(i=>i.profileId==ME).map(i=>i.id));
+ const inter=(a,b)=>[...S.sparks.filter(x=>myJ.has(x.projectId)),...S.comments.filter(x=>myJ.has(x.projectId)),...S.reposts.filter(x=>myJ.has(x.projectId)),...S.ratings.filter(x=>myJ.has(x.projectId)),
+  ...S.pfSparks.filter(x=>myF.has(x.itemId)),...S.pfRatings.filter(x=>myF.has(x.itemId))].filter(x=>(x.profileId||x.raterId)!=ME&&x.createdAt&&x.createdAt.slice(0,10)>=a&&x.createdAt.slice(0,10)<b);
+ const calc=(a,b)=>{const V2=STV.L.filter(r=>r.data.day>=a&&r.data.day<b);
+  return{reach:new Set(V2.map(r=>r.owner)).size,profileViews:V2.filter(r=>r.data.t=='p').length,projectViews:V2.filter(r=>r.data.t=='pr'||r.data.t=='pf').length,
+   newFollowers:S.profiles.filter(p=>p.id!=ME&&(p.follows||[]).includes(ME)&&p.followedAt&&p.followedAt[ME]&&p.followedAt[ME].slice(0,10)>=a&&p.followedAt[ME].slice(0,10)<b).length,
+   interactions:inter(a,b).length,V:V2}};
+ const end='9999',cur=calc(since,end),pv=calc(prev,since);
+ const byDay=[...Array(days)].map((_,i)=>{const d=dayAgo(days-1-i);return{d,n:cur.V.filter(r=>r.data.day==d).length}});
+ const it=inter(since,end),sc={};cur.V.forEach(r=>{if(r.data.t=='pr'||r.data.t=='pf')sc[r.data.t+':'+r.data.target]=(sc[r.data.t+':'+r.data.target]||0)+1});
+ it.forEach(x=>{const k=x.itemId?'pf:'+x.itemId:'pr:'+x.projectId;sc[k]=(sc[k]||0)+1});
+ const top=Object.entries(sc).map(([k,n])=>{const [t,id]=k.split(':');const o=t=='pr'?S.projects.find(j=>j.id==+id):S.portfolioItems.find(i=>i.id==+id);return o&&{t,id:+id,title:o.title||'Sans titre',score:n}}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,3);
+ const stories=(S.stories||[]).filter(s=>s.authorId==ME&&s.createdAt.slice(0,10)>=since).map(s=>({id:s.id,createdAt:s.createdAt,views:new Set(cur.V.filter(r=>r.data.t=='s'&&r.data.target==s.id).map(r=>r.owner)).size}));
+ const strip=o=>{const {V:_,...r}=o;return r};return{...strip(cur),byDay,top,stories,prev:strip(pv)}}
+A.stats=async(v)=>{const days=+v||7;open(`<h2 style="font-size:24px;margin:0">Tableau de bord</h2><p class="mut" style="margin:4px 0 12px">Chargement…</p>`);let d;
+ try{d=await statsData(days)}catch(e){console.error(e);$('#sheetIn').innerHTML='<h2 style="font-size:24px">Tableau de bord</h2><p class="mut">Statistiques indisponibles pour le moment. Vérifie ta connexion.</p>';return}
+ const ev=(a,b)=>{if(!b&&!a)return'<small class="mut">—</small>';if(!b)return'<small style="color:#1a9b4b">nouveau</small>';const p=Math.round((a-b)/b*100);return`<small style="color:${p>=0?'#1a9b4b':'#d23c2a'}">${p>=0?'+':''}${p} %</small>`};
+ const card=(l,k)=>`<div style="background:rgba(127,127,127,.14);border-radius:16px;padding:12px"><div class="small mut">${l}</div><b style="font:800 24px/1.2 Unbounded,sans-serif">${kfmt(d[k])}</b> ${ev(d[k],d.prev[k])}</div>`;
+ const mx=Math.max(1,...d.byDay.map(x=>x.n));
+ const isAdmin=KB.user&&KB.user.id==ADMIN;
+ $('#sheetIn').innerHTML=`<h2 style="font-size:24px;margin:0">Tableau de bord</h2>
+ <div class="row" style="gap:8px;margin:10px 0 14px"><button class="chip${days==7?' on':''}" data-act="stats" data-v="7">7 jours</button><button class="chip${days==30?' on':''}" data-act="stats" data-v="30">30 jours</button>${isAdmin?`<span style="flex:1"></span><button class="chip" data-act="admin">Koolab (admin) ›</button>`:''}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${card('Comptes touchés','reach')}${card('Vues du profil','profileViews')}${card('Vues des projets','projectViews')}${card('Abonnés gagnés','newFollowers')}${card('Interactions','interactions')}</div>
+ <h3 class="sec" style="font-size:17px;margin-top:18px">Vues par jour</h3>
+ <div style="display:flex;align-items:flex-end;gap:${days==7?8:2}px;height:110px;padding:6px 0;border-bottom:1px solid var(--ln,#ddd)">${d.byDay.map(x=>`<div title="${x.d} : ${x.n}" style="flex:1;height:${Math.max(3,x.n/mx*100)}%;background:#ffd23f;border-radius:4px 4px 0 0"></div>`).join('')}</div>
+ <div class="row small mut" style="justify-content:space-between"><span>${d.byDay[0].d.slice(5).split('-').reverse().join('/')}</span><span>aujourd’hui</span></div>
+ <h3 class="sec" style="font-size:17px;margin-top:18px">Tes meilleurs projets</h3>
+ ${d.top.length?d.top.map((t,i)=>`<button class="row" data-act="${t.t=='pr'?'open':'pf'}" data-v="${t.id}" style="width:100%;gap:10px;padding:8px 0;background:none;border:0;color:inherit;text-align:left"><b style="font:800 18px Unbounded,sans-serif;width:22px">${i+1}</b><span style="flex:1">${esc(t.title)}</span><span class="small mut">${t.score} vues + interactions</span></button>`).join(''):'<p class="mut small">Pas encore d’activité sur tes projets pendant cette période.</p>'}
+ <h3 class="sec" style="font-size:17px;margin-top:18px">Tes stories</h3>
+ ${d.stories.length?d.stories.map(s=>`<div class="row small" style="justify-content:space-between;padding:6px 0"><span>${new Date(s.createdAt).toLocaleDateString('fr-CA',{day:'numeric',month:'short'})} · ${new Date(s.createdAt).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})}</span><b>👁 ${s.views}</b></div>`).join(''):'<p class="mut small">Aucune story sur cette période.</p>'}
+ <p class="small mut" style="margin-top:18px">Les vues sont comptées depuis le 17 décembre 2026. Seul toi vois ces chiffres.</p>`};
 
 // ===== Page d'accueil publique (visiteurs non connectés), animée =====
 const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#151412;color:#f4efe6;overflow-y:auto;overflow-x:hidden;font-family:'Inter Tight',system-ui,sans-serif;scroll-behavior:smooth}
