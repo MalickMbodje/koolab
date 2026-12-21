@@ -25,7 +25,7 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Appels à collaboration par rôle : postuler, accepter des candidatures, invitations.
 - Profils avec portfolio, abonnements, badges gagnés par les collaborations.
 - « Étincelles » (likes), reposts, notes, commentaires, messages privés.
-- Écran d'ouverture animé (splash) ; sur grand écran, l'appli s'affiche dans un cadre d'iPhone.
+- Écran d'ouverture animé (splash) ; sur grand écran (dès 900 px), menu à gauche et contenu large (plus de cadre d'iPhone).
 
 ## Architecture du code (`index.html`)
 
@@ -142,3 +142,30 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - **Tableau de bord pro** : bouton « 📊 Stats » sur son profil → `A.stats(7|30)` / `statsData(days)`.
 - **Admin** : `ADMIN` = uid de Malick ; `A.admin` (depuis Stats › « Koolab (admin) » ou `#admin`) : inscriptions, publications, membres actifs, signalements (`reports.done`, `A.rdone`).
 - SQL lancé le 2026-12-17 : audio dans le bucket `media`, `reports.done` + règles admin, index `items(to_user, kind)`, règle « contenus lisibles » avec `views`.
+
+## Refonte visuelle (2026-12-21, branche `refonte-unslop`)
+
+- Direction : atelier de sérigraphie et mur d'affiches. Les affiches portent la couleur, l'interface reste neutre.
+- Signature « la place libre » : `seat()` / `crew()` montrent l'équipe comme un générique ; un rôle ouvert = rond vide en pointillés.
+- Couleurs en variables CSS (`--bg --sf --sf2 --ink --mut --ln --su --on`), clair et sombre via `light-dark()`. Jaune `--su` réservé à l'action principale et à la donnée importante.
+- Titres Unbounded 500, texte Inter Tight 400 à 600 ; seul le logo reste en 800. Espacements par pas de 4 px. Pas d'effet verre, de halo ni d'emoji dans l'interface.
+- Icônes : un seul jeu au trait, `U` / `ic()`.
+- Rayons : affiches 4, boutons 8 à 10, cartes 12, fenêtres 16. Une seule courbe d'animation : `--e`.
+- Mobile : cinq onglets en bas. Dès 900 px : barre latérale de 240 px (Notifications et Publier en bas).
+- Accueil public : `landing()` et `wall()` (mur d'affiches, aussi utilisé sur la page de connexion).
+
+## Réglages « vraie appli » sur téléphone (2026-12-21)
+
+- Tout nouveau `:hover` va dans `@media (hover:hover) and (pointer:fine)` ; le retour au toucher passe par `:active`.
+- `backSync(clé, ouvert, fermer)` : le bouton retour d'Android ferme la fenêtre du dessus (`CloseWatcher`, Chrome Android). À appeler pour toute nouvelle fenêtre plein écran.
+- Encoche : `.top` et `.vbar` ajoutent `env(safe-area-inset-top)`. Barre d'état iPhone en `default` (lisible en clair) ; `barTint()` change la couleur de la barre sur l'accueil public.
+- La barre d'onglets se cache pendant la saisie sur écran tactile. Champs en 16 px minimum (sinon l'iPhone zoome).
+- À vérifier sur de vrais téléphones : l'émulation d'ordinateur ne montre pas ces réglages fidèlement.
+
+## Animations et accueil public (2026-12-21)
+
+- `.sheet` et `.viewer` s'ouvrent et se ferment par transitions CSS (320 ms à l'entrée, 200 ms à la sortie) avec `visibility`, pas `display` : pour savoir si une fenêtre est ouverte, tester la classe `on`.
+- Swipe : carte lancée à plus de 110 px, ou plus tôt si le geste est rapide (0,4 px/ms).
+- Écran d'ouverture : une fois par jour (`kb-splash`). Il reste dans la page jusqu'à la fin du script, car `WM` (le logo) en est copié.
+- « Réduire les animations » garde les fondus et coupe les mouvements.
+- Accueil : `demoVue(f)` rend de vrais composants avec les données de démo, jamais celles de l'appareil. `affiche()` donne une composition par métier (mur d'affiches seulement) ; les couvertures de l'appli restent sur `art()`.
