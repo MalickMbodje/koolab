@@ -169,3 +169,4 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Écran d'ouverture : une fois par jour (`kb-splash`). Il reste dans la page jusqu'à la fin du script, car `WM` (le logo) en est copié.
 - « Réduire les animations » garde les fondus et coupe les mouvements.
 - Accueil : `demoVue(f)` rend de vrais composants avec les données de démo, jamais celles de l'appareil. `affiche()` donne une composition par métier (mur d'affiches seulement) ; les couvertures de l'appli restent sur `art()`.
+- Étincelle (like) : `sparkFx()` (bouton) et `stamp()` (tampon du double-tape), en Web Animations, à lancer après le rendu. Rien au retrait ; simple fondu si les animations sont réduites.
