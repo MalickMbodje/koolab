@@ -189,3 +189,11 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 
 - Badge « Certifié Koolab » (rond rose, coche bleue au pinceau qui dépasse, réservé au compte de Malick) : `cert(p)`, donné par la liste `CERT` dans `index.html`. Jamais lu dans le profil, que chacun peut modifier.
 - « Modifier le profil » (`A.editp`) : plein écran sur téléphone, lignes libellé + valeur (`.meR` dans `.meG`), aperçu immédiat de la photo et de la bannière. Sur téléphone, l'en-tête de mon profil affiche @pseudo + badge (`#appName`) et la page affiche le nom ; `.o-m` / `.o-d` = visible sur téléphone / ordinateur seulement.
+
+## Appareil photo des stories (2026-12-21)
+
+- `A.storyNew` ouvre `#cam` (état `CAM`) : photo ou vidéo de 15 s max, galerie, changement de caméra. Puis `storyEdit(fichier)` : son et partage.
+- Filtres : `CFILT` (noms) et `CFS` (shader WebGL, `F` = numéro du filtre). Ne pas utiliser `ctx.filter` : absent de Safari. Les vidéos venant de la galerie n'ont pas de filtre.
+- Vidéo : `MediaRecorder` sur `canvas.captureStream`, MP4 si possible, sinon WebM. Type envoyé sans `;codecs=` (liste de types du bucket).
+- Caméra et micro coupés dès qu'on quitte `#cam` ou que l'appli passe en arrière-plan. Accès refusé ou absent : boutons `capture` du téléphone.
+- Une story abandonnée avant « Partager » efface ses fichiers (`sFiles`).
