@@ -193,7 +193,8 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 ## Appareil photo des stories (2026-12-21)
 
 - `A.storyNew` ouvre `#cam` (état `CAM`) : photo ou vidéo de 15 s max, galerie, changement de caméra. Puis `storyEdit(fichier)` : son et partage.
-- Filtres : `CFILT` (noms) et `CFS` (shader WebGL, `F` = numéro du filtre). Ne pas utiliser `ctx.filter` : absent de Safari. Les vidéos venant de la galerie n'ont pas de filtre.
+- Filtres : `CFILT` (noms) et `CFS` (shader WebGL, `F` = numéro du filtre). Depuis le 2026-12-22 : retouches photo (Éclat, Doré, Argentique, Grain, Flash, Cinéma, Rêve, Noir), textures (Granit, Papier, Froissé, Affiche) et affiches Koolab (Sérigraphie, Trame). Les textures ne dépendent pas de `t`, sinon elles scintillent en vidéo. Vérifier tout nouveau filtre sur des peaux claires et foncées. Ne pas utiliser `ctx.filter` : absent de Safari. Les vidéos venant de la galerie n'ont pas de filtre.
 - Vidéo : `MediaRecorder` sur `canvas.captureStream`, MP4 si possible, sinon WebM. Type envoyé sans `;codecs=` (liste de types du bucket).
 - Caméra et micro coupés dès qu'on quitte `#cam` ou que l'appli passe en arrière-plan. Accès refusé ou absent : boutons `capture` du téléphone.
 - Une story abandonnée avant « Partager » efface ses fichiers (`sFiles`).
+- Texte d'une story : `story.txt = {t,x,y,z,c,k}` (position en proportion de l'image, taille en % de sa largeur, `TXC` couleurs, `TXK` styles). Il n'est pas gravé dans l'image : `ctxt()` le vérifie, `txHtml()` l'affiche, `txFit()` cale le calque sur l'image.

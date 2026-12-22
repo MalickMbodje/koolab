@@ -965,7 +965,7 @@ function clean(r,who){const k=r.kind,x=r.data;if(!x||typeof x!='object'||Array.i
  if(typeof x.createdAt!='string'||isNaN(new Date(x.createdAt)))x.createdAt=String(r.created_at||now());
  if('images'in x)x.images=STRS(x.images);if(k=='projects')x.roles=(Array.isArray(x.roles)?x.roles:[]).filter(o=>o&&typeof o=='object').map(o=>({...o,title:String(o.title||''),spots:Math.min(99,Math.max(0,Math.trunc(+o.spots)||0)),skills:STRS(o.skills)}));
  if(k=='ratings'||k=='pfRatings')x.score=Math.min(5,Math.max(1,Math.round(+x.score)||1));
- if(k=='stories'){if(typeof x.media!='string'||typeof x.expiresAt!='string')return null;if(x.music)x.music={...x.music,url:String(x.music.url||''),name:String(x.music.name||''),start:+x.music.start||0}}
+ if(k=='stories'){if(typeof x.media!='string'||typeof x.expiresAt!='string')return null;x.txt=ctxt(x.txt);if(!x.txt)delete x.txt;if(x.music)x.music={...x.music,url:String(x.music.url||''),name:String(x.music.name||''),start:+x.music.start||0}}
  if(!(k=='applications'&&x.origin=='invitation')&&ownOf(k,x)!=who)return null;return x}
 function cleanP(d){d={...d};for(const f of['name','discipline','city','bio'])if(typeof d[f]!='string')d[f]=d[f]==null?'':String(d[f]);if(!d.name.trim())d.name='Membre';d.skills=STRS(d.skills);d.follows=(Array.isArray(d.follows)?d.follows:[]).map(Number).filter(Number.isFinite);if(typeof d.createdAt!='string')d.createdAt='';return d}
 // Empreinte de ce qui est déjà en ligne, gardée avec les données (S._sn) : au prochain démarrage on retrouve
@@ -1192,6 +1192,12 @@ const STORY_CSS=`.srail{display:flex;gap:12px;overflow-x:auto;padding:16px 0 0;s
 #sv .sf{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;z-index:3}
 #sv .mus,#sv .seen{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;background:#121211b3;font-size:14px;max-width:70%;overflow:hidden;white-space:nowrap}
 .snew .pv{border-radius:4px;overflow:hidden;background:#121211;aspect-ratio:9/16;max-height:46vh;margin:16px auto}.snew .pv img,.snew .pv video{width:100%;height:100%;object-fit:contain}
+#sv .stl,.snew .stl{position:absolute;inset:0;container-type:size;pointer-events:none;overflow:hidden;z-index:1}
+.stx{position:absolute;width:max-content;max-width:88cqw;transform:translate(-50%,-50%);font-size:calc(var(--z)*1cqw);line-height:1.2;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--c);font-weight:600;text-shadow:0 0 .35em #1212118c}
+.stx.k1{font-family:Unbounded,sans-serif;font-weight:500;line-height:1.15}.stx.k2{background:var(--c);color:var(--o);padding:.28em .5em;border-radius:.2em;text-shadow:none}
+.snew .pv{position:relative}.snew .stx{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.snew .stx:focus-visible{outline:2px solid #f0eee9;outline-offset:4px}
+.snew .txo .row{gap:8px;flex-wrap:wrap;margin-top:12px}.snew .txo .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.snew .swa{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}.snew .swa::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--ln)}.snew .swa[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--ink)}
 .snew .snd{background:var(--sf);border-radius:12px;padding:16px;margin:16px 0}.snew input[type=range]{padding:0;accent-color:var(--ink)}
 #cam{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;background:#121211;color:#f0eee9;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding-top:env(safe-area-inset-top)}#cam:focus{outline:none}
 #cam [hidden]{display:none!important}#cam :focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
@@ -1229,21 +1235,48 @@ async function upAudio(f){if(!f||!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav)
  return upMedia(`${KB.user.id}/a${rid()}.${ext}`,f,type)}
 // ---- création ----
 // Filtres Koolab : calculés par la carte graphique (WebGL), donc identiques à l'écran, sur la photo et dans la vidéo.
-const CFILT=['Original','Sérigraphie','Décalé','Trame','Duo','Photocopie','Pellicule'];
+const CFILT=['Original','Éclat','Doré','Argentique','Grain','Flash','Cinéma','Rêve','Noir','Granit','Papier','Froissé','Affiche','Sérigraphie','Trame'];
 const CFS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 S,R;uniform float M,t;uniform int F;
-const vec3 Y=vec3(1.,.824,.247),O=vec3(1.,.353,.212),B=vec3(.169,.235,1.),K=vec3(.09,.086,.075),P=vec3(.965,.957,.937),Q=vec3(1.,.478,.714);
+const vec3 Y=vec3(1.,.824,.247),O=vec3(1.,.353,.212),K=vec3(.09,.086,.075),P=vec3(.965,.957,.937);
 vec3 px(vec2 p){p=(p-.5)*S+.5;if(M>.5)p.x=1.-p.x;return texture2D(T,p).rgb;}
 float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
 float bl(vec2 p){vec2 e=vec2(R.y/R.x,1.)*.0022;return (L(px(p))*2.+L(px(p+e))+L(px(p-e))+L(px(p+vec2(e.x,-e.y)))+L(px(p+vec2(-e.x,e.y))))/6.;}
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float up(float a,float l){return smoothstep(a-.018,a+.018,l);}
-void main(){vec3 c=px(v);vec2 q=v*vec2(R.x/R.y,1.);float g=h(floor(q*640.)/640.+fract(t*.137));
-if(F==1){float l=pow(bl(v),.85)+(g-.5)*.018;c=mix(K,O,up(.22,l));c=mix(c,Y,up(.45,l));c=mix(c,P,up(.70,l));}
-else if(F==2){vec2 d=vec2(.020*R.y/R.x,.008);float n=(g-.5)*.018;c=P*mix(vec3(.30,.40,1.),vec3(1.),up(.60,pow(bl(v-d),.85)+n));c*=mix(O,vec3(1.),up(.40,pow(bl(v+d),.85)+n));}
-else if(F==3){float a=.5;vec2 p=mat2(cos(a),-sin(a),sin(a),cos(a))*q*74.;vec2 k=floor(p)+.5;vec2 b=mat2(cos(a),sin(a),-sin(a),cos(a))*k/74.;float l=bl(b/vec2(R.x/R.y,1.));float z=sqrt(clamp(1.02-smoothstep(.0,.82,pow(l,.8))*1.05,0.,1.))*.70;c=mix(K,Y,smoothstep(z-.09,z+.09,length(p-k)));}
-else if(F==4){float l=smoothstep(.04,.94,L(c));c=l<.55?mix(B*.62,Q,l/.55):mix(Q,vec3(1.,.95,.86),(l-.55)/.45);c+=(g-.5)*.05;}
-else if(F==5){float l=bl(v)+(g-.5)*.16+(h(vec2(floor(q.x*210.),3.))-.5)*.07;c=mix(K,P,smoothstep(.30,.50,l));}
-else if(F==6){c=pow(c,vec3(.92,.98,1.08));c=mix(vec3(L(c)),c,.86)*vec3(1.03,.97,.86)+vec3(.055,.035,.05);c+=(g-.5)*.11;float w=length((v-.5)*vec2(.9,1.));c*=1.-smoothstep(.35,.85,w)*.5;c+=O*pow(clamp(v.x*1.15-.35+.12*sin(v.y*5.),0.,1.),5.)*.55;}
+vec3 fl(float r){vec3 s=vec3(0.);for(int i=0;i<20;i++){float k=float(i),a=k*2.39996,d=sqrt((k+.5)/20.)*r;s+=px(v+vec2(cos(a)*R.y/R.x,sin(a))*d);}return s/20.;}
+vec3 cu(vec3 c,float s){c=clamp(c,0.,1.);return mix(c,c*c*(3.-2.*c),s);}
+vec3 vi(vec3 c,float s){float a=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));return mix(vec3(L(c)),c,1.+s*(1.-a));}
+vec3 sc(vec3 a,vec3 b){return 1.-(1.-clamp(a,0.,1.))*(1.-clamp(b,0.,1.));}
+float hh(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+1.),f.x),f.y);}
+float fb(vec2 p){return no(p)*.5+no(p*2.03+7.)*.27+no(p*4.1+19.)*.15+no(p*8.3+31.)*.08;}
+float pa(vec2 q){return fb(q*150.)*.65+no(q*vec2(60.,420.))*.18+no(q*vec2(420.,60.)+9.)*.17;}
+float re(vec2 q){return pa(q+vec2(-.0012,.0012))-pa(q-vec2(-.0012,.0012));}
+vec3 fa(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;vec2 k=vec2(0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),s=vec2(hh(i+o),hh(i+o+57.));float d=length(o+s-f);if(d<a){b=a;a=d;k=i+o;}else if(d<b)b=d;}return vec3(hh(k+13.)-.5,b-a,hh(k+91.)-.5);}
+float cr(vec2 p){return fa(p*3.6).y*.30+fa(p*8.3+11.).y*.11+fa(p*17.+4.).y*.035;}
+void main(){vec3 c=px(v);vec2 q=v*vec2(R.x/R.y,1.);float g=h(floor(q*640.)/640.+fract(t*.137))-.5,w=length((v-.5)*vec2(.85,1.));
+if(F==1){vec3 b=fl(.03);c*=1.+.5*pow(1.-L(b),2.5);c+=(c-b)*.2;c=vi(cu(c,.24),.2)*vec3(1.02,1.005,.985);}
+else if(F==2){vec3 b=fl(.045);c*=1.+.32*pow(1.-L(b),2.5);c=cu(c,.18);float l=L(c);c*=mix(vec3(1.05,.97,.93),vec3(1.12,1.01,.80),smoothstep(.15,.8,l));c=sc(c,max(b-.5,0.)*vec3(.75,.42,.12));c=sc(c,vec3(1.,.55,.18)*.34*smoothstep(1.,0.,length((v-vec2(1.02,1.02))*vec2(.9,1.))));c=vi(c,.14);}
+else if(F==3){vec3 b=fl(.02);c=vi(cu(c,.3),-.12);float l=L(c);c=c*mix(vec3(.96,1.01,1.),vec3(1.035,1.,.92),smoothstep(.1,.75,l))*.9+vec3(.052,.062,.058);c=sc(c,max(b-.68,0.)*vec3(.9,.22,.08));c+=g*.13*(1.-abs(l-.45));c*=1.-smoothstep(.4,.95,w)*.22;}
+else if(F==4){c=cu(c,.42);float l=L(c),n=(hh(floor(q*760.)+floor(t*7.))-.5)*.6+(hh(floor(q*430.)+floor(t*5.)+31.)-.5)*.4;c+=n*.30*(1.-.7*abs(l*2.-1.));}
+else if(F==5){vec3 b=fl(.006);c+=(c-b)*.75;c*=mix(1.34,.58,smoothstep(.12,.72,w));c=vi(cu(c,.5),.22)*vec3(.97,1.,1.07)+vec3(.012,.012,.03);c+=g*.06;}
+else if(F==6){vec3 b=fl(.03);c=cu(c*1.04,.42);float l=L(c);c+=mix(vec3(-.055,.012,.05),vec3(.06,.012,-.05),smoothstep(.18,.62,l));c=sc(c,max(b-.6,0.)*vec3(1.,.28,.10));c=vi(c,.06);c*=1.-smoothstep(.35,.9,w)*.38;c+=g*.045;}
+else if(F==7){vec3 b=fl(.05);c*=1.+.35*pow(1.-L(b),2.);c=sc(c,b*b*vec3(.52,.44,.48));float l=L(c);c=mix(c,c*vec3(1.03,.96,1.02)+vec3(.07,.035,.075)*(1.-l),.9);c=vi(c,.12);c+=g*.03;}
+else if(F==8){vec3 b=fl(.03);const vec3 n=vec3(.44,.42,.14);float l=dot(c,n);l*=1.+.3*pow(1.-L(b),3.);l+=(l-dot(b,n))*.38;c=cu(vec3(l),.72);c*=1.-smoothstep(.38,.95,w)*.42;c=c*vec3(1.,.985,.955)+g*.10;}
+else if(F==9){vec2 z=q+(fb(q*60.)-.5)*.006;float s1=fa(z*130.).x,s2=fa(z*260.+5.).x,s3=fa(z*70.+3.).x,m=fb(q*8.)-.5;vec3 b=fl(.008);c=vi(cu(mix(c,b,.3),.45),-.55);float l=L(c);
+float s=s1*.34+s2*.26+s3*.16+m*.25;s-=.30*step(.40,s2)*smoothstep(.05,.4,l);s+=.22*step(.43,s1);
+c=c*(1.+s*.85)+s*.10+vec3(.035,.034,.036);c=mix(c,c*vec3(1.07,.97,.93),step(.25,s3));c+=(hh(floor(q*900.))-.5)*.07;}
+else if(F==10){vec3 b=fl(.004);c=vi(cu(mix(c,b,.5),.12),-.1);float w1=fb(q*26.),e=min(min(q.x,R.x/R.y-q.x),min(q.y,1.-q.y)),k=smoothstep(-.004,.004,e-.026-(w1-.5)*.030-(pa(q)-.5)*.012);
+c=mix(vec3(.13,.12,.11),P*vec3(1.,.985,.955),c);c=mix(c,P,smoothstep(.60,.80,pa(q*.8+3.))*.35);vec3 u=P*vec3(1.,.99,.965);c=mix(u,c,k);c*=1.+re(q)*.75;c+=(hh(floor(q*800.))-.5)*.03;}
+else if(F==11){vec2 z=q+(fb(q*4.)-.5)*.035,e=vec2(-.004,.004);float h1=cr(z+e),h2=cr(z-e),s=clamp((h1-h2)*30.,-1.,1.),k=1.-smoothstep(0.,.022,fa(z*3.6).y),n1=fb(q*45.);
+c=vi(cu(px(v+vec2(s,-s)*.006),.2),-.06);c=mix(vec3(.10,.095,.09),vec3(.985,.97,.94),c);c=s>0.?mix(c,vec3(1.,.99,.97),s*.42):c*(1.+s*.50);c=mix(c,vec3(.97,.955,.93),k*smoothstep(.25,.65,n1)*.6);c*=1.+re(q)*.35;}
+else if(F==12){c=vi(cu(c,.35),.12);c=floor(c*9.+.5+g*.8)/9.*.45+c*.55;float x=q.x/(R.x/R.y),n1=fb(q*55.),n2=fb(q*7.),j=(fb(q*22.)-.5)*.007;
+float dx=abs(x-.5+j)*R.x/R.y,dy=min(abs(q.y-.3333+j),abs(q.y-.6667-j)),f1=min(dx,dy);c=mix(vec3(.11,.10,.12),vec3(.98,.95,.88),c);
+float pn=(x>.5?.05:-.03)+(mod(floor(q.y*3.),2.)>.5?.045:-.03);c*=1.+pn;c*=1.-.24*exp(-f1*42.);
+float u=smoothstep(.0055,.0,f1)*smoothstep(.30,.55,n1)+smoothstep(.655,.72,n1*.62+n2*.42+.07*exp(-f1*30.));c=mix(c,vec3(.95,.925,.87),clamp(u,0.,1.)*.88);
+float e=min(min(q.x,R.x/R.y-q.x),min(q.y,1.-q.y));c=mix(vec3(.95,.925,.87),c,smoothstep(.0,.006,e-(n1-.38)*.035));c*=1.+re(q)*.4;}
+else if(F==13){float l=pow(bl(v),.85)+g*.018;c=mix(K,O,up(.22,l));c=mix(c,Y,up(.45,l));c=mix(c,P,up(.70,l));}
+else if(F==14){float a=.5;vec2 p=mat2(cos(a),-sin(a),sin(a),cos(a))*q*74.;vec2 k=floor(p)+.5;vec2 b=mat2(cos(a),sin(a),-sin(a),cos(a))*k/74.;float l=bl(b/vec2(R.x/R.y,1.));float z=sqrt(clamp(1.02-smoothstep(.0,.82,pow(l,.8))*1.05,0.,1.))*.70;c=mix(K,Y,smoothstep(z-.09,z+.09,length(p-k)));}
 gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
 let CAM=null;
 function camGL(cv){const g=cv.getContext('webgl',{alpha:false,antialias:false});if(!g)return null;const sh=(k,s)=>{const o=g.createShader(k);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
@@ -1311,16 +1344,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('#cam [data-cam]'
 document.addEventListener('keydown',e=>{if(CAM&&e.key=='Escape'){e.stopPropagation();camBack()}},true);
 // appli en arrière-plan : la caméra et le micro sont coupés
 document.addEventListener('visibilitychange',()=>{const C=CAM;if(!C)return;if(document.hidden){camCut();C.n++;camStop(C)}else if(!C.still&&!C.clip&&!C.mr)camStart()});
-// ---- création : son et partage ----
+// ---- texte d'une story : enregistré à part de l'image, en proportion de celle-ci ----
+const TXC=[['Blanc','#f6f4ef','#171613'],['Noir','#171613','#f6f4ef'],['Jaune','#ffd23f','#171613'],['Orange','#ff5a36','#171613'],['Rose','#ff7ab6','#171613'],['Bleu','#2b3cff','#f6f4ef']],TXK=['Simple','Titre','Étiquette'];
+function ctxt(o){if(!o||typeof o!='object'||typeof o.t!='string'||!o.t.trim())return null;const n=(v,a,b,d)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+ return{t:o.t.slice(0,150),x:n(o.x,.05,.95,.5),y:n(o.y,.12,.88,.5),z:n(o.z,4,16,8),c:Math.round(n(o.c,0,TXC.length-1,0)),k:Math.round(n(o.k,0,TXK.length-1,0))}}
+const txSt=o=>`left:${o.x*100}%;top:${o.y*100}%;--z:${o.z};--c:${TXC[o.c][1]};--o:${TXC[o.c][2]}`;
+const txHtml=o=>{o=ctxt(o);return`<div class="stl">${o?`<span class="stx k${o.k}" dir="auto" style="${txSt(o)}">${esc(o.t)}</span>`:''}</div>`};
+// place le calque exactement sur l'image, sans les bandes noires autour
+function txFit(box){const l=box&&box.querySelector('.stl'),m=box&&box.querySelector('img,video');if(!l||!m)return;const f=()=>{const w=m.videoWidth||m.naturalWidth,h=m.videoHeight||m.naturalHeight,W=box.clientWidth,H=box.clientHeight;if(!w||!h||!W)return;const k=Math.min(W/w,H/h);l.style.inset=`${(H-h*k)/2}px ${(W-w*k)/2}px`};
+ f();m.addEventListener(m.tagName=='VIDEO'?'loadedmetadata':'load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(box)}
+// ---- création : texte, son et partage ----
 function storyEdit(f){open(`<div class="snew"><h2>Ta story</h2><p class="mut" style="margin:0 0 10px">Visible 24 h par tout le réseau.</p><div id="snB"></div></div>`);
- const st={media:null,music:null};let pa=null,gone=0;SNEW=true;onShut=()=>{gone=1;SNEW=false;if(pa){pa.pause();pa=null}if(!st.done)sFiles([st])};
+ const st={media:null,music:null,txt:{t:'',x:.5,y:.5,z:8,c:0,k:0}};let pa=null,gone=0;SNEW=true;onShut=()=>{gone=1;SNEW=false;if(pa){pa.pause();pa=null}if(!st.done)sFiles([st])};
  const send=async()=>{$('#snB').innerHTML='<p class="mut" role="status">Envoi…</p>';const m=await toImg(f);if(gone){if(m)sFiles([{media:m}]);return}
   if(!m){$('#snB').innerHTML='<p>L’envoi n’a pas marché. Ta story est toujours là.</p><button class="btn to" id="snR" type="button" style="width:100%">Réessayer</button>';$('#snR').onclick=send;return}st.media=m;draw()};send();
  function draw(){const m=st.media,isv=isVid(m);
-  $('#snB').innerHTML=`<div class="pv">${isv?`<video src="${esc(pub(vk(m)))}" playsinline muted autoplay loop></video>`:`<img src="${esc(m)}" alt="">`}</div>
+  $('#snB').innerHTML=`<div class="pv">${isv?`<video src="${esc(pub(vk(m)))}" playsinline muted autoplay loop></video>`:`<img src="${esc(m)}" alt="">`}<div class="stl"></div></div>
+  <div class="snd txo"><label for="snW" style="display:block;font-weight:700;margin:0 0 8px">Écrire sur la story</label><textarea id="snW" rows="2" maxlength="150" placeholder="Ton texte">${esc(st.txt.t)}</textarea>
+   <div id="snO" hidden><p class="small mut" style="margin:8px 0 0">Fais glisser le texte sur l’image pour le placer.</p><div class="row" role="group" aria-label="Style du texte">${TXK.map((n,i)=>`<button class="chip" type="button" data-tk="${i}">${n}</button>`).join('')}</div>
+   <div class="row" role="group" aria-label="Couleur du texte" style="gap:0">${TXC.map((c,i)=>`<button class="swa" type="button" data-tc="${i}" aria-label="${c[0]}" style="--c:${c[1]}"></button>`).join('')}</div><label for="snZ" class="small mut" style="display:block;margin-top:8px">Taille</label><input id="snZ" type="range" min="4" max="16" step=".5" value="${st.txt.z}"></div></div>
   <div class="snd">${st.music?`<b>${esc(st.music.name)}</b><label for="snS" class="small mut" style="display:block;margin-top:8px">Début du son : <span id="snT">${Math.round(st.music.start)} s</span></label><input id="snS" type="range" min="0" max="${Math.max(0,Math.floor(st.music.dur-5))}" step="1" value="${st.music.start}"><label for="snN" class="small mut">Nom du son</label><input id="snN" maxlength="60" value="${esc(st.music.name)}"><div class="row" style="gap:8px;margin-top:8px"><button class="chip" id="snP" type="button">Écouter</button><button class="chip" id="snX" type="button">Retirer le son</button></div>`
    :`<label style="cursor:pointer;display:block;font-weight:700">Ajouter un son<input id="snA" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden></label><p class="small mut" style="margin:4px 0 0">MP3, M4A, AAC ou WAV, 5 Mo max. Utilise un son dont tu as les droits.</p>`}</div>
   <button class="btn to" id="snGo" type="button" style="width:100%">Partager</button>`;
+  const box=$('#snB .pv'),lay=box.querySelector('.stl'),X=st.txt;
+  const put=()=>{const on=!!X.t.trim();$('#snO').hidden=!on;let e=lay.firstChild;if(!on){if(e)e.remove();return}if(!e){e=document.createElement('span');e.dir='auto';e.tabIndex=0;e.setAttribute('role','group');lay.append(e)}
+   e.className='stx k'+X.k;e.style.cssText=txSt(X);if(e.textContent!=X.t)e.textContent=X.t;e.setAttribute('aria-label',X.t+'. Flèches du clavier pour déplacer');
+   $('#snO').querySelectorAll('[data-tk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tk==X.k));$('#snO').querySelectorAll('[data-tc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tc==X.c))};
+  const mv=(x,y)=>{X.x=Math.min(.95,Math.max(.05,x));X.y=Math.min(.88,Math.max(.12,y));put()};
+  $('#snW').oninput=e=>{X.t=e.target.value;put()};$('#snZ').oninput=e=>{X.z=+e.target.value;put()};
+  $('#snO').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tk)X.k=+b.dataset.tk;if(b.dataset.tc)X.c=+b.dataset.tc;put()};
+  box.ondragstart=e=>e.preventDefault();let dr=null;lay.onpointerdown=e=>{if(!e.isPrimary||!e.target.closest('.stx'))return;const b=lay.getBoundingClientRect();dr={dx:e.clientX-b.left-X.x*b.width,dy:e.clientY-b.top-X.y*b.height};e.target.setPointerCapture(e.pointerId)};
+  lay.onpointermove=e=>{if(!dr)return;const b=lay.getBoundingClientRect();mv((e.clientX-b.left-dr.dx)/b.width,(e.clientY-b.top-dr.dy)/b.height)};lay.onpointerup=lay.onpointercancel=()=>{dr=null};
+  lay.onkeydown=e=>{const d={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(d){e.preventDefault();mv(X.x+d[0],X.y+d[1])}};
+  txFit(box);put();
   const a=$('#snA');if(a)a.onchange=async e=>{const f=e.target.files[0];if(!f)return;a.closest('.snd').querySelector('p').textContent='Envoi du son…';
    try{const url=await upAudio(f);const au=new Audio(url);au.preload='metadata';const dur=await new Promise(r=>{au.onloadedmetadata=()=>r(au.duration||30);au.onerror=()=>r(30);setTimeout(()=>r(30),6000)});
     st.music={url,name:f.name.replace(/\.[^.]+$/,'').slice(0,60),start:0,dur};draw()}
@@ -1330,7 +1386,7 @@ function storyEdit(f){open(`<div class="snew"><h2>Ta story</h2><p class="mut" st
   const p=$('#snP');if(p)p.onclick=()=>{if(pa){pa.pause();pa=null;p.textContent='Écouter';return}const me=pa=new Audio(st.music.url);pa.currentTime=st.music.start;pa.play().catch(()=>{});p.textContent='Arrêter';setTimeout(()=>{if(pa&&pa==me){pa.pause();pa=null;p.textContent='Écouter'}},15000)};
   const x=$('#snX');if(x)x.onclick=()=>{if(pa)pa.pause();st.music=null;draw()};
   $('#snGo').onclick=()=>{if(pa)pa.pause();const c=now(),s2={id:nid(S.stories||[]),authorId:ME,media:st.media,createdAt:c,expiresAt:new Date(Date.now()+864e5).toISOString()};
-   if(st.music)s2.music={url:st.music.url,name:st.music.name,start:st.music.start};S.stories=[...(S.stories||[]),s2];st.done=1;save();KB.sync();close();toast('Story partagée');render()}}};
+   const tx=ctxt({...st.txt,t:st.txt.t.trim()});if(tx)s2.txt=tx;if(st.music)s2.music={url:st.music.url,name:st.music.name,start:st.music.start};S.stories=[...(S.stories||[]),s2];st.done=1;save();KB.sync();close();toast('Story partagée');render()}}};
 // ---- lecteur ----
 let SV=null;
 A.story=v=>{const G2=sGroups(),i=G2.findIndex(g=>g.a==+v);if(i<0)return;const seen=sSeen();const gi=G2[i],si=Math.max(0,gi.l.findIndex(s=>!seen.includes(s.id)));svOpen(G2,i,si)};
@@ -1342,12 +1398,12 @@ function svNext(){const g=SV.groups[SV.gi];if(SV.si<g.l.length-1){SV.si++;return
 function svPrev(){if(SV.si>0){SV.si--;return svShow()}if(SV.gi>0){SV.gi--;SV.si=SV.groups[SV.gi].l.length-1;return svShow()}SV.el=0;SV.t0=performance.now()}
 function svShow(){const s=svCur();if(!s)return svClose();if(s.expiresAt<=now()&&s.authorId!=ME)return svNext();cancelAnimationFrame(SV.raf);if(SV.audio){SV.audio.pause();SV.audio=null}
  const g=SV.groups[SV.gi],p=P(s.authorId),mine=s.authorId==ME,isv=isVid(s.media),h=Math.max(0,Math.round((Date.now()-Date.parse(s.createdAt))/36e5));
- const el=$('#sv');el.innerHTML=`<div class="sm">${isv?`<video src="${esc(pub(vk(s.media)))}" playsinline ${s.music?'muted':''} autoplay></video>`:`<img src="${esc(s.media)}" alt="">`}</div>
+ const el=$('#sv');el.innerHTML=`<div class="sm">${isv?`<video src="${esc(pub(vk(s.media)))}" playsinline ${s.music?'muted':''} autoplay></video>`:`<img src="${esc(s.media)}" alt="">`}${s.txt?txHtml(s.txt):''}</div>
  <div class="bars">${g.l.map((x,i)=>`<i><b style="transform:scaleX(${i<SV.si?1:0})"></b></i>`).join('')}</div>
  <div class="sh"><button class="who" data-sv="prof">${av(p,32)}<span>${esc(p.name)} <small>${h<1?'à l’instant':h+' h'}</small></span></button><span class="sp"></span>${s.music?`<button class="ib" data-sv="mute" aria-label="Couper le son">${SV.muted?SOFF:SON}</button>`:''}${mine?`<button class="ib" data-sv="del" aria-label="Supprimer la story">${U.trash}</button>`:''}<button class="ib" data-sv="x" aria-label="Fermer">${U.x}</button></div>
  <div class="tz l" data-sv="prev"></div><div class="tz r" data-sv="next"></div>
  <div class="sf">${s.music?`<span class="mus">${U.note}${esc(s.music.name)}</span>`:''}<span class="sp" style="flex:1"></span>${mine?`<button class="seen" data-sv="seen">Vu par …</button>`:''}</div>`;
- sMark(s.id);if(!mine)view('s',s.id,s.authorId);
+ txFit(el.querySelector('.sm'));sMark(s.id);if(!mine)view('s',s.id,s.authorId);
  if(s.music){const a=new Audio(s.music.url);a.currentTime=s.music.start||0;a.muted=SV.muted;a.play().catch(()=>{});SV.audio=a}
  if(mine)KB.views(s.createdAt.slice(0,10)).then(L=>{const n=new Set(L.filter(r=>r.data.t=='s'&&r.data.target==s.id).map(r=>r.owner)).size;const b=el.querySelector('[data-sv=seen]');if(b)b.textContent=`Vu par ${n}`}).catch(()=>{});
  // le temps ne compte qu'une fois l'image ou la vidéo arrivée (8 s d'attente au plus)
