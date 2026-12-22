@@ -188,3 +188,4 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Liens venant des profils : toujours par `url()` (http et https seulement).
 
 - Badge « Certifié Koolab » (rond rose, coche bleue au pinceau qui dépasse, réservé au compte de Malick) : `cert(p)`, donné par la liste `CERT` dans `index.html`. Jamais lu dans le profil, que chacun peut modifier.
+- « Modifier le profil » (`A.editp`) : plein écran sur téléphone, lignes libellé + valeur (`.meR` dans `.meG`), aperçu immédiat de la photo et de la bannière. Sur téléphone, l'en-tête de mon profil affiche @pseudo + badge (`#appName`) et la page affiche le nom ; `.o-m` / `.o-d` = visible sur téléphone / ordinateur seulement.
