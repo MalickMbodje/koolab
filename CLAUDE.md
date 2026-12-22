@@ -187,4 +187,4 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Ne jamais remplacer `S` par `fresh()` quand on est connecté : la synchro supprimerait les contenus en ligne. « Réinitialiser » ne touche qu'aux réglages.
 - Liens venant des profils : toujours par `url()` (http et https seulement).
 
-- Badge « Certifié Koolab » (éclat jaune à huit pointes avec coche, réservé au compte de Malick) : `cert(p)`, donné par la liste `CERT` dans `index.html`. Jamais lu dans le profil, que chacun peut modifier.
+- Badge « Certifié Koolab » (rond rose, coche bleue au pinceau qui dépasse, réservé au compte de Malick) : `cert(p)`, donné par la liste `CERT` dans `index.html`. Jamais lu dans le profil, que chacun peut modifier.

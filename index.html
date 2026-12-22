@@ -352,8 +352,8 @@ const AVC=['#b8432c','#3446c8','#6b4bb8','#57534b','#a8436f','#26694b','#8a6500'
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>[...w][0]||'').join('').toUpperCase();
 const av=(p,s=40)=>`<span class="av" style="width:${s}px;height:${s}px;background:${AVC[p.id%AVC.length]};font-size:${s*.36}px">${p.avatar?`<img src="${esc(p.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(ini(p.name))}</span>`;
 const ring=(p,s)=>`<span class="ring">${av(p,s)}</span>`;
-// Badge « Certifié Koolab » : un éclat jaune à huit pointes, avec une coche. Donné par compte (CERT, plus bas), jamais lu dans le profil, que chacun peut modifier.
-const CSVG='<svg viewBox="-1 -1 26 26" aria-hidden="true"><path fill="#ffd23f" stroke="#ffd23f" stroke-linejoin="round" d="M12.00 0.00Q15.21 4.24 20.49 3.51Q19.76 8.79 24.00 12.00Q19.76 15.21 20.49 20.49Q15.21 19.76 12.00 24.00Q8.79 19.76 3.51 20.49Q4.24 15.21 0.00 12.00Q4.24 8.79 3.51 3.51Q8.79 4.24 12.00 0.00z"/><path d="m7.800 12.300 2.900 3 5.500-6.300" fill="none" stroke="#171613" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Badge « Certifié Koolab » : un rond rose et une coche bleue au pinceau qui en dépasse. Donné par compte (CERT, plus bas), jamais lu dans le profil, que chacun peut modifier.
+const CSVG='<svg viewBox="-1 -1 27 26" aria-hidden="true"><circle cx="11" cy="13" r="10.200" fill="#ff7ab6"/><path d="M5.800 12.600c1.700 1.300 3 2.900 4.200 4.900C12.800 11.500 17 6 23.300 1.800" fill="none" stroke="#2b3cff" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const isCert=p=>ME!=-1&&!!p&&(KB.map[p.id]?CERT.includes(KB.map[p.id]):p.id==1&&!!KB_CACHE&&!KB.ready);
 const cert=p=>isCert(p)?`<span class="cert" role="img" aria-label="Certifié Koolab" title="Certifié Koolab">${CSVG}</span>`:'';
 const demo=p=>(p.isDemo?'<span class="demo">démo</span>':'')+cert(p);
@@ -760,7 +760,7 @@ const A={
  acc:v=>decide(+v,1),ref:v=>decide(+v,0),chat:v=>{leave('c'+v);close();showChat(+v);const i=$('#viewer .chatf input');i&&i.focus()},
  status:(v,e)=>{const j=J(v),s=e.dataset.k;j.status=s;save();if(s=='termine')toast('Projet terminé et publié ensemble — +'+G().badge.finishedPoints+' pts pour l’équipe');showProj(+v);render()},
  invite:(v,e)=>inviteSheet(+v,+e.dataset.k),ptab:(v,e)=>{const k=e.dataset.k;PTAB[+v]=k;const c=document.getElementById('ptc'+v);if(c)c.innerHTML=ptab(+v,k);e.closest('.ptabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k))},
- cert:v=>open(`<h2>Certifié Koolab</h2><div class="certb">${CSVG}</div><p>Cet éclat veut dire que Koolab a vérifié ce compte : c’est bien @${esc(hdl(P(v)))}.</p><p class="mut">Ce badge ne s’achète pas et n’a rien à voir avec le nombre d’abonnés.</p>`),
+ cert:v=>open(`<h2>Certifié Koolab</h2><div class="certb">${CSVG}</div><p>Ce badge veut dire que Koolab a vérifié ce compte : c’est bien @${esc(hdl(P(v)))}.</p><p class="mut">Il ne s’achète pas et n’a rien à voir avec le nombre d’abonnés.</p>`),
  badgeinfo:v=>open(`<h2>Niveau</h2>${badgeCard(+v)}`),
  about:v=>{const p=P(+v),t=ptools(+v);open(`<h2>@${esc(hdl(p))}</h2>${p.discipline?`<p class="mut" style="margin-top:2px">${esc(p.discipline)}</p>`:''}
   ${p.skills.length?`<h3 class="sec">Compétences</h3><div class="row soft">${p.skills.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}
