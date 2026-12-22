@@ -171,3 +171,20 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Accueil : `demoVue(f)` rend de vrais composants avec les données de démo, jamais celles de l'appareil. `affiche()` donne une composition par métier (mur d'affiches seulement) ; les couvertures de l'appli restent sur `art()`.
 - Étincelle (like) : `sparkFx()` (bouton) et `stamp()` (tampon du double-tape), en Web Animations, à lancer après le rendu. Rien au retrait ; simple fondu si les animations sont réduites.
 - Symbole de l'étincelle : `SPARK` (SVG), rendu par `sym()`. Ne jamais écrire le caractère ✳ dans l'interface : il devient un emoji à carré vert sur téléphone.
+
+## Navigation, synchro et corrections (2026-12-21)
+
+- Fenêtres : `open(html)` / `close()` (feuille), `board()` / `vhide()` (plein écran). Fermeture par la personne = `quit()` : confirmation si un formulaire est commencé.
+  Avant d'ouvrir un projet, un profil ou une conversation depuis une action : `leave(clé)`, qui remplit `TR` ; `A.vback` remonte d'un pas, la croix ferme tout.
+- Bouton retour : `CloseWatcher` sur Android Chrome ; ailleurs (iPhone, ordinateur), entrée d'historique `{ov:1}` posée par `backSync` et lue dans `popstate`.
+- `inertSync()` bloque ce qui est derrière une fenêtre ; le focus entre dans la fenêtre puis revient au bouton d'origine.
+- `CURT` = onglet affiché, `YS` = position de défilement par onglet, `PARENT` = onglet allumé pour les pages sans onglet. Toucher l'onglet actif remonte en haut.
+- Listes filtrées pendant la frappe : `live(champ, clé)` ne remplace que `#res`, jamais le champ.
+- Messages non lus : `kb-read-<num>` (par appareil), pastille sur l'onglet Messages (non lus + demandes en attente). Conversation ouverte : `KB.chat()` toutes les 5 s.
+- `mask(fn)` cache les profils bloqués pendant un rendu. Ne jamais appeler `save()` pendant un rendu : les données y sont filtrées.
+- Lecture : `KB.all()` page par page (Supabase plafonne à 1000 lignes). `clean()` / `cleanP()` vérifient chaque ligne reçue (types, auteur = propriétaire de la ligne) : tout nouveau `kind` doit y passer, et dans `ownOf`.
+- `S._sn` = empreinte de ce qui est en ligne. Au démarrage, `KB.unsent()` retrouve les changements faits hors ligne et `KB.pull` les renvoie.
+- Ne jamais remplacer `S` par `fresh()` quand on est connecté : la synchro supprimerait les contenus en ligne. « Réinitialiser » ne touche qu'aux réglages.
+- Liens venant des profils : toujours par `url()` (http et https seulement).
+
+- Badge « Certifié Koolab » (éclat jaune à huit pointes avec coche, réservé au compte de Malick) : `cert(p)`, donné par la liste `CERT` dans `index.html`. Jamais lu dans le profil, que chacun peut modifier.
