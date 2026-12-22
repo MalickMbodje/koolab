@@ -170,3 +170,4 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - « Réduire les animations » garde les fondus et coupe les mouvements.
 - Accueil : `demoVue(f)` rend de vrais composants avec les données de démo, jamais celles de l'appareil. `affiche()` donne une composition par métier (mur d'affiches seulement) ; les couvertures de l'appli restent sur `art()`.
 - Étincelle (like) : `sparkFx()` (bouton) et `stamp()` (tampon du double-tape), en Web Animations, à lancer après le rendu. Rien au retrait ; simple fondu si les animations sont réduites.
+- Symbole de l'étincelle : `SPARK` (SVG), rendu par `sym()`. Ne jamais écrire le caractère ✳ dans l'interface : il devient un emoji à carré vert sur téléphone.
