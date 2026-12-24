@@ -1495,39 +1495,51 @@ A.rdone=async v=>{if(!KB.user||KB.user.id!=ADMIN)return;const r=await KB.sb.from
 addEventListener('hashchange',()=>{if(location.hash=='#admin'&&KB.user&&KB.user.id==ADMIN)A.admin()});
 
 // ===== Page d'accueil publique (visiteurs non connectés), animée =====
-const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#121211;color:#f0eee9;overflow-y:auto;overflow-x:hidden;color-scheme:dark}
+const LAND_CSS=`#land{--l-bg:#121211;--l-sf:#1b1a19;--l-ink:#f0eee9;--l-mut:#a39e95;--l-ln:#f0eee91c;--l-ln2:#f0eee940;--l-ln3:#f0eee980;--l-ac:#ffd23f;--l-on:#171613;position:fixed;inset:0;z-index:99;background:var(--l-bg);color:var(--l-ink);overflow-y:auto;overflow-x:hidden;color-scheme:dark}
 #land .lw{max-width:1200px;margin:0 auto;padding:0 20px}
-#land .btn{min-height:52px;padding:0 24px;font-size:16px}#land .btn.alt{color:inherit;box-shadow:inset 0 0 0 1px #f0eee940}@media (hover:hover) and (pointer:fine){#land .btn.alt:hover{background:#f0eee914}}
-#land .ltop{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:64px;margin-top:env(safe-area-inset-top)}#land .ltop .wm{color:#ffd23f}#land .ltop button{min-height:44px;font-weight:500}
+#land .btn{min-height:52px;padding:0 24px;font-size:16px}#land .btn.alt{color:inherit;box-shadow:inset 0 0 0 1px var(--l-ln2)}@media (hover:hover) and (pointer:fine){#land .bar nav button:hover{color:var(--l-ink)}#land .appv .side button:hover{color:var(--ink)}#land .btn.alt:hover{background:#f0eee914}}
+#land .ltop{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:64px;margin-top:env(safe-area-inset-top)}#land .ltop .wm{color:var(--l-ac)}#land .ltop button{min-height:44px;font-weight:500}
 #land .hero{display:flex;flex-direction:column;min-height:100svh;padding:0 0 24px}
 #land h1,#land h2{text-wrap:balance}#land p{text-wrap:pretty}
 #land .hero .wall{flex:1 1 0;min-height:120px;align-content:end}#land .hero .lw{width:100%;flex:none}
 #land h1{font-size:clamp(32px,9vw,40px);line-height:1.12;letter-spacing:-.02em;margin:24px 0 12px}
-#land .sub{color:#bdb8ae;font-size:17px;margin:0 0 24px;max-width:44ch}
+#land .sub{color:var(--l-mut);font-size:17px;margin:0 0 24px;max-width:44ch}
 #land .cta{display:grid;gap:8px}
-#land section.s{padding:72px 0 0}#land h2{font-size:clamp(26px,7vw,40px);line-height:1.15;letter-spacing:-.015em;margin:0 0 32px}#land h3{font:600 18px/1.4 'Inter Tight',sans-serif}#land .s p{margin:4px 0 0;color:#a39e95;max-width:48ch}
+#land section.s{padding:72px 0 0}#land h2{font-size:clamp(26px,7vw,40px);line-height:1.15;letter-spacing:-.015em;margin:0 0 32px}#land h3{font:600 18px/1.4 'Inter Tight',sans-serif}#land .s p{margin:4px 0 0;color:var(--l-mut);max-width:48ch}
 #land .folio{display:grid;gap:24px}#land .folio .wall{grid-template-columns:repeat(3,1fr)}
 #land .collab{display:grid;gap:24px;margin-top:56px}
-#land .gen{display:grid;gap:20px;background:#1b1a19;border-radius:12px;padding:16px}#land .gen .cv{width:100%;aspect-ratio:4/5;border-radius:4px;display:block}
-#land .gen small{color:#a39e95;font-size:14px}#land .gen h4{font:500 22px/1.25 Unbounded,sans-serif;margin:4px 0 12px}
-#land .cr2{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #f0eee91c;font-size:15px}#land .cr2 b{flex:1}#land .cr2>span:last-child{color:#a39e95}#land .cr2 .seat{width:36px;height:36px;border-color:#f0eee980;background:none}
+#land .gen{display:grid;gap:20px;background:var(--l-sf);border-radius:12px;padding:16px}#land .gen .cv{width:100%;aspect-ratio:4/5;border-radius:4px;display:block}
+#land .gen small{color:var(--l-mut);font-size:14px}#land .gen h4{font:500 22px/1.25 Unbounded,sans-serif;margin:4px 0 12px}
+#land .cr2{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--l-ln);font-size:15px}#land .cr2 b{flex:1}#land .cr2>span:last-child{color:var(--l-mut)}#land .cr2 .seat{width:36px;height:36px;border-color:var(--l-ln3);background:none}
 #land .fill .slot{position:relative;width:36px;height:36px;flex:none}#land .fill .slot>*{position:absolute;inset:0}#land .fill .slot .av,#land .fill .nm{opacity:0;transition:opacity .4s .6s var(--e)}#land .fill .st{position:relative;text-align:right}#land .fill .st i{font-style:normal;transition:opacity .2s .5s}#land .fill .nm{position:absolute;right:0;white-space:nowrap}
 #land .in .fill .slot .av,#land .in .fill .nm{opacity:1}#land .in .fill .st i{opacity:0}
-#land .tri{display:grid;margin-top:56px}#land .tri>div{padding:24px 0;border-top:1px solid #f0eee91c}
-#land .lv{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:15px}#land .lv li{display:flex;align-items:center;gap:12px}#land .lv i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #f0eee940}
-#land .srail{padding-top:20px}#land .stats{margin-top:20px}#land .tri small.ex1{display:block;margin-top:12px;color:#a39e95;font-size:14px}
+#land .tri{display:grid;margin-top:56px}#land .tri>div{padding:24px 0;border-top:1px solid var(--l-ln)}
+#land .lv{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:15px}#land .lv li{display:flex;align-items:center;gap:12px}#land .lv i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--l-ln2)}
+#land .srail{padding-top:20px}#land .stats{margin-top:20px}#land .tri small.ex1{display:block;margin-top:12px;color:var(--l-mut);font-size:14px}
 /* aperçu : les vrais composants de l'appli, avec les projets de démo */
-#land .appv{color-scheme:light;background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column-reverse;height:760px;user-select:none;-webkit-user-select:none}#land .appv p{color:inherit;max-width:none}#land .appv h3{font:500 22px/1.25 var(--T)}
+#land .appv{color-scheme:light;background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column-reverse;height:clamp(440px,calc(100svh - 200px),680px);user-select:none;-webkit-user-select:none}#land .appv p{color:inherit;max-width:none}#land .appv h3{font:500 22px/1.25 var(--T)}
 #land .appv .feed{flex:1;overflow:hidden;padding:0 16px}#land .appv .chips{display:flex;gap:8px;padding:16px 0 4px}
-#land .appv .side{flex:none;display:flex;border-top:1px solid var(--ln);background:var(--bg)}#land .appv .side .logo2{display:none}#land .appv .side span{flex:1;display:grid;place-items:center;gap:4px;padding:8px 0;font-size:11px;line-height:16px;color:var(--mut)}#land .appv .side span.on{color:var(--ink)}#land .appv .side svg{width:22px;height:22px}
+#land .appv .side{flex:none;display:flex;border-top:1px solid var(--ln);background:var(--bg)}#land .appv .side .logo2{display:none}#land .appv .side svg{width:22px;height:22px}
+/* onglets de l’aperçu */
+#land .appv .side button{flex:1;display:grid;place-items:center;gap:4px;min-height:56px;padding:8px 0;font-size:11px;line-height:16px;color:var(--mut);transition:background-color .15s var(--e),color .15s var(--e)}#land .appv .side button[aria-selected=true]{color:var(--ink)}#land .appv .side button:focus-visible{outline-color:var(--ink);outline-offset:-2px}
+#land .appv .feed>.sbx:first-child{margin-top:16px}#land .appv .reels{height:100%}#land .appv .rsl{width:100%}#land .appv .rnav{display:none}#land .appv .srow{width:100%}
+#land .appv.sw .feed{animation:lfade .2s var(--e)}@keyframes lfade{from{opacity:0}}
+#land .appv h1{font-size:22px;margin:0;letter-spacing:-.01em}#land .appv .mh{font-size:22px;margin:20px 0 8px}#land .appv .btn{min-height:40px;padding:0 16px;font-size:14px}#land .appv .btn.alt{box-shadow:inset 0 0 0 1px var(--ln)}#land .appv .pban{margin-top:0}
+/* barre permanente (ordinateur) */
+#land .bar{display:none}
+/* questions */
+#land .faq{border-top:1px solid var(--l-ln)}#land .faq details{border-bottom:1px solid var(--l-ln)}#land .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 0;font:600 18px/1.4 'Inter Tight',sans-serif;cursor:pointer;list-style:none}#land .faq summary::-webkit-details-marker{display:none}#land .faq summary svg{flex:none;width:20px;height:20px;color:var(--l-mut);transition:transform .2s var(--e)}#land .faq details[open] summary svg{transform:rotate(45deg)}#land .faq p{margin:0;padding:0 36px 24px 0;max-width:60ch}
 #land .cap{margin-top:12px!important;font-size:14px}
-#land .mf{padding:96px 0 24px}#land .mf p{margin:0;font:500 clamp(24px,6.6vw,52px)/1.25 Unbounded,sans-serif;letter-spacing:-.015em;color:#a39e95}#land .mf p:last-child{color:#ffd23f}
-#land .steps{display:grid;gap:24px;margin:0;padding:0;list-style:none;counter-reset:n}#land .steps li{counter-increment:n;border-top:1px solid #f0eee91c;padding-top:16px}#land .steps li::before{content:counter(n);display:block;font:500 16px/24px Unbounded,sans-serif;color:#a39e95;margin-bottom:12px}
-#land .for{font:500 clamp(18px,5vw,28px)/1.5 Unbounded,sans-serif;margin:0;color:#f0eee9!important;max-width:none!important}
-#land .end{background:#ffd23f;color:#171613;border-radius:12px;padding:40px 24px 24px;margin:96px 0 32px}#land .end svg.gl{width:88px;height:40px;fill:#171613;color:#171613}#land .end h2{margin:20px 0 24px}#land .end .btn{background:#171613;color:#f0eee9}#land .end .btn.alt{background:none;color:#171613;box-shadow:inset 0 0 0 1px #17161366}@media (hover:hover) and (pointer:fine){#land .end .btn.alt:hover{background:#17161314}}
-#land footer{display:flex;flex-wrap:wrap;gap:0 24px;color:#a39e95;font-size:14px;padding:0 0 104px}#land footer>*{display:inline-flex;align-items:center;min-height:44px}#land footer a{color:inherit;text-underline-offset:4px}
-#land .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#121211;border-top:1px solid #f0eee91c;visibility:hidden;transform:translateY(100%);transition:transform .3s var(--e),visibility .3s}#land .dock.on{transform:none;visibility:visible}#land .dock .btn{width:100%}
+#land .mf{padding:96px 0 24px}#land .mf p{margin:0;font:500 clamp(24px,6.6vw,52px)/1.25 Unbounded,sans-serif;letter-spacing:-.015em;color:var(--l-mut)}#land .mf p:last-child{color:var(--l-ac)}
+#land .steps{display:grid;gap:24px;margin:0;padding:0;list-style:none;counter-reset:n}#land .steps li{counter-increment:n;border-top:1px solid var(--l-ln);padding-top:16px}#land .steps li::before{content:counter(n);display:block;font:500 16px/24px Unbounded,sans-serif;color:var(--l-mut);margin-bottom:12px}
+#land .for{font:500 clamp(18px,5vw,28px)/1.5 Unbounded,sans-serif;margin:0;color:var(--l-ink)!important;max-width:none!important}
+#land .end{background:var(--l-ac);color:var(--l-on);border-radius:12px;padding:40px 24px 24px;margin:96px 0 32px}#land .end svg.gl{width:88px;height:40px;fill:var(--l-on);color:var(--l-on)}#land .end h2{margin:20px 0 24px}#land .end .btn{background:var(--l-on);color:var(--l-ink)}#land .end .btn.alt{background:none;color:var(--l-on);box-shadow:inset 0 0 0 1px #17161366}@media (hover:hover) and (pointer:fine){#land .end .btn.alt:hover{background:#17161314}}
+#land footer{display:flex;flex-wrap:wrap;gap:0 24px;color:var(--l-mut);font-size:14px;padding:0 0 104px}#land footer>*{display:inline-flex;align-items:center;min-height:44px}#land footer a{color:inherit;text-underline-offset:4px}
+#land .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--l-bg);border-top:1px solid var(--l-ln);visibility:hidden;transform:translateY(100%);transition:transform .3s var(--e),visibility .3s}#land .dock.on{transform:none;visibility:visible}#land .dock .btn{width:100%}
 @media (min-width:900px){
+ #land .bar{display:block;position:fixed;top:0;left:0;right:0;z-index:6;background:var(--l-bg);border-bottom:1px solid var(--l-ln);visibility:hidden;transform:translateY(-100%);transition:transform .25s var(--e),visibility .25s}#land .bar.on{transform:none;visibility:visible}
+ #land .bar .lw{display:flex;align-items:center;gap:32px;height:64px}#land .bar .wm{color:var(--l-ac);margin-right:auto}#land .bar nav{display:flex;gap:4px}#land .bar nav button{min-height:44px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:500;color:var(--l-mut);transition:color .15s var(--e)}#land .bar nav button[aria-current=true]{color:var(--l-ink)}#land .bar .btn{min-height:44px;padding:0 16px;font-size:15px}
+ #land .faqg{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
  #land .lw{padding:0 40px}#land .ltop{height:80px}
  #land .hero{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;padding:0}
  #land .hero .lw:last-child{flex:1;display:flex;flex-direction:column}
@@ -1538,7 +1550,7 @@ const LAND_CSS=`#land{position:fixed;inset:0;z-index:99;background:#121211;color
  #land .collab{grid-template-columns:1fr 2fr;gap:48px;align-items:center;margin-top:96px}#land .gen{grid-template-columns:280px 1fr;gap:32px;padding:20px;align-items:center}
  #land .tri{grid-template-columns:repeat(3,1fr);gap:48px;margin-top:96px}#land .steps{grid-template-columns:repeat(3,1fr);gap:48px}
  #land .appv{flex-direction:row;height:640px}#land .appv .feed{padding:0 32px}#land .appv .card h3{font-size:26px}
- #land .appv .side{width:208px;flex-direction:column;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--ln)}#land .appv .side .logo2{display:block;padding:0 12px 20px;font:500 18px/1 var(--T)}#land .appv .side span{flex:none;display:flex;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px}#land .appv .side span.on{background:var(--sf2)}#land .appv .side svg{width:20px;height:20px}
+ #land .appv .side{width:208px;flex-direction:column;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--ln)}#land .appv .side .logo2{display:block;padding:0 12px 20px;font:500 18px/1 var(--T)}#land .appv .side button{flex:none;display:flex;justify-content:flex-start;gap:12px;min-height:44px;height:44px;padding:0 12px;border-radius:10px;font-size:15px}#land .appv .side button[aria-selected=true]{background:var(--sf2)}#land .appv .side svg{width:20px;height:20px}
  #land .mf{padding:144px 0 24px}#land .end{padding:56px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:48px}#land .end svg.gl{grid-column:1/-1}#land .end h2{margin:32px 0 0;max-width:14em}
  #land footer{padding-bottom:48px}#land .dock{display:none}
 }`;
@@ -1555,7 +1567,7 @@ function affiche(seed,cat){const c=PAL[cat]||PAL.Autre,r=rng(seed*131+17),[a,b,d
  if(K=='suite'){const g=r()*30-15;for(let i=0;i<8;i++)o+=`<rect x="${40+i*18}" y="${40+i*32}" width="170" height="170" rx="${i*12}" transform="rotate(${g+i*9} ${125+i*18} ${125+i*32})" fill="${i==7?b:'none'}" stroke="${i%2?d:b}" stroke-width="5"/>`}
  return`<svg class="cv" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="${a}"/>${o}<rect width="400" height="500" fill="url(#grainp)" opacity=".5"/></svg>`}
 // Extraits de l'appli pour l'accueil : rendus avec les données de démo, jamais avec celles gardées sur l'appareil.
-function demoVue(f){const k=S,m=ME;S=fresh();S.pfSparks=S.pfSparks||[];S.pfRatings=S.pfRatings||[];ME=-1;try{return f()}finally{S=k;ME=m}}
+function demoVue(f){const k=S,m=ME;S=fresh();S.pfSparks=S.pfSparks||[];S.pfRatings=S.pfRatings||[];S.taste=S.taste||{c:{},t:{},o:{}};ME=-1;try{return f()}finally{S=k;ME=m}}
 function wall(L,free){return`<div class="wall">${L.map((x,i)=>x?`<div>${affiche(x[0],x[1])}</div>`:free).join('')}</div>`}
 const WALL=[[960,'Illustration'],[911,'Graphisme'],[965,'Vidéo'],[970,'Graphisme'],0,[925,'Musique / Son'],[975,'Photographie'],[980,'Motion design'],[946,'Photographie'],[985,'Musique / Son'],[991,'IA créative'],[1003,'Réalisation'],[1010,'Animation'],[1016,'Graphisme'],[1021,'Cinéma']];
 const barTint=c=>document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=c||['#f6f4ef','#121211'][i]);
@@ -1566,20 +1578,33 @@ function landing(){barTint('#121211');let l=$('#land');if(!l){if(!$('#landCss'))
  const free=`<button class="free" data-l="signup">${U.plus}Ta place</button>`;
  const folio=[[960,'Illustration'],[965,'Vidéo'],[970,'Graphisme'],[975,'Photographie'],[980,'Motion design'],[985,'Musique / Son']];
  const tabs=[['fil','Accueil'],['decouvrir','Découvrir'],['messages','Messages'],['recherche','Recherche'],['profil','Profil']];
- const app=demoVue(()=>`<div class="side"><b class="logo2">Koolab</b>${tabs.map(([k,t],i)=>`<span class="${i?'':'on'}">${NAVI[k]}${t}</span>`).join('')}</div><div class="feed"><div class="chips"><span class="chip on">Pour toi</span><span class="chip">Récents</span><span class="chip">Suivis</span></div>${[3,10].map(J).filter(Boolean).map(card).join('')}</div>`);
+ const VUES={fil:()=>`<div class="chips"><span class="chip on">Pour toi</span><span class="chip">Récents</span><span class="chip">Suivis</span></div>${[3,10].map(J).filter(Boolean).map(card).join('')}`,
+  decouvrir:V.decouvrir,recherche:V.recherche,profil:()=>profile((S.portfolioItems[0]||S.profiles.find(p=>p.isDemo)).profileId),
+  messages:()=>`<h2 class="mh">Messages</h2>${['Tu es libre samedi pour le tournage ?','J’ai mis la prod dans le dossier, dis-moi.','Trop fort, ta dernière affiche.','On se cale un appel demain ?'].map((t,i)=>{const p=S.profiles.filter(p=>p.isDemo)[i];return p?`<div class="srow">${av(p,48)}<span><b>${esc(p.name)}</b><br><span class="small mut">${t}</span></span></div>`:''}).join('')}`};
+ // les identifiants sont retirés : l'appli se sert des mêmes derrière
+ const vue=k=>demoVue(()=>VUES[k]().replace(/ id="[^"]*"/g,''));
+ const app=`<div class="side" role="tablist" aria-label="Écrans de l’appli"><b class="logo2" role="presentation">Koolab</b>${tabs.map(([k,t],i)=>`<button role="tab" id="lt-${k}" data-vue="${k}" aria-controls="lvue" aria-selected="${!i}" tabindex="${i?-1:0}">${NAVI[k]}${t}</button>`).join('')}</div><div class="feed" id="lvue" role="tabpanel" aria-labelledby="lt-fil"><div inert>${vue('fil')}</div></div>`;
+ const FAQ=[['C’est vraiment gratuit ?','Oui. Créer ton compte, publier, postuler et échanger ne coûte rien.'],
+  ['Qui peut voir mes projets ?','Les membres connectés à Koolab. Tes photos et vidéos publiées sont aussi accessibles à qui a leur lien. Tes messages privés, eux, restent entre toi et la personne à qui tu écris.'],
+  ['Est-ce que mes créations restent à moi ?','Oui, tu en restes propriétaire. Koolab a seulement le droit de les afficher et de les stocker pour faire marcher le service.'],
+  ['Les collabs sont-elles payées ?','C’est à vous de décider. Koolab vous met en relation, sans intervenir dans vos accords : parlez argent, droits et délais par écrit avant de commencer.'],
+  ['Faut-il installer une appli ?','Non, tout marche dans ton navigateur. Tu peux aussi ajouter Koolab à l’écran d’accueil de ton téléphone.'],
+  ['Et si je veux partir ?','Tu supprimes ton compte quand tu veux, dans Profil, Modifier, Supprimer mon compte. Ton profil, tes publications et tes messages sont effacés.']];
+ const NAVL=[['l-app','L’appli'],['l-tal','Ton talent'],['l-how','Comment ça marche'],['l-faq','Questions']];
  const rail=demoVue(()=>`<div class="srail" inert>${S.profiles.filter(p=>p.isDemo).slice(0,4).map((p,i)=>`<button tabindex="-1"><span class="sr${i<2?' new':''}">${av(p,60)}</span><span class="n">${esc(p.name.split(' ')[0])}</span></button>`).join('')}</div>`);
  const stat=(l,n,e)=>`<div class="stat"><div class="small mut">${l}</div><b>${n}</b> <small class="up">${e}</small></div>`;
  const who=(id,name)=>av({id,name},36);
  const glasses=(WM.match(/<svg class="gl"[\s\S]*?<\/svg>/)||[''])[0];
- l.innerHTML=`<div class="hero"><div class="lw">
+ l.innerHTML=`<div class="bar"><div class="lw">${WM}<nav aria-label="Sur cette page">${NAVL.map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('')}</nav><button class="btn co" data-l="signup">Créer mon compte</button></div></div>
+  <div class="hero"><div class="lw">
    <div class="ltop">${WM}<button data-l="login">Se connecter</button></div></div>
    ${wall(innerWidth<900?[WALL[0],WALL[6],WALL[10],WALL[1],WALL[8],WALL[5],WALL[7],0,WALL[2]]:WALL,free)}
    <div class="lw"><div class="htx"><h1>Les créatifs font mieux ensemble</h1>
     <p class="sub">Montre ton travail, trouve les personnes qui manquent à ton projet et signez-le à plusieurs. Gratuit, ouvert à tous les créatifs.</p>
     <div class="cta">${btns}</div></div></div></div>
   <div class="lw">
-   <section class="s"><h2>Voilà à quoi ça ressemble</h2><div class="appv" inert role="img" aria-label="Aperçu du fil de Koolab">${app}</div><p class="cap">Le fil de l’appli, avec des projets de démo.</p></section>
-   <section class="s"><h2>Ici, ton talent se voit</h2>
+   <section class="s" id="l-app"><h2>Voilà à quoi ça ressemble</h2><div class="appv">${app}</div><p class="cap">Change d’onglet pour visiter l’appli. Les profils, projets et messages sont des exemples.</p></section>
+   <section class="s" id="l-tal"><h2>Ici, ton talent se voit</h2>
     <div class="folio"><div><h3>Ton portfolio, vivant</h3><p>Tes projets, tes posts et tes stories au même endroit. Comme un book, mais qui bouge.</p></div>${wall(folio)}</div>
     <div class="collab io"><div><h3>Une affiche, des places libres</h3><p>Dis qui tu cherches et choisis ton équipe. Chaque rôle ouvert est une place vide, et elle se remplit quand quelqu’un te rejoint.</p></div>
      <div class="gen">${art(925,'Musique / Son')}<div><small>Exemple d’appel à collab</small><h4>Clip tourné de nuit, en une prise</h4>
@@ -1591,19 +1616,27 @@ function landing(){barTint('#121211');let l=$('#land');if(!l){if(!$('#landCss'))
      <div><h3>Des niveaux qui se gagnent</h3><p>Chaque projet réalisé te fait monter.</p><ul class="lv">${G().badge.levels.slice().sort((a,b)=>a.min-b.min).map(x=>`<li><i style="--c:${x.color}"></i>${esc(x.label)}</li>`).join('')}</ul></div>
      <div><h3>Tes stats</h3><p>Vues, abonnés et projets qui marchent le mieux.</p><div class="stats" aria-hidden="true">${stat('Vues','248','+18 %')}${stat('Abonnés gagnés','12','+4 %')}${stat('Interactions','57','+9 %')}</div><small class="ex1">Chiffres d’exemple</small></div></div></section>
    <div class="mf"><p>Pas besoin de diplôme.</p><p>Pas besoin de 10&nbsp;000 abonnés.</p><p>Juste ton travail.</p></div>
-   <section class="s"><h2>Comment ça marche</h2><ol class="steps">
+   <section class="s" id="l-how"><h2>Comment ça marche</h2><ol class="steps">
     <li><h3>Crée ton profil</h3><p>Avec ton email ou Google. Ajoute tes premiers projets.</p></li>
     <li><h3>Trouve ton équipe</h3><p>Cherche par métier, réponds à un appel ou lance le tien.</p></li>
     <li><h3>Créez ensemble</h3><p>Publiez le projet réalisé : chaque membre de l’équipe est crédité.</p></li></ol></section>
    <section class="s"><h2>Pour tous ceux qui créent</h2><p class="for">Élèves en art, autodidactes, graphistes, rappeurs, beatmakers, vidéastes, photographes, illustrateurs, monteurs, danseurs et tous les autres</p></section>
+   <section class="s faqg" id="l-faq"><h2>Tes questions</h2><div class="faq">${FAQ.map(([q,t])=>`<details><summary>${q}${U.plus}</summary><p>${t}</p></details>`).join('')}</div></section>
    <div class="end">${glasses}<h2>Ta prochaine collab commence ici</h2><div class="cta">${btns}</div></div>
    <footer><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#conditions">Conditions</a><a href="mailto:contact@koolab.art">contact@koolab.art</a><span>© Koolab ${new Date().getFullYear()}</span></footer>
   </div>
   <div class="dock"><button class="btn co" data-l="signup">Créer mon compte</button></div>`;
  l.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{authMode=b.dataset.l;authForm()});
- const dock=l.querySelector('.dock'),cta=l.querySelector('.hero .cta'),end=l.querySelector('.end'),box=l.querySelector('.io');
+ // Onglets de l'aperçu (clic, flèches du clavier) et barre permanente
+ const vt=[...l.querySelectorAll('[data-vue]')],pick=(b,f)=>{vt.forEach(x=>{const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});const p=l.querySelector('#lvue'),k=b.dataset.vue,box=l.querySelector('.appv');p.setAttribute('aria-labelledby',b.id);p.innerHTML=`<div inert${k=='decouvrir'?' style="height:100%"':''}>${vue(k)}</div>`;p.scrollTop=0;box.classList.remove('sw');void box.offsetWidth;box.classList.add('sw');if(f)b.focus()};
+ vt.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:vt.length-1}[e.key];if(n==null)return;e.preventDefault();pick(vt.at(n%vt.length),1)}});
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ l.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>l.querySelector('#'+b.dataset.go).scrollIntoView({behavior:calm?'auto':'smooth'}));
+ const dock=l.querySelector('.dock'),bar=l.querySelector('.bar'),cta=l.querySelector('.hero .cta'),end=l.querySelector('.end'),box=l.querySelector('.io');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){box.classList.add('in');io.disconnect()}}),{root:l,threshold:.6});io.observe(l.querySelector('.fill'));
-  const vis={cta:true,end:false};const io3=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target==cta?'cta':'end']=e.isIntersecting});dock.classList.toggle('on',!vis.cta&&!vis.end)},{root:l});io3.observe(cta);io3.observe(end)}
+  const vis={cta:true,end:false};const io3=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target==cta?'cta':'end']=e.isIntersecting});dock.classList.toggle('on',!vis.cta&&!vis.end)},{root:l});io3.observe(cta);io3.observe(end);
+  new IntersectionObserver(es=>bar.classList.toggle('on',!es[0].isIntersecting),{root:l,rootMargin:'-80px 0px 0px'}).observe(l.querySelector('.hero'));
+  const io4=new IntersectionObserver(es=>es.forEach(e=>{const b=l.querySelector(`[data-go="${e.target.id}"]`);e.isIntersecting?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')}),{root:l,rootMargin:'-30% 0px -69% 0px'});NAVL.forEach(([k])=>io4.observe(l.querySelector('#'+k)))}
  else box.classList.add('in');
  l.scrollTop=0;inertSync()}
 // Formulaire de connexion : retire la page d'accueil et ajoute « ‹ Retour » vers elle

@@ -198,3 +198,8 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 - Caméra et micro coupés dès qu'on quitte `#cam` ou que l'appli passe en arrière-plan. Accès refusé ou absent : boutons `capture` du téléphone.
 - Une story abandonnée avant « Partager » efface ses fichiers (`sFiles`).
 - Texte d'une story : `story.txt = {t,x,y,z,c,k}` (position en proportion de l'image, taille en % de sa largeur, `TXC` couleurs, `TXK` styles). Il n'est pas gravé dans l'image : `ctxt()` le vérifie, `txHtml()` l'affiche, `txFit()` cale le calque sur l'image.
+
+## Accueil public (2026-12-23)
+
+- Principes repris du skill Astryx, sans React ni build : couleurs de l'accueil en variables `--l-*` (en tête de `LAND_CSS`), barre permanente `.bar` dès 900 px (sur téléphone : `.dock`), questions fréquentes en `<details>` (réponses tirées de `legal.html` : les garder d'accord).
+- Aperçu à onglets : `VUES` rend les vrais écrans par `demoVue()`, sans leurs `id`. Un nouvel onglet = une entrée dans `VUES` et dans `tabs`. Sur l'accueil, pas de liens `#…` : `location.hash` sert à la navigation de l'appli (utiliser `data-go`).
