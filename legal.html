@@ -23,12 +23,19 @@ ul{padding-left:20px}
 li{margin:4px 0}
 .box{background:#1c1b19;border:1px solid #2c2a27;border-radius:14px;padding:14px 16px;margin:16px 0}
 </style>
+<script>/* Visites (GoatCounter) : sans cookie. Seuls ref et utm_* sont transmis, jamais le reste de l'adresse (codes de connexion). */
+(function(){try{if(!/^(www\.)?koolab\.art$/.test(location.hostname)||self!==top)return;
+var q=new URLSearchParams(location.search),k=new URLSearchParams(),r=document.referrer,h='';
+q.forEach(function(v,n){if(/^(ref|utm_(source|medium|campaign))$/.test(n))k.append(n,v)});
+if(r){h=new URL(r).origin;if(/(^|\.)(koolab\.art|supabase\.co)$/.test(new URL(r).hostname)||/^accounts\.google\./.test(new URL(r).hostname))h=''}
+var d=new URLSearchParams({p:'/legal.html',t:'Mentions légales',r:h,s:screen.width,b:navigator.webdriver?153:0,q:k.toString()?'?'+k:'',rnd:Math.random().toString(36).slice(2,7)});
+navigator.sendBeacon('https://koolab.goatcounter.com/count?'+d)}catch(e){}})()</script>
 </head>
 <body>
 <main>
 <a class="top" href="./"><img src="img/icon-192.png" alt="">Koolab</a>
 <h1>Confidentialité et conditions</h1>
-<p class="mut">Dernière mise à jour : 15 décembre 2026</p>
+<p class="mut">Dernière mise à jour : 25 décembre 2026</p>
 <nav class="toc"><a href="#confidentialite">Politique de confidentialité</a><a href="#conditions">Conditions d’utilisation</a></nav>
 
 <div class="box">En bref : Koolab sert à montrer tes projets et à collaborer avec d’autres créatifs. On ne vend pas tes données, on n’affiche pas de pub ciblée, et tu peux supprimer ton compte à tout moment depuis l’appli.</div>
@@ -47,6 +54,7 @@ li{margin:4px 0}
 <li><b>Des données techniques</b> nécessaires au fonctionnement (adresse IP, type d’appareil), conservées par nos prestataires pour la sécurité.</li>
 </ul>
 <p><b>Appareil photo et micro</b> : utilisés seulement quand tu crées une story, avec ton accord. Les filtres sont appliqués sur ton appareil, et rien n’est envoyé avant que tu touches « Suivant ».</p>
+<p><b>Mesure des visites</b> : on compte les visites du site avec GoatCounter, sans cookie : page vue, site d’où tu viens, pays, type d’appareil et de navigateur. Ces chiffres ne sont pas reliés à ton compte Koolab.</p>
 <p>On n’utilise ni outil de pistage publicitaire ni revente de données.</p>
 
 <h3>Pourquoi</h3>
@@ -65,6 +73,7 @@ li{margin:4px 0}
 <li><b>Supabase</b> : comptes, base de données, photos et vidéos.</li>
 <li><b>GitHub Pages</b> : hébergement du site.</li>
 <li><b>Resend</b> : envoi des emails de compte.</li>
+<li><b>GoatCounter</b> : mesure des visites, sans cookie.</li>
 <li><b>Google Fonts</b> et <b>jsDelivr</b> : chargement des polices et du code de l’appli.</li>
 </ul>
 

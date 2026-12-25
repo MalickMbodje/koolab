@@ -261,6 +261,13 @@ body.reelmode{padding-bottom:0}
  .viewer .bhead{padding-top:40px}
 }
 </style>
+<script>/* Visites (GoatCounter) : sans cookie. Seuls ref et utm_* sont transmis, jamais le reste de l'adresse (codes de connexion). */
+(function(){try{if(!/^(www\.)?koolab\.art$/.test(location.hostname)||self!==top)return;
+var q=new URLSearchParams(location.search),k=new URLSearchParams(),r=document.referrer,h='';
+q.forEach(function(v,n){if(/^(ref|utm_(source|medium|campaign))$/.test(n))k.append(n,v)});
+if(r){h=new URL(r).origin;if(/(^|\.)(koolab\.art|supabase\.co)$/.test(new URL(r).hostname)||/^accounts\.google\./.test(new URL(r).hostname))h=''}
+var d=new URLSearchParams({p:'/',t:'Koolab',r:h,s:screen.width,b:navigator.webdriver?153:0,q:k.toString()?'?'+k:'',rnd:Math.random().toString(36).slice(2,7)});
+navigator.sendBeacon('https://koolab.goatcounter.com/count?'+d)}catch(e){}})()</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="grainp" patternUnits="userSpaceOnUse" width="160" height="160"><image id="grainimg" width="160" height="160" href=""/></pattern></defs></svg>

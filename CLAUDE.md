@@ -203,3 +203,9 @@ Cinq onglets façon Instagram : Accueil, Découvrir, Messages, Recherche, Profil
 
 - Principes repris du skill Astryx, sans React ni build : couleurs de l'accueil en variables `--l-*` (en tête de `LAND_CSS`), barre permanente `.bar` dès 900 px (sur téléphone : `.dock`), questions fréquentes en `<details>` (réponses tirées de `legal.html` : les garder d'accord).
 - Aperçu à onglets : `VUES` rend les vrais écrans par `demoVue()`, sans leurs `id`. Un nouvel onglet = une entrée dans `VUES` et dans `tabs`. Sur l'accueil, pas de liens `#…` : `location.hash` sert à la navigation de l'appli (utiliser `data-go`).
+
+## Mesure des visites (2026-12-25)
+
+- GoatCounter, compte `koolab` (tableau de bord : https://koolab.goatcounter.com), sans cookie. Petit script en fin de `<head>` dans `index.html` et `legal.html`.
+- Ne pas le remplacer par leur `count.js` : il transmet toute l'adresse, y compris les codes de connexion (`?code=`). Ici, seuls `ref` et `utm_*` partent.
+- Une visite par chargement de page, sur koolab.art seulement (rien en local). Décrit dans `legal.html`.
